@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="T O K" />
+  <meta name="theme-color" content="#0E1A17" />
+  <title>T O K · Контент-Хаб</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./avatar_tok.jpg" />
+  <style>
+    :root {
+      --bg: #0E1A17;
+      --bg-deep: #091210;
+      --card: #141816;
+      --card-elev: #19211E;
+      --border: rgba(223, 184, 107, 0.16);
+      --border-strong: rgba(223, 184, 107, 0.34);
+      --brass: #DFB86B;
+      --brass-soft: rgba(223, 184, 107, 0.14);
+      --amber: #DF8B54;
+      --amber-soft: rgba(223, 184, 84, 0.14);
+      --platinum: #C8CDD2;
+      --emerald-ok: #58B88A;
+      --text: #F3EFE7;
+      --muted: #98A59E;
+      --dim: #6E7B74;
+      --radius: 16px;
+      --serif: 'Georgia', 'Times New Roman', serif;
+      --optima: 'Optima', 'Candara', 'Georgia', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(900px 420px at 12% -8%, rgba(223, 184, 107, 0.08), transparent 60%),
+        radial-gradient(700px 380px at 92% 4%, rgba(223, 139, 84, 0.06), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.45;
+      min-height: 100vh;
+      padding: calc(18px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, rgba(20, 24, 22, 0.92), rgba(14, 26, 23, 0.88));
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--brass);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(223, 184, 107, 0.55);
+      flex-shrink: 0;
+      background: var(--bg-deep);
+    }
+
+    .brand-meta {
+      min-width: 0;
+    }
+
+    .kicker {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--brass);
+      opacity: 0.85;
+      margin-bottom: 2px;
+    }
+
+    .wordmark {
+      font-family: var(--optima);
+      font-weight: 400;
+      font-size: 26px;
+      letter-spacing: 0.34em;
+      color: var(--brass);
+      line-height: 1.1;
+    }
+
+    .tagline {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .sync-box {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      color: var(--text);
+      background: rgba(88, 184, 138, 0.12);
+      border: 1px solid rgba(88, 184, 138, 0.3);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-ok);
+      box-shadow: 0 0 8px rgba(88, 184, 138, 0.7);
+    }
+
+    .sync-sub {
+      font-size: 11px;
+      color: var(--dim);
+      margin-top: 5px;
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 22px 0 11px;
+      flex-wrap: wrap;
+    }
+
+    .sec-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .sec-title span {
+      color: var(--brass);
+      font-style: italic;
+    }
+
+    .sec-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Platforms Grid */
+    .platforms {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .p-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s ease;
+    }
+
+    .p-card.primary {
+      border-left: 3px solid var(--brass);
+      background: linear-gradient(160deg, #17211D, #131816);
+    }
+
+    .p-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .p-name {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+
+    .p-handle {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .p-handle:hover { color: var(--text); }
+
+    .p-metric {
+      font-size: 24px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .p-metric-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .b-live { background: rgba(88, 184, 138, 0.14); color: #7FD8AC; border: 1px solid rgba(88, 184, 138, 0.28); }
+    .b-amber { background: rgba(223, 139, 84, 0.14); color: #F0AC7E; border: 1px solid rgba(223, 139, 84, 0.3); }
+    .b-dim { background: rgba(200, 205, 210, 0.09); color: var(--platinum); border: 1px solid rgba(200, 205, 210, 0.2); }
+    .b-brass { background: var(--brass-soft); color: var(--brass); border: 1px solid var(--border-strong); }
+
+    .prog-wrap {
+      margin-top: 2px;
+    }
+
+    .prog-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--brass), var(--amber));
+      border-radius: 999px;
+      min-width: 4px;
+    }
+
+    .prog-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cooldowns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    /* Main 2-column grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 16px;
+      align-items: start;
+      margin-top: 6px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: inline-flex;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--brass-soft);
+      color: var(--brass);
+      font-weight: 600;
+    }
+
+    /* Ratio 8:2 strip */
+    .ratio-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background: rgba(14, 26, 23, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ratio-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .ratio-label strong { color: var(--brass); }
+
+    /* Queue list */
+    .queue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .q-item {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 11px 12px;
+      background: rgba(25, 33, 30, 0.55);
+      border: 1px solid rgba(223, 184, 107, 0.11);
+      border-radius: 12px;
+    }
+
+    .q-item.ready {
+      border-left: 3px solid var(--emerald-ok);
+      background: rgba(24, 38, 33, 0.72);
+    }
+
+    .q-day {
+      text-align: center;
+      padding: 6px 4px;
+      border-radius: 8px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+    }
+
+    .q-day-w {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brass);
+      letter-spacing: 0.05em;
+    }
+
+    .q-day-d {
+      font-size: 10px;
+      color: var(--dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .tone-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 3px;
+    }
+
+    .tone-emerald { background: var(--brass); box-shadow: 0 0 6px rgba(223, 184, 107, 0.5); }
+    .tone-amber { background: var(--amber); box-shadow: 0 0 6px rgba(223, 139, 84, 0.5); }
+    .tone-platinum { background: var(--platinum); }
+
+    .hz-pill {
+      font-size: 10.5px;
+      color: var(--brass);
+      background: rgba(223, 184, 107, 0.09);
+      border: 1px solid rgba(223, 184, 107, 0.22);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-status {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    /* Demand Pulse & Gates */
+    .demand-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .d-card {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 10px;
+      text-align: center;
+    }
+
+    .d-ico { font-size: 18px; margin-bottom: 3px; }
+    .d-num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
+    .d-lbl { font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.25; }
+
+    .gates-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .gate-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(14, 26, 23, 0.65);
+      border: 1px solid rgba(223, 184, 107, 0.12);
+    }
+
+    .gate-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: var(--dim);
+    }
+
+    .gate-check.done {
+      background: rgba(88, 184, 138, 0.18);
+      border-color: var(--emerald-ok);
+      color: #7FD8AC;
+    }
+
+    .gate-title { font-size: 12.5px; color: var(--text); }
+    .gate-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--dim);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 980px) {
+      .platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      body { padding: calc(12px + env(safe-area-inset-top)) 12px calc(28px + env(safe-area-inset-bottom)); }
+      .topbar { flex-direction: column; align-items: flex-start; padding: 14px 15px; }
+      .sync-box { text-align: left; }
+      .wordmark { font-size: 22px; }
+      .platforms { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .p-card { padding: 12px; }
+      .p-metric { font-size: 20px; }
+      .q-item { grid-template-columns: 40px minmax(0, 1fr); }
+      .q-status { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.05); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img class="avatar" src="./avatar_tok.jpg" alt="T O K" />
+        <div class="brand-meta">
+          <div class="kicker">Личный пульт · Авторский проект</div>
+          <div class="wordmark">T O K</div>
+          <div class="tagline">О душе, энергии, циклах и твоём выборе</div>
+        </div>
+      </div>
+      <div class="sync-box">
+        <div class="sync-pill"><span class="dot-live"></span><span id="updatedAt">Обновлено: ...</span></div>
+        <div class="sync-sub">Автообновление: 09:35 · 15:05 · 21:05 МСК · 0 ₽</div>
+      </div>
+    </header>
+
+    <section>
+      <div class="sec-head">
+        <h2 class="sec-title">Пульс площадок · <span>5 витрин</span></h2>
+        <div class="sec-note">Только живые факты, 72-ФЗ и 152-ФЗ чисто</div>
+      </div>
+      <div class="platforms" id="platformsGrid"></div>
+    </section>
+
+    <div class="main-grid">
+      <section class="panel">
+        <div class="sec-head" style="margin-top:0;">
+          <h2 class="sec-title">Очередь выходов · <span>Ритм</span></h2>
+          <div class="tabs">
+            <button class="tab-btn active" id="tabW1" onclick="switchTab('w1')">Неделя 1 (ПН–ВС)</button>
+            <button class="tab-btn" id="tabF9" onclick="switchTab('f9')">Первые 9 Reels</button>
+          </div>
+        </div>
+
+        <div class="ratio-strip" id="ratioStrip"></div>
+        <div class="queue-list" id="queueW1"></div>
+        <div class="queue-list hidden" id="queueF9"></div>
+      </section>
+
+      <aside class="panel">
+        <div class="sec-head" style="margin-top:0;">
+          <h2 class="sec-title">Пульс спроса · <span>Тихий анонс 4</span></h2>
+        </div>
+        <div class="sec-note" style="margin-bottom:11px;">Замер интереса только реакциями в @tok_vnutri</div>
+
+        <div class="demand-grid" id="demandGrid"></div>
+
+        <div class="sec-head" style="margin-top:16px;">
+          <h2 class="sec-title">4 гейта · <span>до запуска продаж</span></h2>
+        </div>
+        <div class="gates-list" id="gatesList"></div>
+      </aside>
+    </div>
+
+    <footer class="footer">
+      <div>Контур T O K изолирован · 0 токенов в публичном коде · 0 сбора ПДн</div>
+      <div id="footerMeta">Instagram @okean.kitovi -> Telegram @tok_vnutri</div>
+    </footer>
+  </div>
+
+  <script>
+    const HUB_DATA = {"updated_msk": "28.12.2026 · 13:12 МСК", "platforms": [{"name": "Telegram", "handle": "@tok_vnutri", "url": "https://t.me/tok_vnutri", "status": "LIVE · База", "status_kind": "live", "primary": true, "metric": "2", "metric_sub": "подписчиков · закреп #6", "progress": {"pct": 1, "left": "Порог 300–500", "right": "2 / 300"}}, {"name": "Instagram", "handle": "@okean.kitovi", "url": "https://www.instagram.com/okean.kitovi/", "status": "LIVE · ChatPlace", "status_kind": "live", "primary": true, "metric": "0 публ.", "metric_sub": "Автор · ссылка t.me/tok_vnutri OK"}, {"name": "ВКонтакте", "handle": "vk.ru/tok_vnutri", "url": "https://vk.ru/tok_vnutri", "status": "LIVE", "status_kind": "live", "primary": false, "metric": "1 пост", "metric_sub": "Обложка Optima + закреп #27"}, {"name": "TikTok", "handle": "@denisio_ai", "url": "https://www.tiktok.com/@denisio_ai", "status": "Готов к старту", "status_kind": "amber", "primary": false, "metric": "0 видео", "metric_sub": "Био @tok_vnutri · Optima аватар", "cooldowns": ["Имя -> 03.01.2027", "Логин -> 26.01.2027"]}, {"name": "YouTube", "handle": "ТОК | Shorts", "url": "https://www.youtube.com/", "status": "К запуску", "status_kind": "dim", "primary": false, "metric": "Баннер OK", "metric_sub": "Описание и 4 плейлиста готовы"}], "ratio_8_2": {"core_count": 7, "branch1_count": 2, "total": 9, "branch1_pct": 22, "status": "8 к 2 в норме"}, "week1": [{"day": "ПН", "date": "28.12", "title": "Закреп 1 · Когда внутри тихо, слышно главное (Манифест)", "format": "Кабинет карт · HeyGen", "tone": "emerald", "hz": "1111 Гц", "announce": "1 + 3 (на TG)", "status_kind": "voice", "status_label": "🎙 НА ОЗВУЧКЕ"}, {"day": "ВТ", "date": "29.12", "title": "Пилот Б · Второй слой №01: Согласие из вежливости", "format": "Нуар + Рентген · magi_2", "tone": "emerald", "hz": "528 Гц", "announce": "Чистый финал", "status_kind": "ready", "status_label": "✅ ГОТОВ МАСТЕР"}, {"day": "СР", "date": "30.12", "title": "Ты не ленивый. Тело нажало на тормоз", "format": "Каминная · Дышащий дизайн", "tone": "amber", "hz": "528 Гц", "announce": "Чистый финал", "status_kind": "voice", "status_label": "🎙 НА ОЗВУЧКЕ"}, {"day": "ЧТ", "date": "31.12", "title": "Диспетчерская совпадений · Дело №01: Сорванная сделка", "format": "Stop-Motion Диорама · Flow", "tone": "emerald", "hz": "417 Гц", "announce": "1 (коммент на TG)", "status_kind": "build", "status_label": "🎬 В СБОРКЕ"}, {"day": "ПТ", "date": "01.01", "title": "Почему один и тот же сценарий возвращается снова?", "format": "Тихая гостиная · HeyGen", "tone": "emerald", "hz": "639 Гц", "announce": "Чистый финал + Погода в TG", "status_kind": "voice", "status_label": "🎙 НА ОЗВУЧКЕ"}, {"day": "СБ", "date": "02.01", "title": "Пилот А · Система Е: 4 уровня человека", "format": "Кино + Расшифровка · Flow", "tone": "emerald", "hz": "1111 Гц", "announce": "1 (коммент на TG)", "status_kind": "ready", "status_label": "✅ ГОТОВ МАСТЕР"}, {"day": "ВС", "date": "03.01", "title": "Точка развилки · №01: Сообщение в 23:00", "format": "2D Графический роман · Flow", "tone": "platinum", "hz": "417 Гц", "announce": "1 (коммент на TG)", "status_kind": "build", "status_label": "🎬 В СБОРКЕ"}], "first9": [{"num": 1, "block": 1, "title": "Закреп 1 · Когда внутри тихо, слышно главное", "role": "Лицо канала · Вход", "tone": "emerald", "announce": "1 + 3", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 2, "block": 2, "title": "Ты не ленивый. Тело нажало на тормоз", "role": "Тело как приёмник", "tone": "amber", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 3, "block": 2, "title": "Второй слой · Почему аффирмации не работают", "role": "Шоу · Разрыв шаблона", "tone": "emerald", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 4, "block": 2, "title": "Вечерний выдох · Медитация не работает", "role": "Мост к Ветке 2", "tone": "amber", "announce": "1", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 5, "block": 3, "title": "Что выбираешь именно ты?", "role": "V10 Ч/Б · Стержень", "tone": "platinum", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 6, "block": 3, "title": "Почему приходят одни и те же люди?", "role": "6 оптик · Карма", "tone": "emerald", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 7, "block": 3, "title": "Не строй в год паузы", "role": "Циклы жизни", "tone": "emerald", "announce": "1", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 8, "block": 4, "title": "Закреп 2 · Почему город тянет силы", "role": "Навигация · География", "tone": "emerald", "announce": "1 + 3", "is_branch1": true, "branch_tag": "Ветка 1 (1/2)"}, {"num": 9, "block": 4, "title": "Закреп 3 · Ошибка в 15 минут", "role": "Точность времени", "tone": "emerald", "announce": "1 + 4", "is_branch1": true, "branch_tag": "Ветка 1 (2/2)"}], "demand": {"branch_1_compass": 0, "branch_2_wind": 0, "channel_heart": 0}, "gates": [{"title": "Порог 300–500 тёплых подписчиков в @tok_vnutri", "sub": "Сейчас 2 из 300 (1%)", "done": false}, {"title": "Минимум 2 «Тихих анонса №4» с замером реакций", "sub": "Проведено 0 из 2 (первый запланирован на День 14)", "done": false}, {"title": "Отдельная веб-витрина вне Instagram (54-ФЗ, 152-ФЗ, оферта)", "sub": "Открывается после Гейта 1 и 2", "done": false}, {"title": "Приёмка качества и воспроизводимости продукта", "sub": "До старта первых продаж", "done": false}]};
+
+    function switchTab(name) {
+      document.getElementById('tabW1').classList.toggle('active', name === 'w1');
+      document.getElementById('tabF9').classList.toggle('active', name === 'f9');
+      document.getElementById('queueW1').classList.toggle('hidden', name !== 'w1');
+      document.getElementById('queueF9').classList.toggle('hidden', name !== 'f9');
+    }
+
+    function render() {
+      const d = HUB_DATA;
+      document.getElementById('updatedAt').textContent = 'Обновлено: ' + d.updated_msk;
+
+      // 1. Platforms
+      const pGrid = document.getElementById('platformsGrid');
+      pGrid.innerHTML = d.platforms.map(p => {
+        const badgeCls = p.status_kind === 'live' ? 'b-live' : (p.status_kind === 'amber' ? 'b-amber' : 'b-dim');
+        const progHtml = p.progress ? `
+          <div class="prog-wrap">
+            <div class="prog-bar"><div class="prog-fill" style="width:${p.progress.pct}%"></div></div>
+            <div class="prog-label"><span>${p.progress.left}</span><span>${p.progress.right}</span></div>
+          </div>` : '';
+        const cdHtml = (p.cooldowns && p.cooldowns.length) ? `
+          <div class="cooldowns">
+            ${p.cooldowns.map(c => `<span class="badge b-amber">${c}</span>`).join('')}
+          </div>` : '';
+        return `
+          <div class="p-card ${p.primary ? 'primary' : ''}">
+            <div class="p-head">
+              <div class="p-name">${p.name}</div>
+              <span class="badge ${badgeCls}">${p.status}</span>
+            </div>
+            <a class="p-handle" href="${p.url}" target="_blank" rel="noopener">${p.handle}</a>
+            <div class="p-metric">${p.metric}</div>
+            <div class="p-metric-sub">${p.metric_sub}</div>
+            ${progHtml}
+            ${cdHtml}
+          </div>`;
+      }).join('');
+
+      // 2. Ratio 8:2 strip
+      const r = d.ratio_8_2;
+      document.getElementById('ratioStrip').innerHTML = `
+        <div class="ratio-label">Правило <strong>8 к 2</strong>: чистая суть <strong>${r.core_count}</strong> · Ветка 1 (навигация) <strong>${r.branch1_count}</strong> из ${r.total} (${r.branch1_pct}%)</div>
+        <span class="badge b-live">${r.status}</span>`;
+
+      // 3. Week 1 Queue
+      document.getElementById('queueW1').innerHTML = d.week1.map(item => {
+        const toneCls = item.tone === 'amber' ? 'tone-amber' : (item.tone === 'platinum' ? 'tone-platinum' : 'tone-emerald');
+        const stCls = item.status_kind === 'ready' ? 'b-live' : (item.status_kind === 'voice' ? 'b-amber' : 'b-brass');
+        return `
+          <div class="q-item ${item.status_kind === 'ready' ? 'ready' : ''}">
+            <div class="q-day">
+              <div class="q-day-w">${item.day}</div>
+              <div class="q-day-d">${item.date}</div>
+            </div>
+            <div>
+              <div class="q-title">${item.title}</div>
+              <div class="q-meta">
+                <span><span class="tone-dot ${toneCls}"></span>${item.format}</span>
+                <span class="hz-pill">${item.hz}</span>
+                <span>Анонс: ${item.announce}</span>
+              </div>
+            </div>
+            <div class="q-status">
+              <span class="badge ${stCls}">${item.status_label}</span>
+            </div>
+          </div>`;
+      }).join('');
+
+      // 4. First 9 Reels
+      document.getElementById('queueF9').innerHTML = d.first9.map(item => {
+        const toneCls = item.tone === 'amber' ? 'tone-amber' : (item.tone === 'platinum' ? 'tone-platinum' : 'tone-emerald');
+        const bCls = item.is_branch1 ? 'b-amber' : 'b-dim';
+        return `
+          <div class="q-item">
+            <div class="q-day">
+              <div class="q-day-w">#0${item.num}</div>
+              <div class="q-day-d">Блок ${item.block}</div>
+            </div>
+            <div>
+              <div class="q-title">${item.title}</div>
+              <div class="q-meta">
+                <span><span class="tone-dot ${toneCls}"></span>${item.role}</span>
+                <span>Анонс: ${item.announce}</span>
+              </div>
+            </div>
+            <div class="q-status">
+              <span class="badge ${bCls}">${item.branch_tag}</span>
+            </div>
+          </div>`;
+      }).join('');
+
+      // 5. Demand Pulse
+      const dp = d.demand;
+      document.getElementById('demandGrid').innerHTML = `
+        <div class="d-card">
+          <div class="d-ico">🧭</div>
+          <div class="d-num">${dp.branch_1_compass}</div>
+          <div class="d-lbl">Ветка 1 · Навигация</div>
+        </div>
+        <div class="d-card">
+          <div class="d-ico">🌬</div>
+          <div class="d-num">${dp.branch_2_wind}</div>
+          <div class="d-lbl">Ветка 2 · Практики</div>
+        </div>
+        <div class="d-card">
+          <div class="d-ico">🤍</div>
+          <div class="d-num">${dp.channel_heart}</div>
+          <div class="d-lbl">Слушаю @tok_vnutri</div>
+        </div>`;
+
+      // 6. 4 Gates
+      document.getElementById('gatesList').innerHTML = d.gates.map(g => `
+        <div class="gate-row">
+          <div class="gate-check ${g.done ? 'done' : ''}">${g.done ? '✓' : ''}</div>
+          <div>
+            <div class="gate-title">${g.title}</div>
+            <div class="gate-sub">${g.sub}</div>
+          </div>
+        </div>`).join('');
+    }
+
+    render();
+  </script>
+</body>
+</html>
