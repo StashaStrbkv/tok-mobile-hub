@@ -443,6 +443,26 @@
       white-space: nowrap;
     }
 
+    .r-row.clickable {
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .r-row.clickable:hover {
+      border-color: var(--border-strong);
+      background: rgba(30, 42, 37, 0.72);
+    }
+
+    .an-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
     .r-empty {
       font-size: 12.5px;
       color: var(--muted);
@@ -731,8 +751,15 @@
 
     <section>
       <div class="sec-head">
-        <h2 class="sec-title">Статистика и просмотры · <span>Instagram Reels</span></h2>
-        <div class="sec-note" id="analyticsNote">Живые данные @okean.kitovi через ChatPlace</div>
+        <h2 class="sec-title">Статистика и просмотры · <span id="anTitleSpan">Все 5 площадок</span></h2>
+        <div class="an-tabs" id="anTabs">
+          <button class="tab-btn active" data-an="all" onclick="switchAnTab('all')">Все 5</button>
+          <button class="tab-btn" data-an="ig" onclick="switchAnTab('ig')">Instagram</button>
+          <button class="tab-btn" data-an="tg" onclick="switchAnTab('tg')">Telegram</button>
+          <button class="tab-btn" data-an="vk" onclick="switchAnTab('vk')">ВКонтакте</button>
+          <button class="tab-btn" data-an="tt" onclick="switchAnTab('tt')">TikTok</button>
+          <button class="tab-btn" data-an="yt" onclick="switchAnTab('yt')">YouTube</button>
+        </div>
       </div>
       <div class="analytics-panel">
         <div class="kpi-grid" id="kpiGrid"></div>
@@ -777,13 +804,262 @@
   </div>
 
   <script>
-    const HUB_DATA = {"updated_msk": "29.12.2026 · 14:19 МСК", "platforms": [{"name": "Telegram", "handle": "@tok_vnutri", "url": "https://t.me/tok_vnutri", "status": "LIVE · База", "status_kind": "live", "primary": true, "metric": "3", "metric_sub": "подписчиков · закреп #6", "progress": {"pct": 1, "left": "Порог 300–500", "right": "3 / 300"}}, {"name": "Instagram", "handle": "@okean.kitovi", "url": "https://www.instagram.com/okean.kitovi/", "status": "LIVE · 19:00 МСК", "status_kind": "live", "primary": true, "metric": "11 просм.", "metric_sub": "Автопост 19:00 · готово в очереди: 7"}, {"name": "ВКонтакте", "handle": "vk.ru/tok_vnutri", "url": "https://vk.ru/tok_vnutri", "status": "LIVE · 19:15 МСК", "status_kind": "live", "primary": false, "metric": "8 слотов", "metric_sub": "Автоочередь 19:15 · 0 ссылок t.me/"}, {"name": "TikTok", "handle": "@denisio_ai", "url": "https://www.tiktok.com/@denisio_ai", "status": "Очередь 8/8", "status_kind": "amber", "primary": false, "metric": "8 уник. MP4", "metric_sub": "AI-метка ON · 0 «Директ» · Студия", "cooldowns": ["Имя -> 03.01.2027", "Логин -> 26.01.2027"]}, {"name": "YouTube", "handle": "ТОК | Shorts", "url": "https://www.youtube.com/", "status": "К запуску", "status_kind": "dim", "primary": false, "metric": "Баннер OK", "metric_sub": "Описание и 4 плейлиста готовы"}], "analytics": {"source_live": true, "reels_count": 1, "total_views": 11, "total_reach": 10, "avg_watch_sec": 20.2, "total_watch_min": 4.0, "likes": 0, "comments": 1, "saves": 0, "shares": 0, "profile_views": 0, "link_taps": 0, "reels": [{"title": "Ты уже замечал, что жизнь часто говорит с тобой тише, чем шум вокруг…", "date": "28.12", "url": "https://www.instagram.com/reel/Dhfo0HZhv7I/", "views": 11, "reach": 10, "likes": 0, "comments": 1, "saves": 0, "shares": 0, "avg_watch_sec": 20.2, "bar_pct": 100}]}, "ratio_8_2": {"core_count": 7, "branch1_count": 2, "total": 9, "branch1_pct": 22, "status": "8 к 2 в норме"}, "week1": [{"day": "ПН", "date": "28.12", "title": "Закреп 1 · Когда внутри тихо, слышно главное (Манифест)", "format": "Кабинет карт · HeyGen", "tone": "emerald", "hz": "1111 Гц", "announce": "1 + 3 (на TG)", "status_kind": "ready", "status_label": "✅ ОПУБЛИКОВАНО"}, {"day": "ВТ", "date": "29.12", "title": "Пилот Б · Второй слой №01: Согласие из вежливости", "format": "Нуар + Рентген · magi_2", "tone": "emerald", "hz": "528 Гц", "announce": "Чистый финал", "status_kind": "ready", "status_label": "🗓 ЗАПЛАНИРОВАНО 19:00 МСК"}, {"day": "СР", "date": "30.12", "title": "Ты не ленивый. Тело нажало на тормоз", "format": "Каминная · Дышащий дизайн", "tone": "amber", "hz": "528 Гц", "announce": "Чистый финал", "status_kind": "ready", "status_label": "🗓 ЗАПЛАНИРОВАНО 19:00 МСК"}, {"day": "ЧТ", "date": "31.12", "title": "Диспетчерская совпадений · Дело №01: Сорванная сделка", "format": "Stop-Motion Диорама · Flow", "tone": "emerald", "hz": "417 Гц", "announce": "1 (коммент на TG)", "status_kind": "ready", "status_label": "🗓 ЗАПЛАНИРОВАНО 19:00 МСК"}, {"day": "ПТ", "date": "01.01", "title": "Почему один и тот же сценарий возвращается снова?", "format": "Тихая гостиная · HeyGen", "tone": "emerald", "hz": "639 Гц", "announce": "Чистый финал + Погода в TG", "status_kind": "ready", "status_label": "🗓 ЗАПЛАНИРОВАНО 19:00 МСК"}, {"day": "СБ", "date": "02.01", "title": "Пилот А · Система Е: 4 уровня человека (v2)", "format": "Кино + Расшифровка · Flow", "tone": "emerald", "hz": "1111 Гц", "announce": "1 (коммент на TG)", "status_kind": "ready", "status_label": "🗓 ЗАПЛАНИРОВАНО 19:00 МСК"}, {"day": "ВС", "date": "03.01", "title": "Точка развилки · №01: Сообщение в 23:00", "format": "2D Графический роман · Flow", "tone": "platinum", "hz": "417 Гц", "announce": "1 (коммент на TG)", "status_kind": "ready", "status_label": "🗓 ЗАПЛАНИРОВАНО 19:00 МСК"}, {"day": "ПН", "date": "04.01", "title": "Старт Недели 2 · Что выбираешь именно ты? (Ч/Б Leica)", "format": "Ч/Б Leica V10 · HeyGen", "tone": "platinum", "hz": "417 Гц", "announce": "Чистый финал", "status_kind": "ready", "status_label": "🗓 ЗАПЛАНИРОВАНО 19:00 МСК"}], "first9": [{"num": 1, "block": 1, "title": "Закреп 1 · Когда внутри тихо, слышно главное", "role": "Лицо канала · Вход", "tone": "emerald", "announce": "1 + 3", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 2, "block": 2, "title": "Ты не ленивый. Тело нажало на тормоз", "role": "Тело как приёмник", "tone": "amber", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 3, "block": 2, "title": "Второй слой · Почему аффирмации не работают", "role": "Шоу · Разрыв шаблона", "tone": "emerald", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 4, "block": 2, "title": "Вечерний выдох · Медитация не работает", "role": "Мост к Ветке 2", "tone": "amber", "announce": "1", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 5, "block": 3, "title": "Что выбираешь именно ты?", "role": "V10 Ч/Б · Стержень", "tone": "platinum", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 6, "block": 3, "title": "Почему приходят одни и те же люди?", "role": "6 оптик · Карма", "tone": "emerald", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 7, "block": 3, "title": "Не строй в год паузы", "role": "Циклы жизни", "tone": "emerald", "announce": "1", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 8, "block": 4, "title": "Закреп 2 · Почему город тянет силы", "role": "Навигация · География", "tone": "emerald", "announce": "1 + 3", "is_branch1": true, "branch_tag": "Ветка 1 (1/2)"}, {"num": 9, "block": 4, "title": "Закреп 3 · Ошибка в 15 минут", "role": "Точность времени", "tone": "emerald", "announce": "1 + 4", "is_branch1": true, "branch_tag": "Ветка 1 (2/2)"}], "demand": {"branch_1_compass": 0, "branch_2_wind": 0, "channel_heart": 0}, "gates": [{"title": "Порог 300–500 тёплых подписчиков в @tok_vnutri", "sub": "Сейчас 3 из 300 (1%)", "done": false}, {"title": "Минимум 2 «Тихих анонса №4» с замером реакций", "sub": "Проведено 0 из 2 (первый запланирован на День 14)", "done": false}, {"title": "Отдельная веб-витрина вне Instagram (54-ФЗ, 152-ФЗ, оферта)", "sub": "Открывается после Гейта 1 и 2", "done": false}, {"title": "Приёмка качества и воспроизводимости продукта", "sub": "До старта первых продаж", "done": false}]};
+    const HUB_DATA = {"updated_msk": "29.12.2026 · 14:27 МСК", "platforms": [{"name": "Telegram", "handle": "@tok_vnutri", "url": "https://t.me/tok_vnutri", "status": "LIVE · База", "status_kind": "live", "primary": true, "metric": "3", "metric_sub": "подписчиков · закреп #6", "progress": {"pct": 1, "left": "Порог 300–500", "right": "3 / 300"}}, {"name": "Instagram", "handle": "@okean.kitovi", "url": "https://www.instagram.com/okean.kitovi/", "status": "LIVE · 19:00 МСК", "status_kind": "live", "primary": true, "metric": "11 просм.", "metric_sub": "Автопост 19:00 · готово в очереди: 7"}, {"name": "ВКонтакте", "handle": "vk.ru/tok_vnutri", "url": "https://vk.ru/tok_vnutri", "status": "LIVE · 19:15 МСК", "status_kind": "live", "primary": false, "metric": "8 слотов", "metric_sub": "Автоочередь 19:15 · 0 ссылок t.me/"}, {"name": "TikTok", "handle": "@denisio_ai", "url": "https://www.tiktok.com/@denisio_ai", "status": "Очередь 8/8", "status_kind": "amber", "primary": false, "metric": "8 уник. MP4", "metric_sub": "AI-метка ON · 0 «Директ» · Студия", "cooldowns": ["Имя -> 03.01.2027", "Логин -> 26.01.2027"]}, {"name": "YouTube", "handle": "ТОК | Shorts", "url": "https://www.youtube.com/", "status": "К запуску", "status_kind": "dim", "primary": false, "metric": "Баннер OK", "metric_sub": "Описание и 4 плейлиста готовы"}], "analytics": {"source_live": true, "all_views": 20, "all_posts": 4, "tg_members": 3, "reels_count": 1, "total_views": 11, "total_reach": 10, "avg_watch_sec": 20.2, "total_watch_min": 4.0, "likes": 0, "comments": 1, "saves": 0, "shares": 0, "profile_views": 0, "link_taps": 0, "reels": [{"title": "Ты уже замечал, что жизнь часто говорит с тобой тише, чем шум вокруг…", "date": "28.12", "url": "https://www.instagram.com/reel/Dhfo0HZhv7I/", "views": 11, "reach": 10, "likes": 0, "comments": 1, "saves": 0, "shares": 0, "avg_watch_sec": 20.2, "bar_pct": 100}], "overview_rows": [{"key": "ig", "name": "Instagram", "handle": "@okean.kitovi", "source": "LIVE · ChatPlace", "source_kind": "live", "posts": 1, "views": 11, "sub": "Охват 10 · удержание 20.2с", "bar_pct": 100}, {"key": "tg", "name": "Telegram", "handle": "@tok_vnutri", "source": "LIVE · Канал", "source_kind": "live", "posts": 3, "views": 9, "sub": "3 подп. · ср. 3.0 просм./пост", "bar_pct": 82}, {"key": "vk", "name": "ВКонтакте", "handle": "vk.ru/tok_vnutri", "source": "Ждёт vk_token", "source_kind": "amber", "posts": 1, "views": 0, "sub": "В очереди 8 клипов · 19:15 МСК", "bar_pct": 0}, {"key": "tt", "name": "TikTok", "handle": "@denisio_ai", "source": "Очередь 8/8", "source_kind": "amber", "posts": 0, "views": 0, "sub": "Готово 8 уник. MP4 · Студия", "bar_pct": 0}, {"key": "yt", "name": "YouTube", "handle": "ТОК | Shorts", "source": "К запуску", "source_kind": "dim", "posts": 0, "views": 0, "sub": "Баннер, описание и 4 плейлиста готовы", "bar_pct": 0}], "tg": {"live": true, "members": 3, "views": 9, "posts": 3, "avg_views": 3.0, "items": [{"title": "🎧 528 Гц · Возвращение в тело · 5 минут Лучше слушать в наушниках · …", "date": "28.12", "url": "https://t.me/tok_vnutri/10", "views": 3, "sub": "Пост #10 · @tok_vnutri", "bar_pct": 100}, {"title": "528 Гц · Возвращение в тело Бывает день, когда внешне всё спокойно, …", "date": "28.12", "url": "https://t.me/tok_vnutri/9", "views": 3, "sub": "Пост #9 · @tok_vnutri", "bar_pct": 100}, {"title": "Привет. Я Денис, и ты внутри «ТОК». Ты уже замечал, что самые точные…", "date": "27.12", "url": "https://t.me/tok_vnutri/6", "views": 3, "sub": "Пост #6 · @tok_vnutri", "bar_pct": 100}]}, "vk": {"live": false, "members": null, "views": 0, "posts": 1, "queued": 8, "items": []}, "tt": {"views": 0, "posts": 0, "queued": 8, "items": []}, "yt": {"views": 0, "posts": 0, "items": []}}, "ratio_8_2": {"core_count": 7, "branch1_count": 2, "total": 9, "branch1_pct": 22, "status": "8 к 2 в норме"}, "week1": [{"day": "ПН", "date": "28.12", "title": "Закреп 1 · Когда внутри тихо, слышно главное (Манифест)", "format": "Кабинет карт · HeyGen", "tone": "emerald", "hz": "1111 Гц", "announce": "1 + 3 (на TG)", "status_kind": "ready", "status_label": "✅ ОПУБЛИКОВАНО"}, {"day": "ВТ", "date": "29.12", "title": "Пилот Б · Второй слой №01: Согласие из вежливости", "format": "Нуар + Рентген · magi_2", "tone": "emerald", "hz": "528 Гц", "announce": "Чистый финал", "status_kind": "ready", "status_label": "🗓 ЗАПЛАНИРОВАНО 19:00 МСК"}, {"day": "СР", "date": "30.12", "title": "Ты не ленивый. Тело нажало на тормоз", "format": "Каминная · Дышащий дизайн", "tone": "amber", "hz": "528 Гц", "announce": "Чистый финал", "status_kind": "ready", "status_label": "🗓 ЗАПЛАНИРОВАНО 19:00 МСК"}, {"day": "ЧТ", "date": "31.12", "title": "Диспетчерская совпадений · Дело №01: Сорванная сделка", "format": "Stop-Motion Диорама · Flow", "tone": "emerald", "hz": "417 Гц", "announce": "1 (коммент на TG)", "status_kind": "ready", "status_label": "🗓 ЗАПЛАНИРОВАНО 19:00 МСК"}, {"day": "ПТ", "date": "01.01", "title": "Почему один и тот же сценарий возвращается снова?", "format": "Тихая гостиная · HeyGen", "tone": "emerald", "hz": "639 Гц", "announce": "Чистый финал + Погода в TG", "status_kind": "ready", "status_label": "🗓 ЗАПЛАНИРОВАНО 19:00 МСК"}, {"day": "СБ", "date": "02.01", "title": "Пилот А · Система Е: 4 уровня человека (v2)", "format": "Кино + Расшифровка · Flow", "tone": "emerald", "hz": "1111 Гц", "announce": "1 (коммент на TG)", "status_kind": "ready", "status_label": "🗓 ЗАПЛАНИРОВАНО 19:00 МСК"}, {"day": "ВС", "date": "03.01", "title": "Точка развилки · №01: Сообщение в 23:00", "format": "2D Графический роман · Flow", "tone": "platinum", "hz": "417 Гц", "announce": "1 (коммент на TG)", "status_kind": "ready", "status_label": "🗓 ЗАПЛАНИРОВАНО 19:00 МСК"}, {"day": "ПН", "date": "04.01", "title": "Старт Недели 2 · Что выбираешь именно ты? (Ч/Б Leica)", "format": "Ч/Б Leica V10 · HeyGen", "tone": "platinum", "hz": "417 Гц", "announce": "Чистый финал", "status_kind": "ready", "status_label": "🗓 ЗАПЛАНИРОВАНО 19:00 МСК"}], "first9": [{"num": 1, "block": 1, "title": "Закреп 1 · Когда внутри тихо, слышно главное", "role": "Лицо канала · Вход", "tone": "emerald", "announce": "1 + 3", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 2, "block": 2, "title": "Ты не ленивый. Тело нажало на тормоз", "role": "Тело как приёмник", "tone": "amber", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 3, "block": 2, "title": "Второй слой · Почему аффирмации не работают", "role": "Шоу · Разрыв шаблона", "tone": "emerald", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 4, "block": 2, "title": "Вечерний выдох · Медитация не работает", "role": "Мост к Ветке 2", "tone": "amber", "announce": "1", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 5, "block": 3, "title": "Что выбираешь именно ты?", "role": "V10 Ч/Б · Стержень", "tone": "platinum", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 6, "block": 3, "title": "Почему приходят одни и те же люди?", "role": "6 оптик · Карма", "tone": "emerald", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 7, "block": 3, "title": "Не строй в год паузы", "role": "Циклы жизни", "tone": "emerald", "announce": "1", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 8, "block": 4, "title": "Закреп 2 · Почему город тянет силы", "role": "Навигация · География", "tone": "emerald", "announce": "1 + 3", "is_branch1": true, "branch_tag": "Ветка 1 (1/2)"}, {"num": 9, "block": 4, "title": "Закреп 3 · Ошибка в 15 минут", "role": "Точность времени", "tone": "emerald", "announce": "1 + 4", "is_branch1": true, "branch_tag": "Ветка 1 (2/2)"}], "demand": {"branch_1_compass": 0, "branch_2_wind": 0, "channel_heart": 0}, "gates": [{"title": "Порог 300–500 тёплых подписчиков в @tok_vnutri", "sub": "Сейчас 3 из 300 (1%)", "done": false}, {"title": "Минимум 2 «Тихих анонса №4» с замером реакций", "sub": "Проведено 0 из 2 (первый запланирован на День 14)", "done": false}, {"title": "Отдельная веб-витрина вне Instagram (54-ФЗ, 152-ФЗ, оферта)", "sub": "Открывается после Гейта 1 и 2", "done": false}, {"title": "Приёмка качества и воспроизводимости продукта", "sub": "До старта первых продаж", "done": false}]};
 
     function switchTab(name) {
       document.getElementById('tabW1').classList.toggle('active', name === 'w1');
       document.getElementById('tabF9').classList.toggle('active', name === 'f9');
       document.getElementById('queueW1').classList.toggle('hidden', name !== 'w1');
       document.getElementById('queueF9').classList.toggle('hidden', name !== 'f9');
+    }
+
+    function switchAnTab(key) {
+      document.querySelectorAll('#anTabs .tab-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-an') === key);
+      });
+      renderAnalytics(key);
+    }
+
+    function renderAnalytics(key) {
+      const an = HUB_DATA.analytics || {};
+      const kpi = document.getElementById('kpiGrid');
+      const list = document.getElementById('reelsStatsList');
+      const titleMap = {
+        all: 'Все 5 площадок',
+        ig: 'Instagram · @okean.kitovi',
+        tg: 'Telegram · @tok_vnutri',
+        vk: 'ВКонтакте · vk.ru/tok_vnutri',
+        tt: 'TikTok · @denisio_ai',
+        yt: 'YouTube · Shorts',
+      };
+      document.getElementById('anTitleSpan').textContent = titleMap[key] || 'Все 5 площадок';
+
+      if (key === 'all') {
+        const rows = an.overview_rows || [];
+        kpi.innerHTML = `
+          <div class="kpi-card accent">
+            <div class="kpi-lbl">Всего просмотров</div>
+            <div class="kpi-val">${an.all_views || 0}</div>
+            <div class="kpi-sub">Сумма по 5 площадкам · публ.: ${an.all_posts || 0}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">База Telegram</div>
+            <div class="kpi-val">${an.tg_members || 0}</div>
+            <div class="kpi-sub">Охват IG Reels: ${an.total_reach || 0} акк.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Ср. удержание IG</div>
+            <div class="kpi-val">${an.avg_watch_sec ? an.avg_watch_sec + 'с' : '—'}</div>
+            <div class="kpi-sub">Всего просмотрено: ${an.total_watch_min || 0} мин</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Сохранения · Репосты</div>
+            <div class="kpi-val">${an.saves || 0} · ${an.shares || 0}</div>
+            <div class="kpi-sub">Лайки ${an.likes || 0} · Комменты ${an.comments || 0}</div>
+          </div>`;
+
+        list.innerHTML = rows.map(r => {
+          const bCls = r.source_kind === 'live' ? 'b-live' : (r.source_kind === 'amber' ? 'b-amber' : 'b-dim');
+          return `
+            <div class="r-row clickable" onclick="switchAnTab('${r.key}')">
+              <div class="r-date">${r.key.toUpperCase()}</div>
+              <div style="min-width:0;">
+                <div class="r-title">${r.name} · <span style="color:var(--muted);font-weight:400;">${r.handle}</span></div>
+                <div class="r-sub">${r.sub}</div>
+              </div>
+              <div class="r-bar-wrap">
+                <div class="r-bar"><div class="r-bar-fill" style="width:${r.bar_pct}%"></div></div>
+                <div class="r-views">${r.views}</div>
+              </div>
+              <div class="r-metrics">
+                <span class="badge ${bCls}">${r.source}</span>
+              </div>
+            </div>`;
+        }).join('');
+        return;
+      }
+
+      if (key === 'ig') {
+        const reels = an.reels || [];
+        kpi.innerHTML = `
+          <div class="kpi-card accent">
+            <div class="kpi-lbl">Просмотры IG</div>
+            <div class="kpi-val">${an.total_views || 0}</div>
+            <div class="kpi-sub">Охват: ${an.total_reach || 0} акк.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Ср. удержание</div>
+            <div class="kpi-val">${an.avg_watch_sec ? an.avg_watch_sec + 'с' : '—'}</div>
+            <div class="kpi-sub">Всего: ${an.total_watch_min || 0} мин</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Сохранения · Репосты</div>
+            <div class="kpi-val">${an.saves || 0} · ${an.shares || 0}</div>
+            <div class="kpi-sub">Главный сигнал роста 2026</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Лайки · Комменты</div>
+            <div class="kpi-val">${an.likes || 0} · ${an.comments || 0}</div>
+            <div class="kpi-sub">Профиль: ${an.profile_views || 0} · Ссылка: ${an.link_taps || 0}</div>
+          </div>`;
+
+        list.innerHTML = reels.length
+          ? reels.map(r => `
+              <div class="r-row">
+                <div class="r-date">${r.date}</div>
+                <div style="min-width:0;">
+                  <a class="r-title" href="${r.url}" target="_blank" rel="noopener">${r.title}</a>
+                  <div class="r-sub">Охват ${r.reach} · ср. просмотр ${r.avg_watch_sec}с</div>
+                </div>
+                <div class="r-bar-wrap">
+                  <div class="r-bar"><div class="r-bar-fill" style="width:${r.bar_pct}%"></div></div>
+                  <div class="r-views">${r.views}</div>
+                </div>
+                <div class="r-metrics">
+                  <span>♡ ${r.likes}</span><span>💬 ${r.comments}</span><span>🔖 ${r.saves}</span><span>↗ ${r.shares}</span>
+                </div>
+              </div>`).join('')
+          : '<div class="r-empty">Опубликованные Reels появятся здесь автоматически.</div>';
+        return;
+      }
+
+      if (key === 'tg') {
+        const tg = an.tg || {};
+        const items = tg.items || [];
+        const errPct = tg.members ? Math.min(100, Math.round((tg.avg_views || 0) / tg.members * 100)) : 0;
+        kpi.innerHTML = `
+          <div class="kpi-card accent">
+            <div class="kpi-lbl">Просмотры постов</div>
+            <div class="kpi-val">${tg.views || 0}</div>
+            <div class="kpi-sub">Живые данные t.me/s/tok_vnutri</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Подписчики</div>
+            <div class="kpi-val">${tg.members || 0}</div>
+            <div class="kpi-sub">Порог до продаж: 300–500</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Ср. на пост</div>
+            <div class="kpi-val">${tg.avg_views || 0}</div>
+            <div class="kpi-sub">Охват аудитории: ~${errPct}%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Постов в ленте</div>
+            <div class="kpi-val">${tg.posts || 0}</div>
+            <div class="kpi-sub">Обновляется 3 раза в день</div>
+          </div>`;
+
+        list.innerHTML = items.length
+          ? items.map(i => `
+              <div class="r-row">
+                <div class="r-date">${i.date}</div>
+                <div style="min-width:0;">
+                  <a class="r-title" href="${i.url}" target="_blank" rel="noopener">${i.title}</a>
+                  <div class="r-sub">${i.sub}</div>
+                </div>
+                <div class="r-bar-wrap">
+                  <div class="r-bar"><div class="r-bar-fill" style="width:${i.bar_pct}%"></div></div>
+                  <div class="r-views">${i.views}</div>
+                </div>
+                <div class="r-metrics"><span class="badge b-live">LIVE</span></div>
+              </div>`).join('')
+          : '<div class="r-empty">Посты канала @tok_vnutri подтянутся при следующей синхронизации.</div>';
+        return;
+      }
+
+      if (key === 'vk') {
+        const vk = an.vk || {};
+        const items = vk.items || [];
+        kpi.innerHTML = `
+          <div class="kpi-card accent">
+            <div class="kpi-lbl">Просмотры VK</div>
+            <div class="kpi-val">${vk.views || 0}</div>
+            <div class="kpi-sub">${vk.live ? 'Живые данные VK API' : 'Ожидает vk_token'}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Участники</div>
+            <div class="kpi-val">${vk.members !== null && vk.members !== undefined ? vk.members : '—'}</div>
+            <div class="kpi-sub">vk.ru/tok_vnutri</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">В очереди клипов</div>
+            <div class="kpi-val">${vk.queued || 0}</div>
+            <div class="kpi-sub">Автовыход в 19:15 МСК</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Записей на стене</div>
+            <div class="kpi-val">${vk.posts || 0}</div>
+            <div class="kpi-sub">0 ссылок t.me/</div>
+          </div>`;
+
+        list.innerHTML = items.length
+          ? items.map(i => `
+              <div class="r-row">
+                <div class="r-date">${i.date}</div>
+                <div style="min-width:0;">
+                  <a class="r-title" href="${i.url}" target="_blank" rel="noopener">${i.title}</a>
+                  <div class="r-sub">VK · vk.ru/tok_vnutri</div>
+                </div>
+                <div class="r-bar-wrap">
+                  <div class="r-bar"><div class="r-bar-fill" style="width:${i.bar_pct}%"></div></div>
+                  <div class="r-views">${i.views}</div>
+                </div>
+                <div class="r-metrics"><span>♡ ${i.likes || 0}</span><span>💬 ${i.comments || 0}</span><span>↗ ${i.shares || 0}</span></div>
+              </div>`).join('')
+          : '<div class="r-empty">Чтобы Хаб сам тянул просмотры клипов и постов ВКонтакте 3 раза в день, положи 1 токен пользователя VK в <code>~/.config/tok_bot/vk_token</code> — сбор включится автоматически.</div>';
+        return;
+      }
+
+      if (key === 'tt') {
+        const tt = an.tt || {};
+        kpi.innerHTML = `
+          <div class="kpi-card accent">
+            <div class="kpi-lbl">Просмотры TikTok</div>
+            <div class="kpi-val">${tt.views || 0}</div>
+            <div class="kpi-sub">@denisio_ai -> @tok_vnutri</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Опубликовано</div>
+            <div class="kpi-val">${tt.posts || 0}</div>
+            <div class="kpi-sub">0 «Директ» · AI-метка ON</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Уникальных MP4</div>
+            <div class="kpi-val">${tt.queued || 0}</div>
+            <div class="kpi-sub">Готовы в TIKTOK_UNIQUE_QUEUE</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Кулдауны</div>
+            <div class="kpi-val">03.01</div>
+            <div class="kpi-sub">Имя 03.01 · Логин 26.01.2027</div>
+          </div>`;
+        list.innerHTML = '<div class="r-empty">Ролики TikTok готовы (8/8 уникальных MP4). После первой публикации через TikTok Studio просмотры появятся здесь.</div>';
+        return;
+      }
+
+      const yt = an.yt || {};
+      kpi.innerHTML = `
+        <div class="kpi-card accent">
+          <div class="kpi-lbl">Просмотры YouTube</div>
+          <div class="kpi-val">${yt.views || 0}</div>
+          <div class="kpi-sub">Shorts · ТОК</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Опубликовано</div>
+          <div class="kpi-val">${yt.posts || 0}</div>
+          <div class="kpi-sub">Старт без длинных видео</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Упаковка канала</div>
+          <div class="kpi-val">100%</div>
+          <div class="kpi-sub">Баннер 2560×1440 и 4 плейлиста</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Статус</div>
+          <div class="kpi-val">Готов</div>
+          <div class="kpi-sub">К регистрации и первым Shorts</div>
+        </div>`;
+      list.innerHTML = '<div class="r-empty">Канал YouTube Shorts готов к запуску: как только выйдут первые Shorts, здесь появится статистика просмотров и удержания.</div>';
     }
 
     function render() {
@@ -817,55 +1093,8 @@
           </div>`;
       }).join('');
 
-      // 1.5 Analytics & Views (Instagram Reels)
-      const an = d.analytics || {};
-      const reels = an.reels || [];
-      document.getElementById('analyticsNote').textContent = an.source_live
-        ? `Живые данные @okean.kitovi · роликов: ${an.reels_count || 0}`
-        : 'Локальный кэш статистики @okean.kitovi';
-
-      document.getElementById('kpiGrid').innerHTML = `
-        <div class="kpi-card accent">
-          <div class="kpi-lbl">Просмотры</div>
-          <div class="kpi-val">${an.total_views || 0}</div>
-          <div class="kpi-sub">Охват: ${an.total_reach || 0} акк.</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-lbl">Ср. удержание</div>
-          <div class="kpi-val">${an.avg_watch_sec ? an.avg_watch_sec + 'с' : '—'}</div>
-          <div class="kpi-sub">Всего: ${an.total_watch_min || 0} мин</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-lbl">Сохранения · Репосты</div>
-          <div class="kpi-val">${an.saves || 0} · ${an.shares || 0}</div>
-          <div class="kpi-sub">Главный сигнал роста 2026</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-lbl">Лайки · Комменты</div>
-          <div class="kpi-val">${an.likes || 0} · ${an.comments || 0}</div>
-          <div class="kpi-sub">Профиль: ${an.profile_views || 0} · Ссылка: ${an.link_taps || 0}</div>
-        </div>`;
-
-      document.getElementById('reelsStatsList').innerHTML = reels.length
-        ? reels.map(r => `
-            <div class="r-row">
-              <div class="r-date">${r.date}</div>
-              <div style="min-width:0;">
-                <a class="r-title" href="${r.url}" target="_blank" rel="noopener">${r.title}</a>
-                <div class="r-sub">Охват ${r.reach} · ср. просмотр ${r.avg_watch_sec}с</div>
-              </div>
-              <div class="r-bar-wrap">
-                <div class="r-bar"><div class="r-bar-fill" style="width:${r.bar_pct}%"></div></div>
-                <div class="r-views">${r.views}</div>
-              </div>
-              <div class="r-metrics">
-                <span title="Лайки">♡ ${r.likes}</span>
-                <span title="Комментарии">💬 ${r.comments}</span>
-                <span title="Сохранения">🔖 ${r.saves}</span>
-                <span title="Пересылки">↗ ${r.shares}</span>
-              </div>
-            </div>`).join('')
-        : '<div class="r-empty">Опубликованные Reels появятся здесь автоматически после первого выхода.</div>';
+      // 1.5 Analytics & Views (All 5 platforms)
+      renderAnalytics('all');
 
       // 2. Ratio 8:2 strip
       const r = d.ratio_8_2;
