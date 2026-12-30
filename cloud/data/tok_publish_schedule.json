@@ -138,6 +138,28 @@
       "published_at_msk": null
     },
     {
+      "id": "tok_loco_02_moscow",
+      "idempotency_key": "tok_loco_02_moscow_20270105",
+      "day": "ВТ",
+      "date": "2027-01-05",
+      "time_msk": "11:30",
+      "title": "Локомотив №02 · Почему Москва одних поднимает, а других ломает",
+      "format": "Поле городов · Титан · Живая карта",
+      "tone": "titan",
+      "hz": "417 Гц",
+      "announce": "Голосование городов + Живая карта в шапке",
+      "status": "APPROVED_FOR_PUBLISH",
+      "video_path": "/Users/denisstrebkov/Documents/TOK_Esoteric_Blog/05_Pilot_Demos/HOLIDAY_LOCOMOTIVES_MASTERS/LOCO_02_MOSCOW_MASTER_FINAL.mp4",
+      "cover_path": null,
+      "caption": "Один и тот же город даёт одному масштаб, а другого обесточивает за два года.\n\nНа Живой карте T O K видно, какие из 7 частот включаются именно в вашей точке: рост, деньги, фокус или жёсткая нагрузка.\n\nНапишите свой город в комментариях (или поддержите лайком, если он уже есть): город-лидер разберу на карте в следующем выпуске.\n\nПроверить любой город по своей дате и минуте рождения можно самостоятельно и бесплатно: ссылка на Живую карту T O K в шапке профиля.\n\n#бытоваяэзотерика #астрокартография #москва #переезд #энергиягорода",
+      "pinned_comment": "Напиши свой город здесь. Город с наибольшим числом упоминаний и лайков разберу на Живой карте T O K в следующем выпуске.",
+      "is_ai_generated": false,
+      "trial_mode": "off",
+      "publication_id": null,
+      "instagram_url": null,
+      "published_at_msk": null
+    },
+    {
       "id": "tok_w01_sun_fork",
       "idempotency_key": "tok_w01_sun_fork_20270105",
       "day": "ВТ",

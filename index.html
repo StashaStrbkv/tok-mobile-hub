@@ -20,25 +20,23 @@
       if (m) m.setAttribute('content', c[h]);
     })();
   </script>
-  <title>T O K · Контент-Хаб</title>
+  <title>T O K · Личный пульт</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./avatar_tok.jpg" />
   <style>
     /* =====================================================================
-       BASE TOKENS & 4 T O K DESIGN HOUSES (STRUER / COMO / GENÈVE / KYOTO)
+       4 T O K DESIGN HOUSES (STRUER / COMO / GENÈVE / KYOTO) — MUST HAVE
        ===================================================================== */
     :root,
     html[data-house="titanium"] {
       /* 01 · STRUER (Titanium · Bang & Olufsen / Rimowa) */
       --bg: #0E0E0D;
       --bg-deep: #121210;
-      --topbar-bg: rgba(20, 20, 19, 0.86);
-      --card: rgba(20, 20, 19, 0.88);
+      --topbar-bg: rgba(18, 18, 17, 0.88);
+      --card: rgba(20, 20, 19, 0.90);
       --card-elev: #1B1B19;
-      --card-primary-bg: linear-gradient(160deg, #1E1D1A 0%, #141413 100%);
-      --row-bg: rgba(27, 27, 25, 0.72);
-      --row-hover-bg: rgba(38, 37, 33, 0.90);
-      --row-pub-bg: rgba(35, 33, 29, 0.86);
+      --row-hover-bg: rgba(38, 37, 33, 0.85);
+      --row-pub-bg: rgba(35, 33, 29, 0.72);
       --surface-subtle: rgba(243, 239, 232, 0.04);
 
       --text: #F3EFE8;
@@ -54,47 +52,30 @@
       --platinum: #B9BFC4;
       --sage: #7D9C8A;
 
-      --border: rgba(223, 200, 162, 0.18);
+      --border: rgba(223, 200, 162, 0.17);
       --border-strong: rgba(223, 200, 162, 0.42);
-      --line-soft: rgba(223, 200, 162, 0.10);
+      --line-soft: rgba(223, 200, 162, 0.095);
 
-      --shadow-top: inset 0 0.5px 0 rgba(223, 200, 162, 0.24), 0 18px 44px rgba(0, 0, 0, 0.45);
+      --shadow-top: inset 0 0.5px 0 rgba(223, 200, 162, 0.24), 0 14px 36px rgba(0, 0, 0, 0.45);
       --shadow-card: none;
 
-      --b-live-bg: rgba(125, 156, 138, 0.12);
-      --b-live-ink: #B7CCBF;
-      --b-live-bd: rgba(125, 156, 138, 0.28);
-
-      --b-amber-bg: rgba(201, 140, 94, 0.12);
-      --b-amber-ink: #DFB593;
-      --b-amber-bd: rgba(201, 140, 94, 0.28);
-
-      --b-dim-bg: rgba(243, 239, 232, 0.05);
-      --b-dim-ink: #A39E94;
-      --b-dim-bd: rgba(243, 239, 232, 0.12);
-
-      --b-accent-bg: rgba(223, 200, 162, 0.12);
-      --b-accent-ink: #DFC8A2;
-      --b-accent-bd: rgba(223, 200, 162, 0.36);
+      --b-live-bg: rgba(125, 156, 138, 0.12); --b-live-ink: #B7CCBF; --b-live-bd: rgba(125, 156, 138, 0.28);
+      --b-amber-bg: rgba(201, 140, 94, 0.12); --b-amber-ink: #DFB593; --b-amber-bd: rgba(201, 140, 94, 0.28);
+      --b-dim-bg: rgba(243, 239, 232, 0.05); --b-dim-ink: #A39E94; --b-dim-bd: rgba(243, 239, 232, 0.12);
+      --b-accent-bg: rgba(223, 200, 162, 0.12); --b-accent-ink: #DFC8A2; --b-accent-bd: rgba(223, 200, 162, 0.36);
 
       --track-bg: rgba(243, 239, 232, 0.08);
       --prog-fill: linear-gradient(90deg, #A88962, #DFC8A2);
-      --tone-glow-1: 0 0 6px rgba(223, 200, 162, 0.5);
-      --tone-glow-2: 0 0 6px rgba(201, 140, 94, 0.5);
 
-      --r-card: 4px;
-      --r-inner: 3px;
-      --r-btn: 2px;
-      --r-pill: 999px;
+      --r-card: 4px; --r-inner: 3px; --r-btn: 2px; --r-pill: 999px;
 
       --f-head: "Helvetica Neue", "Avenir Next", -apple-system, BlinkMacSystemFont, sans-serif;
       --f-body: "Helvetica Neue", "Avenir Next", -apple-system, BlinkMacSystemFont, sans-serif;
       --f-serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
       --f-mono: "SF Mono", Menlo, ui-monospace, monospace;
 
-      --bg-glow: radial-gradient(ellipse 68% 42% at 50% 10%, rgba(50, 46, 39, 0.48), transparent 72%);
-      --tex-op: 0.05;
-      --tex-blend: overlay;
+      --bg-glow: radial-gradient(ellipse 68% 42% at 50% 8%, rgba(50, 46, 39, 0.45), transparent 72%);
+      --tex-op: 0.048; --tex-blend: overlay;
       --tex-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
@@ -102,12 +83,10 @@
     html[data-house="cashmere"] {
       --bg: #F2ECE1;
       --bg-deep: #EAE2D4;
-      --topbar-bg: rgba(250, 247, 241, 0.90);
+      --topbar-bg: rgba(250, 247, 241, 0.92);
       --card: #FAF7F1;
       --card-elev: #FFFFFF;
-      --card-primary-bg: linear-gradient(160deg, #E6EDE4 0%, #EFF3EC 100%);
-      --row-bg: #F5F0E6;
-      --row-hover-bg: #ECE5D8;
+      --row-hover-bg: #EFE8DC;
       --row-pub-bg: #E6EDE4;
       --surface-subtle: rgba(30, 26, 23, 0.045);
 
@@ -118,7 +97,7 @@
 
       --accent: #8A683B;
       --brass: #8A683B;
-      --brass-soft: rgba(138, 104, 59, 0.12);
+      --brass-soft: rgba(138, 104, 59, 0.11);
       --accent-soft: rgba(138, 104, 59, 0.10);
       --amber: #A66335;
       --platinum: #6E767A;
@@ -126,45 +105,28 @@
 
       --border: rgba(138, 104, 59, 0.22);
       --border-strong: rgba(138, 104, 59, 0.48);
-      --line-soft: rgba(30, 26, 23, 0.09);
+      --line-soft: rgba(30, 26, 23, 0.085);
 
-      --shadow-top: 0 12px 32px rgba(30, 26, 23, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.75);
-      --shadow-card: 0 10px 28px rgba(30, 26, 23, 0.045);
+      --shadow-top: 0 10px 28px rgba(30, 26, 23, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+      --shadow-card: 0 8px 24px rgba(30, 26, 23, 0.04);
 
-      --b-live-bg: rgba(63, 107, 84, 0.12);
-      --b-live-ink: #2C543F;
-      --b-live-bd: rgba(63, 107, 84, 0.28);
-
-      --b-amber-bg: rgba(166, 99, 53, 0.12);
-      --b-amber-ink: #824820;
-      --b-amber-bd: rgba(166, 99, 53, 0.28);
-
-      --b-dim-bg: rgba(30, 26, 23, 0.06);
-      --b-dim-ink: #574F46;
-      --b-dim-bd: rgba(30, 26, 23, 0.14);
-
-      --b-accent-bg: rgba(138, 104, 59, 0.13);
-      --b-accent-ink: #6D5029;
-      --b-accent-bd: rgba(138, 104, 59, 0.34);
+      --b-live-bg: rgba(63, 107, 84, 0.12); --b-live-ink: #2C543F; --b-live-bd: rgba(63, 107, 84, 0.28);
+      --b-amber-bg: rgba(166, 99, 53, 0.12); --b-amber-ink: #824820; --b-amber-bd: rgba(166, 99, 53, 0.28);
+      --b-dim-bg: rgba(30, 26, 23, 0.06); --b-dim-ink: #574F46; --b-dim-bd: rgba(30, 26, 23, 0.14);
+      --b-accent-bg: rgba(138, 104, 59, 0.13); --b-accent-ink: #6D5029; --b-accent-bd: rgba(138, 104, 59, 0.34);
 
       --track-bg: rgba(30, 26, 23, 0.09);
       --prog-fill: linear-gradient(90deg, #8A683B, #B08B57);
-      --tone-glow-1: none;
-      --tone-glow-2: none;
 
-      --r-card: 16px;
-      --r-inner: 12px;
-      --r-btn: 999px;
-      --r-pill: 999px;
+      --r-card: 16px; --r-inner: 12px; --r-btn: 999px; --r-pill: 999px;
 
       --f-head: "Baskerville", "Palatino Linotype", Georgia, serif;
       --f-body: "Optima", "Avenir Next", -apple-system, sans-serif;
       --f-serif: "Baskerville", "Palatino Linotype", Georgia, serif;
       --f-mono: "SF Mono", Menlo, ui-monospace, monospace;
 
-      --bg-glow: radial-gradient(ellipse 70% 44% at 50% 8%, rgba(255, 252, 245, 0.85), transparent 72%);
-      --tex-op: 0.044;
-      --tex-blend: multiply;
+      --bg-glow: radial-gradient(ellipse 70% 44% at 50% 6%, rgba(255, 252, 245, 0.88), transparent 72%);
+      --tex-op: 0.042; --tex-blend: multiply;
       --tex-img:
         repeating-linear-gradient(45deg, rgba(30, 26, 23, 0.14) 0 1px, transparent 1px 4px),
         repeating-linear-gradient(-45deg, rgba(30, 26, 23, 0.10) 0 1px, transparent 1px 4px);
@@ -174,13 +136,11 @@
     html[data-house="slate"] {
       --bg: #0D1117;
       --bg-deep: #10151D;
-      --topbar-bg: rgba(19, 24, 33, 0.90);
+      --topbar-bg: rgba(17, 22, 30, 0.92);
       --card: #131821;
       --card-elev: #181F2B;
-      --card-primary-bg: linear-gradient(160deg, #1B2331 0%, #131821 100%);
-      --row-bg: rgba(24, 31, 43, 0.72);
-      --row-hover-bg: rgba(33, 43, 60, 0.88);
-      --row-pub-bg: rgba(32, 36, 46, 0.86);
+      --row-hover-bg: rgba(33, 43, 60, 0.84);
+      --row-pub-bg: rgba(32, 36, 46, 0.78);
       --surface-subtle: rgba(239, 234, 225, 0.04);
 
       --text: #EFEAE1;
@@ -198,45 +158,28 @@
 
       --border: rgba(201, 142, 110, 0.25);
       --border-strong: rgba(229, 202, 162, 0.45);
-      --line-soft: rgba(201, 142, 110, 0.13);
+      --line-soft: rgba(201, 142, 110, 0.12);
 
-      --shadow-top: 0 20px 46px rgba(4, 7, 12, 0.56);
+      --shadow-top: 0 16px 40px rgba(4, 7, 12, 0.56);
       --shadow-card: none;
 
-      --b-live-bg: rgba(115, 154, 139, 0.13);
-      --b-live-ink: #A8CCBE;
-      --b-live-bd: rgba(115, 154, 139, 0.30);
-
-      --b-amber-bg: rgba(201, 142, 110, 0.14);
-      --b-amber-ink: #E5B496;
-      --b-amber-bd: rgba(201, 142, 110, 0.32);
-
-      --b-dim-bg: rgba(239, 234, 225, 0.05);
-      --b-dim-ink: #9AA0AA;
-      --b-dim-bd: rgba(239, 234, 225, 0.12);
-
-      --b-accent-bg: rgba(229, 202, 162, 0.13);
-      --b-accent-ink: #E5CAA2;
-      --b-accent-bd: rgba(229, 202, 162, 0.38);
+      --b-live-bg: rgba(115, 154, 139, 0.13); --b-live-ink: #A8CCBE; --b-live-bd: rgba(115, 154, 139, 0.30);
+      --b-amber-bg: rgba(201, 142, 110, 0.14); --b-amber-ink: #E5B496; --b-amber-bd: rgba(201, 142, 110, 0.32);
+      --b-dim-bg: rgba(239, 234, 225, 0.05); --b-dim-ink: #9AA0AA; --b-dim-bd: rgba(239, 234, 225, 0.12);
+      --b-accent-bg: rgba(229, 202, 162, 0.13); --b-accent-ink: #E5CAA2; --b-accent-bd: rgba(229, 202, 162, 0.38);
 
       --track-bg: rgba(239, 234, 225, 0.08);
       --prog-fill: linear-gradient(90deg, #C98E6E, #E5CAA2);
-      --tone-glow-1: 0 0 6px rgba(229, 202, 162, 0.45);
-      --tone-glow-2: 0 0 6px rgba(201, 142, 110, 0.50);
 
-      --r-card: 2px;
-      --r-inner: 1px;
-      --r-btn: 0px;
-      --r-pill: 2px;
+      --r-card: 2px; --r-inner: 1px; --r-btn: 0px; --r-pill: 2px;
 
       --f-head: "Garamond", "Palatino Linotype", Georgia, serif;
       --f-body: "Optima", "Avenir Next", -apple-system, sans-serif;
       --f-serif: "Garamond", "Palatino Linotype", Georgia, serif;
       --f-mono: "SF Mono", Menlo, ui-monospace, monospace;
 
-      --bg-glow: radial-gradient(ellipse 72% 46% at 50% 12%, rgba(36, 48, 68, 0.56), transparent 72%);
-      --tex-op: 0.052;
-      --tex-blend: overlay;
+      --bg-glow: radial-gradient(ellipse 72% 46% at 50% 10%, rgba(36, 48, 68, 0.54), transparent 72%);
+      --tex-op: 0.05; --tex-blend: overlay;
       --tex-img: repeating-linear-gradient(0deg, rgba(255, 250, 242, 0.22) 0 1px, transparent 1px 3px);
     }
 
@@ -244,13 +187,11 @@
     html[data-house="kyoto"] {
       --bg: #151412;
       --bg-deep: #181614;
-      --topbar-bg: rgba(28, 26, 23, 0.92);
+      --topbar-bg: rgba(25, 23, 20, 0.94);
       --card: #1C1A17;
       --card-elev: #221F1B;
-      --card-primary-bg: #221F1B;
-      --row-bg: rgba(34, 31, 27, 0.72);
-      --row-hover-bg: rgba(45, 41, 35, 0.90);
-      --row-pub-bg: rgba(42, 36, 31, 0.88);
+      --row-hover-bg: rgba(45, 41, 35, 0.88);
+      --row-pub-bg: rgba(42, 36, 31, 0.80);
       --surface-subtle: rgba(235, 228, 216, 0.04);
 
       --text: #EBE4D8;
@@ -273,40 +214,23 @@
       --shadow-top: none;
       --shadow-card: none;
 
-      --b-live-bg: rgba(128, 147, 131, 0.13);
-      --b-live-ink: #B7C7B9;
-      --b-live-bd: rgba(128, 147, 131, 0.28);
-
-      --b-amber-bg: rgba(174, 123, 98, 0.15);
-      --b-amber-ink: #DCA98E;
-      --b-amber-bd: rgba(174, 123, 98, 0.34);
-
-      --b-dim-bg: rgba(235, 228, 216, 0.04);
-      --b-dim-ink: #9E9589;
-      --b-dim-bd: rgba(235, 228, 216, 0.12);
-
-      --b-accent-bg: rgba(208, 188, 146, 0.12);
-      --b-accent-ink: #D0BC92;
-      --b-accent-bd: rgba(208, 188, 146, 0.32);
+      --b-live-bg: rgba(128, 147, 131, 0.13); --b-live-ink: #B7C7B9; --b-live-bd: rgba(128, 147, 131, 0.28);
+      --b-amber-bg: rgba(174, 123, 98, 0.15); --b-amber-ink: #DCA98E; --b-amber-bd: rgba(174, 123, 98, 0.34);
+      --b-dim-bg: rgba(235, 228, 216, 0.04); --b-dim-ink: #9E9589; --b-dim-bd: rgba(235, 228, 216, 0.12);
+      --b-accent-bg: rgba(208, 188, 146, 0.12); --b-accent-ink: #D0BC92; --b-accent-bd: rgba(208, 188, 146, 0.32);
 
       --track-bg: rgba(235, 228, 216, 0.08);
       --prog-fill: linear-gradient(90deg, #AE7B62, #D0BC92);
-      --tone-glow-1: none;
-      --tone-glow-2: none;
 
-      --r-card: 0px;
-      --r-inner: 0px;
-      --r-btn: 0px;
-      --r-pill: 0px;
+      --r-card: 0px; --r-inner: 0px; --r-btn: 0px; --r-pill: 0px;
 
       --f-head: "Iowan Old Style", "Hiragino Mincho ProN", Georgia, serif;
       --f-body: "Avenir Next", "Helvetica Neue", -apple-system, sans-serif;
       --f-serif: "Iowan Old Style", "Hiragino Mincho ProN", Georgia, serif;
       --f-mono: "SF Mono", Menlo, ui-monospace, monospace;
 
-      --bg-glow: radial-gradient(ellipse 68% 44% at 50% 12%, rgba(54, 46, 39, 0.48), transparent 72%);
-      --tex-op: 0.065;
-      --tex-blend: soft-light;
+      --bg-glow: radial-gradient(ellipse 68% 44% at 50% 10%, rgba(54, 46, 39, 0.45), transparent 72%);
+      --tex-op: 0.06; --tex-blend: soft-light;
       --tex-img: repeating-linear-gradient(90deg, rgba(255, 245, 230, 0.22) 0 1px, transparent 1px 4px);
     }
 
@@ -317,7 +241,7 @@
       overflow-x: hidden;
       background: var(--bg);
       color: var(--text);
-      transition: background-color 0.35s ease, color 0.3s ease;
+      transition: background-color 0.32s ease, color 0.26s ease;
     }
 
     body {
@@ -327,9 +251,11 @@
       font-size: 14px;
       line-height: 1.45;
       min-height: 100vh;
-      padding: calc(18px + env(safe-area-inset-top)) 16px calc(86px + env(safe-area-inset-bottom));
+      padding: calc(18px + env(safe-area-inset-top)) 22px calc(92px + env(safe-area-inset-bottom));
       -webkit-font-smoothing: antialiased;
     }
+
+    body.has-minibar { padding-bottom: calc(136px + env(safe-area-inset-bottom)); }
 
     body::before {
       content: "";
@@ -351,187 +277,75 @@
       background: var(--bg-glow);
     }
 
+    a { color: inherit; }
+
     .wrap {
-      max-width: 1180px;
+      max-width: 1080px;
       margin: 0 auto;
       position: relative;
       z-index: 1;
     }
 
-    /* Header */
+    /* =====================================================================
+       ULTRACLEAN HEADER (60px Desktop / 52px Mobile)
+       ===================================================================== */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 18px 22px;
+      gap: 14px;
+      min-height: 60px;
+      padding: 10px 18px;
       background: var(--topbar-bg);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-top);
       border-radius: var(--r-card);
-      margin-bottom: 20px;
-      transition: background-color 0.3s ease, border-color 0.3s ease, border-radius 0.3s ease;
+      margin-bottom: 22px;
+      position: sticky;
+      top: calc(10px + env(safe-area-inset-top));
+      z-index: 60;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 11px;
       min-width: 0;
+      flex-shrink: 0;
     }
 
     .avatar {
-      width: 54px;
-      height: 54px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid var(--border-strong);
-      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
       background: var(--bg-deep);
+      flex-shrink: 0;
     }
 
-    .brand-meta { min-width: 0; }
-
-    .kicker {
-      font-family: var(--f-mono);
-      font-size: 10px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--accent);
-      opacity: 0.9;
-      margin-bottom: 2px;
-    }
+    .brand-txt { display: flex; align-items: baseline; gap: 10px; }
 
     .wordmark {
       font-family: var(--f-head);
       font-weight: 400;
-      font-size: 26px;
+      font-size: 19px;
       letter-spacing: 0.34em;
       color: var(--brass);
-      line-height: 1.1;
+      line-height: 1;
     }
 
-    .tagline {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .topbar-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 9px;
-      flex-shrink: 0;
-    }
-
-    /* 4-House Style Switcher */
-    .style-sw {
+    .sync-mini {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      padding: 3px 4px;
-      border-radius: var(--r-pill);
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-    }
-
-    .sw-lbl {
-      font-family: var(--f-mono);
-      font-size: 9px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--dim);
-      padding: 0 7px 0 9px;
-    }
-
-    .sw-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       gap: 5px;
-      padding: 5px 10px;
-      border: none;
-      background: transparent;
-      border-radius: var(--r-pill);
-      font-family: var(--f-body);
+      font-family: var(--f-mono);
       font-size: 10.5px;
-      letter-spacing: 0.08em;
       color: var(--muted);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .sw-btn:hover { color: var(--text); }
-    .sw-btn.on { background: var(--brass); color: #0E0E0D; font-weight: 600; }
-
-    .sw-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      display: inline-block;
-      flex-shrink: 0;
-      border: 0.5px solid rgba(128, 128, 128, 0.5);
-    }
-
-    .topbar-pills {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .med-jump-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-family: var(--f-body);
-      color: var(--brass);
-      background: var(--brass-soft);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--r-pill);
-      padding: 5px 11px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .med-jump-pill:hover { opacity: 0.92; transform: translateY(-1px); }
-
-    .med-jump-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--brass);
-    }
-
-    .med-jump-pill.playing .med-jump-dot {
-      animation: tokPulse 1.6s ease-in-out infinite;
-    }
-
-    @keyframes tokPulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.65); opacity: 0.45; }
-    }
-
-    .sync-box { text-align: right; flex-shrink: 0; }
-
-    .sync-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 11px;
-      color: var(--text-soft);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--r-pill);
-      padding: 5px 11px;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .dot-live {
@@ -539,99 +353,178 @@
       height: 6px;
       border-radius: 50%;
       background: var(--sage);
-      opacity: 0.9;
+      flex-shrink: 0;
     }
 
-    .sync-sub {
-      font-size: 11px;
-      color: var(--dim);
-      margin-top: 4px;
+    /* Main Desktop Navigation (4 views) */
+    .main-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    /* Section Header */
+    .nav-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: var(--f-body);
+      font-size: 13px;
+      padding: 7px 13px;
+      border-radius: var(--r-btn);
+      cursor: pointer;
+      transition: color 0.18s ease, background-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active { color: var(--brass); background: var(--brass-soft); font-weight: 500; }
+
+    .nav-audio-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brass);
+      display: none;
+    }
+
+    .nav-tab.audio-on .nav-audio-dot {
+      display: inline-block;
+      animation: tokPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes tokPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.6); opacity: 0.4; }
+    }
+
+    /* 4-House Switcher */
+    .style-sw {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      flex-shrink: 0;
+    }
+
+    .sw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border: none;
+      background: transparent;
+      border-radius: var(--r-pill);
+      font-family: var(--f-body);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .sw-btn:hover { color: var(--text); }
+    .sw-btn.on { background: var(--brass); color: #0E0E0D; font-weight: 600; }
+
+    .sw-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+      border: 0.5px solid rgba(128, 128, 128, 0.5);
+    }
+
+    /* Mobile House Trigger + Drawer */
+    .mob-house-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-soft);
+      font-family: var(--f-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+
+    .mob-house-drawer {
+      display: none;
+      position: sticky;
+      top: calc(66px + env(safe-area-inset-top));
+      z-index: 59;
+      margin: -10px 0 16px;
+      padding: 6px;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow-top);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .mob-house-drawer.open { display: grid; }
+    .mob-house-drawer .sw-btn { padding: 7px 4px; font-size: 9.5px; }
+
+    /* Views */
+    .view { display: none; animation: viewFade 0.18s ease; }
+    .view.active { display: block; }
+    @keyframes viewFade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Common Panels & Typography */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow-card);
+      padding: 20px 22px;
+      min-width: 0;
+    }
+
     .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      margin: 22px 0 11px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
     .sec-title {
       font-family: var(--f-head);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 400;
       color: var(--text);
       letter-spacing: 0.01em;
     }
 
-    .sec-title span {
-      font-family: var(--f-serif);
-      color: var(--brass);
-      font-style: italic;
-    }
+    .sec-title span { font-family: var(--f-serif); color: var(--brass); font-style: italic; }
 
-    .sec-note { font-size: 12px; color: var(--muted); }
-
-    /* Platforms Grid */
-    .platforms {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .p-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--r-card);
-      box-shadow: var(--shadow-card);
-      padding: 14px 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      transition: border-color 0.2s ease, background-color 0.3s ease;
-    }
-
-    .p-card.primary {
-      border-left: 2px solid var(--brass);
-      background: var(--card-primary-bg);
-    }
-
-    .p-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .p-name {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--brass);
-    }
-
-    .p-handle {
-      font-size: 12px;
+    .sec-link {
+      background: none;
+      border: none;
+      font-family: var(--f-mono);
+      font-size: 11px;
       color: var(--muted);
+      cursor: pointer;
+      transition: color 0.16s ease;
       text-decoration: none;
-      word-break: break-all;
     }
 
-    .p-handle:hover { color: var(--text); }
-
-    .p-metric {
-      font-size: 24px;
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-      line-height: 1.15;
-    }
-
-    .p-metric-sub { font-size: 11px; color: var(--muted); }
+    .sec-link:hover { color: var(--brass); }
 
     .badge {
       display: inline-flex;
@@ -650,245 +543,178 @@
     .b-dim { background: var(--b-dim-bg); color: var(--b-dim-ink); border: 1px solid var(--b-dim-bd); }
     .b-brass { background: var(--b-accent-bg); color: var(--b-accent-ink); border: 1px solid var(--b-accent-bd); }
 
-    .prog-wrap { margin-top: 2px; }
-
-    .prog-bar {
-      width: 100%;
-      height: 5px;
-      background: var(--track-bg);
-      border-radius: var(--r-pill);
-      overflow: hidden;
-    }
-
-    .prog-fill {
-      height: 100%;
-      background: var(--prog-fill);
-      border-radius: var(--r-pill);
-      min-width: 4px;
-    }
-
-    .prog-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 10.5px;
-      color: var(--muted);
-      margin-top: 4px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .cooldowns { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
-
     /* =====================================================================
-       MEDITATIONS STUDIO PLAYER (28 FULL TRACKS · 7 FREQ x 4 MODES)
+       VIEW 1: СВОДКА (3 CLEAN FLOORS · 10-SECOND FOUNDER INSTRUMENT)
        ===================================================================== */
-    .med-controls-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .med-panel {
+    /* Floor 1: Monolithic 4-Lever Telemetry Strip */
+    .lever-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--r-card);
       box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+
+    .lever-cell {
       padding: 18px 20px;
-      margin-bottom: 16px;
-      transition: background-color 0.3s ease, border-color 0.3s ease;
-    }
-
-    .med-grid {
-      display: grid;
-      grid-template-columns: 1.08fr 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    .med-deck {
-      background: var(--bg-deep);
-      border: 1px solid var(--border);
-      border-radius: var(--r-inner);
-      padding: 16px 18px;
+      border-right: 1px solid var(--line-soft);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 6px;
+      min-width: 0;
     }
 
-    .med-deck-head {
+    .lever-cell:last-child { border-right: none; }
+
+    .lever-lbl {
+      font-family: var(--f-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 6px;
     }
 
-    .med-hz-eye {
+    .sig-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .sig-green { background: var(--sage); }
+    .sig-amber { background: var(--amber); }
+    .sig-dim { background: var(--dim); }
+
+    .lever-val {
+      font-size: 28px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .lever-sub {
+      font-size: 11.5px;
+      color: var(--dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-bar {
+      width: 100%;
+      height: 2px;
+      background: var(--track-bg);
+      border-radius: var(--r-pill);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .mini-bar-fill { height: 100%; background: var(--prog-fill); min-width: 3px; }
+
+    /* Floor 2: Asymmetric Pair (Daily Levers + 1-Tap Meditation) */
+    .summary-pair {
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      gap: 20px;
+      margin-bottom: 22px;
+      align-items: stretch;
+    }
+
+    .ritual-list { display: flex; flex-direction: column; }
+
+    .ritual-row {
+      display: grid;
+      grid-template-columns: 22px 46px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 11px 4px;
+      border-bottom: 1px solid var(--line-soft);
+      transition: background-color 0.15s ease;
+    }
+
+    .ritual-row:last-child { border-bottom: none; }
+    .ritual-row.done .ritual-title { opacity: 0.48; text-decoration: line-through; }
+    .ritual-row.done .ritual-sub { opacity: 0.45; }
+
+    .ritual-chk {
+      width: 18px;
+      height: 18px;
+      border-radius: var(--r-btn);
+      border: 1.5px solid var(--border-strong);
+      background: transparent;
+      color: var(--brass);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .ritual-row.done .ritual-chk { background: var(--brass-soft); border-color: var(--brass); }
+
+    .ritual-time {
       font-family: var(--f-mono);
       font-size: 10.5px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 3px;
+      color: var(--brass);
+      font-variant-numeric: tabular-nums;
     }
 
-    .med-now-title {
-      font-family: var(--f-head);
-      font-size: 21px;
-      font-weight: 400;
-      color: var(--text);
-      line-height: 1.2;
+    .ritual-time-mob { display: none; font-family: var(--f-mono); font-size: 10.5px; color: var(--brass); margin-right: 5px; }
+    .ritual-title { font-size: 13px; color: var(--text); font-weight: 500; }
+    .ritual-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    .ritual-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+
+    .micro-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: var(--r-btn);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-soft);
+      font-family: var(--f-mono);
+      font-size: 10.5px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
     }
 
-    .med-now-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
+    .micro-btn:hover { border-color: var(--border-strong); color: var(--brass); }
+
+    /* 1-Tap Meditation Widget on Summary */
+    .med-widget {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    .med-wave-box {
+    .mw-wave {
       width: 100%;
-      height: 76px;
+      height: 56px;
       border-radius: var(--r-btn);
       background: var(--surface-subtle);
       border: 1px solid var(--line-soft);
       overflow: hidden;
-      position: relative;
     }
 
-    .med-wave-box canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .mw-wave canvas { width: 100%; height: 100%; display: block; }
 
-    /* Scrub bar (44px HIG touch zone) */
-    .med-scrub-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .med-scrub-hit {
-      height: 36px;
-      display: flex;
-      align-items: center;
-      cursor: pointer;
-      touch-action: none;
-      position: relative;
-    }
-
-    .med-scrub-track {
-      width: 100%;
-      height: 4px;
-      background: var(--track-bg);
-      border-radius: var(--r-pill);
-      position: relative;
-      transition: height 0.15s ease;
-    }
-
-    .med-scrub-hit:hover .med-scrub-track,
-    .med-scrub-hit.dragging .med-scrub-track { height: 6px; }
-
-    .med-scrub-buf {
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      background: var(--border);
-      border-radius: var(--r-pill);
-      width: 0%;
-    }
-
-    .med-scrub-fill {
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      background: var(--prog-fill);
-      border-radius: var(--r-pill);
-      width: 0%;
-    }
-
-    .med-scrub-thumb {
-      position: absolute;
-      top: 50%;
-      left: 0%;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--brass);
-      border: 2px solid var(--bg-deep);
-      transform: translate(-50%, -50%);
-      box-shadow: 0 0 0 1px var(--border-strong);
-      pointer-events: none;
-    }
-
-    .med-time-row {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--f-mono);
-      font-size: 11px;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .med-time-btn {
-      background: none;
-      border: none;
-      color: inherit;
-      font: inherit;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .med-transport {
+    .mw-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-top: 2px;
+      flex-wrap: wrap;
     }
 
-    .med-transport-center {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .med-icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: var(--r-pill);
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text-soft);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      text-decoration: none;
-      font-size: 14px;
-    }
-
-    .med-icon-btn:hover { border-color: var(--border-strong); color: var(--text); }
-    .med-icon-btn.active { border-color: var(--brass); color: var(--brass); background: var(--brass-soft); }
-
-    .med-nav-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--r-pill);
-      border: 1px solid var(--border);
-      background: var(--row-bg);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .med-nav-btn:hover { border-color: var(--border-strong); background: var(--row-hover-bg); }
-
-    .med-play-btn {
-      width: 54px;
-      height: 54px;
+    .mw-play {
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       border: 1.5px solid var(--brass);
       background: var(--brass);
@@ -897,351 +723,130 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.16s ease, opacity 0.16s ease;
-      position: relative;
+      transition: transform 0.16s ease;
+      flex-shrink: 0;
     }
 
+    html[data-house="cashmere"] .mw-play,
     html[data-house="cashmere"] .med-play-btn {
       background: #1E1A17;
       border-color: #1E1A17;
       color: #FAF7F1;
     }
 
-    .med-play-btn:hover { transform: scale(1.04); }
-    .med-play-btn:active { transform: scale(0.97); }
+    .mw-play:hover { transform: scale(1.04); }
 
-    .med-status-msg {
-      font-size: 11.5px;
-      color: var(--amber);
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 10px;
-      border-radius: var(--r-btn);
-      background: var(--b-amber-bg);
-      border: 1px solid var(--b-amber-bd);
+    .mw-play-group { display: inline-flex; align-items: center; gap: 6px; }
+    .mw-step {
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface-subtle); color: var(--muted);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px;
+      transition: all 0.16s ease;
     }
+    .mw-step:hover { border-color: var(--border-strong); color: var(--brass); }
+    .mw-pills { display: flex; gap: 6px; flex-wrap: wrap; }
 
-    .med-status-msg.show { display: flex; }
-    .med-retry-btn {
-      background: none;
-      border: none;
-      color: var(--text);
-      font-size: 11px;
-      font-weight: 600;
-      text-decoration: underline;
-      cursor: pointer;
-    }
-
-    .med-list-toggle-row {
-      display: none;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 6px;
-      border-top: 1px solid var(--line-soft);
-    }
-
-    .med-list-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .med-row {
+    /* Floor 3: Funnel Strip + 5-Channel Quiet Rail + Quick Dock */
+    .funnel-rail {
       display: grid;
-      grid-template-columns: 26px 64px minmax(0, 1fr) auto;
-      gap: 10px;
-      align-items: center;
-      min-height: 50px;
-      padding: 8px 11px;
-      background: var(--row-bg);
-      border: 1px solid var(--line-soft);
-      border-radius: var(--r-inner);
-      cursor: pointer;
-      transition: border-color 0.16s ease, background-color 0.16s ease;
-      text-align: left;
-      width: 100%;
-    }
-
-    .med-row:hover {
-      border-color: var(--border-strong);
-      background: var(--row-hover-bg);
-    }
-
-    .med-row.active {
-      border-color: var(--border-strong);
-      border-left: 2.5px solid var(--brass);
-      background: var(--brass-soft);
-    }
-
-    .med-rom {
-      font-family: var(--f-serif);
-      font-size: 13px;
-      color: var(--brass);
-      text-align: center;
-    }
-
-    .med-row-title {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .med-row-sub {
-      font-size: 11px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 1px;
-    }
-
-    .med-row-right {
-      font-family: var(--f-mono);
-      font-size: 11px;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .eq-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 12px;
-    }
-
-    .eq-bars i {
-      display: block;
-      width: 2px;
-      background: var(--brass);
-      border-radius: 1px;
-      animation: eqBounce 0.9s ease-in-out infinite;
-    }
-
-    .eq-bars i:nth-child(1) { height: 5px; animation-delay: 0s; }
-    .eq-bars i:nth-child(2) { height: 11px; animation-delay: 0.2s; }
-    .eq-bars i:nth-child(3) { height: 7px; animation-delay: 0.4s; }
-
-    @keyframes eqBounce {
-      0%, 100% { transform: scaleY(0.45); }
-      50% { transform: scaleY(1); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .eq-bars i, .med-jump-pill.playing .med-jump-dot { animation: none; }
-    }
-
-    /* Floating Mini-Bar when scrolling */
-    .med-minibar {
-      position: fixed;
-      left: 12px;
-      right: 12px;
-      bottom: calc(10px + env(safe-area-inset-bottom));
-      max-width: 680px;
-      margin: 0 auto;
-      z-index: 80;
-      background: var(--topbar-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--r-card);
-      box-shadow: var(--shadow-top);
-      overflow: hidden;
-      transform: translateY(130%);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 0.26s ease, opacity 0.22s ease;
-    }
-
-    .med-minibar.show {
-      transform: translateY(0);
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .med-mini-prog {
-      height: 2px;
-      width: 0%;
-      background: var(--prog-fill);
-    }
-
-    .med-mini-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 12px;
-      min-height: 52px;
-    }
-
-    .med-mini-info {
-      min-width: 0;
-      flex: 1;
-      cursor: pointer;
-    }
-
-    .med-mini-title {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .med-mini-sub {
-      font-family: var(--f-mono);
-      font-size: 10.5px;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Analytics & Views */
-    .analytics-panel {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--r-card);
-      box-shadow: var(--shadow-card);
-      padding: 16px 18px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .f-step {
+      padding: 13px 16px;
+      border-right: 1px solid var(--line-soft);
+      position: relative;
+    }
+
+    .f-step:last-child { border-right: none; }
+    .f-lbl { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .f-val { font-size: 19px; color: var(--text); font-variant-numeric: tabular-nums; margin-top: 3px; }
+    .f-sub { font-size: 11px; color: var(--dim); margin-top: 2px; }
+
+    .channels-rail {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
       margin-bottom: 16px;
     }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .kpi-card {
-      background: var(--bg-deep);
+    .ch-cell {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--r-inner);
-      padding: 12px 14px;
-    }
-
-    .kpi-card.accent { border-left: 3px solid var(--brass); }
-
-    .kpi-lbl {
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .kpi-val {
-      font-size: 24px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-      line-height: 1.15;
-    }
-
-    .kpi-sub {
-      font-size: 11px;
-      color: var(--dim);
-      margin-top: 3px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .reels-list { display: flex; flex-direction: column; gap: 8px; }
-
-    .r-row {
-      display: grid;
-      grid-template-columns: 48px minmax(0, 1.4fr) minmax(120px, 0.8fr) auto;
-      gap: 12px;
-      align-items: center;
-      padding: 10px 12px;
-      background: var(--row-bg);
-      border: 1px solid var(--line-soft);
-      border-radius: var(--r-inner);
-    }
-
-    .r-date {
-      text-align: center;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--brass);
-      background: var(--bg-deep);
-      border: 1px solid var(--border);
-      border-radius: var(--r-btn);
-      padding: 5px 4px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .r-title {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text);
-      text-decoration: none;
-      display: block;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .r-title:hover { color: var(--brass); }
-
-    .r-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .r-bar-wrap { display: flex; align-items: center; gap: 8px; }
-
-    .r-bar {
-      flex: 1;
-      height: 6px;
-      background: var(--track-bg);
-      border-radius: var(--r-pill);
-      overflow: hidden;
-    }
-
-    .r-bar-fill {
-      height: 100%;
-      background: var(--prog-fill);
-      border-radius: var(--r-pill);
-    }
-
-    .r-views {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--brass);
-      min-width: 52px;
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .r-metrics {
+      border-radius: var(--r-card);
+      padding: 13px 14px;
       display: flex;
-      gap: 8px;
-      font-size: 11.5px;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .r-row.clickable {
+      flex-direction: column;
+      gap: 5px;
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+      min-width: 0;
     }
 
-    .r-row.clickable:hover {
-      border-color: var(--border-strong);
-      background: var(--row-hover-bg);
+    .ch-cell:hover { border-color: var(--border-strong); background: var(--row-hover-bg); }
+
+    .ch-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
 
-    .an-tabs, .tabs {
+    .ch-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--f-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+
+    .ch-ext {
+      font-size: 12px;
+      color: var(--dim);
+      text-decoration: none;
+      padding: 2px 4px;
+    }
+
+    .ch-ext:hover { color: var(--brass); }
+    .ch-val { font-size: 20px; color: var(--text); font-variant-numeric: tabular-nums; }
+    .ch-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .quick-dock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 16px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--r-card);
+    }
+
+    .dock-lbl {
+      font-family: var(--f-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .dock-links { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* =====================================================================
+       VIEW 2: МЕДИТАЦИИ (28 FULL TRACKS STUDIO)
+       ===================================================================== */
+    .med-controls-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .tabs, .an-tabs {
       display: inline-flex;
       flex-wrap: wrap;
       background: var(--bg-deep);
@@ -1257,7 +862,7 @@
       color: var(--muted);
       font-family: var(--f-body);
       font-size: 12px;
-      padding: 6px 11px;
+      padding: 5px 11px;
       border-radius: var(--r-btn);
       cursor: pointer;
       transition: all 0.15s ease;
@@ -1265,121 +870,111 @@
     }
 
     .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { background: var(--brass-soft); color: var(--brass); font-weight: 600; }
 
-    .tab-btn.active {
-      background: var(--brass-soft);
-      color: var(--brass);
-      font-weight: 600;
+    .med-grid {
+      display: grid;
+      grid-template-columns: 1.06fr 1fr;
+      gap: 20px;
+      align-items: start;
     }
 
-    .r-empty {
-      font-size: 12.5px;
-      color: var(--muted);
-      padding: 12px;
-      text-align: center;
+    .med-deck {
       background: var(--bg-deep);
+      border: 1px solid var(--border);
       border-radius: var(--r-inner);
-      border: 1px dashed var(--border);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
     }
 
-    .r-empty code {
-      font-family: var(--f-mono);
-      font-size: 11.5px;
-      padding: 1px 5px;
+    .med-deck-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .med-hz-eye { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+    .med-now-title { font-family: var(--f-head); font-size: 22px; font-weight: 400; color: var(--text); line-height: 1.2; }
+    .med-now-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+    .med-wave-box {
+      width: 100%;
+      height: 82px;
+      border-radius: var(--r-btn);
       background: var(--surface-subtle);
       border: 1px solid var(--line-soft);
-      border-radius: var(--r-btn);
-      color: var(--text);
+      overflow: hidden;
     }
 
-    /* Main 2-column grid */
-    .main-grid {
+    .med-wave-box canvas { width: 100%; height: 100%; display: block; }
+
+    .med-scrub-hit { height: 38px; display: flex; align-items: center; cursor: pointer; touch-action: none; position: relative; }
+    .med-scrub-track { width: 100%; height: 4px; background: var(--track-bg); border-radius: var(--r-pill); position: relative; transition: height 0.15s ease; }
+    .med-scrub-hit:hover .med-scrub-track, .med-scrub-hit.dragging .med-scrub-track { height: 6px; }
+    .med-scrub-buf { position: absolute; left: 0; top: 0; bottom: 0; background: var(--border); border-radius: var(--r-pill); width: 0%; }
+    .med-scrub-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--prog-fill); border-radius: var(--r-pill); width: 0%; }
+    .med-scrub-thumb { position: absolute; top: 50%; left: 0%; width: 12px; height: 12px; border-radius: 50%; background: var(--brass); border: 2px solid var(--bg-deep); transform: translate(-50%, -50%); pointer-events: none; }
+
+    .med-time-row { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .med-time-btn { background: none; border: none; color: inherit; font: inherit; cursor: pointer; }
+
+    .med-transport { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .med-transport-center { display: flex; align-items: center; gap: 12px; }
+
+    .med-icon-btn {
+      width: 38px; height: 38px; border-radius: var(--r-pill);
+      border: 1px solid var(--border); background: var(--surface-subtle); color: var(--text-soft);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none; font-size: 14px;
+    }
+    .med-icon-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .med-icon-btn.active { border-color: var(--brass); color: var(--brass); background: var(--brass-soft); }
+
+    .med-nav-btn {
+      width: 44px; height: 44px; border-radius: var(--r-pill);
+      border: 1px solid var(--border); background: var(--surface-subtle); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .med-nav-btn:hover { border-color: var(--border-strong); background: var(--row-hover-bg); }
+
+    .med-play-btn {
+      width: 54px; height: 54px; border-radius: 50%;
+      border: 1.5px solid var(--brass); background: var(--brass); color: #0E0E0D;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+    .med-play-btn:hover { transform: scale(1.04); }
+
+    .med-status-msg {
+      font-size: 11.5px; color: var(--amber); display: none; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 6px 10px; border-radius: var(--r-btn); background: var(--b-amber-bg); border: 1px solid var(--b-amber-bd);
+    }
+    .med-status-msg.show { display: flex; }
+    .med-retry-btn { background: none; border: none; color: var(--text); font-size: 11px; font-weight: 600; text-decoration: underline; cursor: pointer; }
+
+    .med-list-wrap { display: flex; flex-direction: column; }
+
+    .med-row {
       display: grid;
-      grid-template-columns: 1.65fr 1fr;
-      gap: 16px;
-      align-items: start;
-      margin-top: 6px;
-    }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--r-card);
-      box-shadow: var(--shadow-card);
-      padding: 16px 18px;
-      min-width: 0;
-    }
-
-    /* Ratio 8:2 strip */
-    .ratio-strip {
-      display: flex;
+      grid-template-columns: 26px 64px minmax(0, 1fr) auto;
+      gap: 10px;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      background: var(--bg-deep);
-      border: 1px solid var(--border);
-      border-radius: var(--r-inner);
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+      min-height: 52px;
+      padding: 8px 10px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line-soft);
+      border-left: 2px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .ratio-label { font-size: 12px; color: var(--muted); }
-    .ratio-label strong { color: var(--brass); }
+    .med-row:last-child { border-bottom: none; }
+    .med-row:hover { background: var(--row-hover-bg); }
+    .med-row.active { background: var(--brass-soft); border-left-color: var(--brass); }
 
-    /* Queue list */
-    .queue-list { display: flex; flex-direction: column; gap: 9px; }
-
-    .q-item {
-      display: grid;
-      grid-template-columns: 44px minmax(0, 1fr) auto;
-      gap: 12px;
-      align-items: center;
-      padding: 11px 12px;
-      background: var(--row-bg);
-      border: 1px solid var(--line-soft);
-      border-radius: var(--r-inner);
-    }
-
-    .q-item.published {
-      border-left: 2px solid var(--brass);
-      background: var(--row-pub-bg);
-    }
-
-    .q-day {
-      text-align: center;
-      padding: 6px 4px;
-      border-radius: var(--r-btn);
-      background: var(--bg-deep);
-      border: 1px solid var(--border);
-    }
-
-    .q-day-w { font-size: 11px; font-weight: 700; color: var(--brass); letter-spacing: 0.05em; }
-    .q-day-d { font-size: 10px; color: var(--dim); font-variant-numeric: tabular-nums; }
-
-    .q-title { font-size: 13.5px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
-
-    .q-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .tone-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-      vertical-align: middle;
-      margin-right: 3px;
-    }
-
-    .tone-emerald { background: var(--brass); box-shadow: var(--tone-glow-1); }
-    .tone-amber { background: var(--amber); box-shadow: var(--tone-glow-2); }
-    .tone-platinum { background: var(--platinum); }
+    .med-rom { font-family: var(--f-serif); font-size: 13px; color: var(--brass); text-align: center; }
+    .med-row-title { font-size: 13px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .med-row-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .med-row-right { font-family: var(--f-mono); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; display: flex; align-items: center; }
 
     .hz-pill {
       font-family: var(--f-mono);
@@ -1388,251 +983,376 @@
       background: var(--accent-soft);
       border: 1px solid var(--border);
       border-radius: var(--r-btn);
-      padding: 1px 6px;
-      font-variant-numeric: tabular-nums;
+      padding: 2px 6px;
       text-align: center;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
-    .q-status {
-      text-align: right;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-    }
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .eq-bars i { display: block; width: 2px; background: var(--brass); border-radius: 1px; animation: eqBounce 0.9s ease-in-out infinite; }
+    .eq-bars i:nth-child(1) { height: 5px; }
+    .eq-bars i:nth-child(2) { height: 11px; animation-delay: 0.2s; }
+    .eq-bars i:nth-child(3) { height: 7px; animation-delay: 0.4s; }
+    @keyframes eqBounce { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
 
-    /* Demand Pulse & Gates */
-    .demand-grid {
+    /* =====================================================================
+       VIEW 3: СТАТИСТИКА & VIEW 4: РИТМ
+       ===================================================================== */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .kpi-card { background: var(--bg-deep); border: 1px solid var(--border); border-radius: var(--r-inner); padding: 13px 15px; }
+    .kpi-card.accent { border-left: 3px solid var(--brass); }
+    .kpi-lbl { font-family: var(--f-mono); font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+    .kpi-val { font-size: 24px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text); line-height: 1.15; }
+    .kpi-sub { font-size: 11px; color: var(--dim); margin-top: 3px; }
+
+    .r-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .d-card {
-      background: var(--bg-deep);
-      border: 1px solid var(--border);
-      border-radius: var(--r-inner);
-      padding: 11px 10px;
-      text-align: center;
-    }
-
-    .d-ico { font-size: 18px; margin-bottom: 3px; }
-    .d-num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
-    .d-lbl { font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.25; }
-
-    .gates-list { display: flex; flex-direction: column; gap: 8px; }
-
-    .gate-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 9px 11px;
-      border-radius: var(--r-inner);
-      background: var(--row-bg);
-      border: 1px solid var(--line-soft);
-    }
-
-    .gate-check {
-      width: 18px;
-      height: 18px;
-      border-radius: var(--r-btn);
-      border: 1.5px solid var(--border-strong);
-      display: flex;
+      grid-template-columns: 48px minmax(0, 1.4fr) minmax(110px, 0.8fr) auto;
+      gap: 12px;
       align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      flex-shrink: 0;
-      margin-top: 1px;
-      color: var(--dim);
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--line-soft);
     }
+    .r-row:last-child { border-bottom: none; }
+    .r-row.clickable { cursor: pointer; }
+    .r-row.clickable:hover { background: var(--row-hover-bg); }
+    .r-date { text-align: center; font-family: var(--f-mono); font-size: 11px; color: var(--brass); background: var(--bg-deep); border: 1px solid var(--border); border-radius: var(--r-btn); padding: 4px; }
+    .r-title { font-size: 13px; font-weight: 500; color: var(--text); text-decoration: none; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .r-title:hover { color: var(--brass); }
+    .r-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .r-bar-wrap { display: flex; align-items: center; gap: 8px; }
+    .r-bar { flex: 1; height: 5px; background: var(--track-bg); border-radius: var(--r-pill); overflow: hidden; }
+    .r-bar-fill { height: 100%; background: var(--prog-fill); border-radius: var(--r-pill); }
+    .r-views { font-size: 13px; font-weight: 600; color: var(--brass); min-width: 44px; text-align: right; font-variant-numeric: tabular-nums; }
+    .r-metrics { display: flex; gap: 8px; font-size: 11.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .r-empty { font-size: 12.5px; color: var(--muted); padding: 14px; text-align: center; background: var(--bg-deep); border-radius: var(--r-inner); border: 1px dashed var(--border); }
 
-    .gate-check.done {
-      background: var(--brass-soft);
-      border-color: var(--brass);
-      color: var(--brass);
+    .rhythm-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; align-items: start; }
+
+    .ratio-line {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding-bottom: 12px; margin-bottom: 8px; border-bottom: 1px solid var(--line-soft);
+      font-size: 12px; color: var(--muted);
     }
+    .ratio-line strong { color: var(--brass); }
 
+    .q-item {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 11px 6px;
+      border-bottom: 1px solid var(--line-soft);
+      border-left: 2px solid transparent;
+    }
+    .q-item:last-child { border-bottom: none; }
+    .q-item.published { border-left-color: var(--brass); padding-left: 10px; background: var(--row-pub-bg); }
+    .q-day { text-align: center; padding: 5px 4px; border-radius: var(--r-btn); background: var(--bg-deep); border: 1px solid var(--border); }
+    .q-day-w { font-size: 10.5px; font-weight: 700; color: var(--brass); }
+    .q-day-d { font-size: 10px; color: var(--dim); font-variant-numeric: tabular-nums; }
+    .q-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+
+    .assets-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .asset-card {
+      background: var(--bg-deep); border: 1px solid var(--border); border-radius: var(--r-inner);
+      padding: 12px 13px; display: flex; flex-direction: column; gap: 4px; text-decoration: none;
+      transition: border-color 0.16s ease;
+    }
+    .asset-card:hover { border-color: var(--border-strong); }
+    .asset-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .asset-name { font-size: 12.5px; font-weight: 500; color: var(--text); }
+    .asset-sub { font-size: 11px; color: var(--muted); }
+
+    .gate-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 4px; border-bottom: 1px solid var(--line-soft); }
+    .gate-row:last-child { border-bottom: none; }
+    .gate-check {
+      width: 17px; height: 17px; border-radius: var(--r-btn); border: 1.5px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center; font-size: 10.5px; flex-shrink: 0; margin-top: 2px; color: var(--dim);
+    }
+    .gate-check.done { background: var(--brass-soft); border-color: var(--brass); color: var(--brass); }
     .gate-title { font-size: 12.5px; color: var(--text); }
     .gate-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    .footer {
-      margin-top: 22px;
-      padding-top: 14px;
+    /* Persistent Floating Mini-Player */
+    .med-minibar {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      max-width: 540px;
+      margin: 0 auto;
+      z-index: 80;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow-top);
+      overflow: hidden;
+      transform: translateY(140%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.24s ease, opacity 0.2s ease;
+    }
+
+    .med-minibar.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .med-mini-prog { height: 2px; width: 0%; background: var(--prog-fill); }
+    .med-mini-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 12px; min-height: 50px; }
+    .med-mini-info { min-width: 0; flex: 1; cursor: pointer; }
+    .med-mini-title { font-size: 12.5px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .med-mini-sub { font-family: var(--f-mono); font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    /* Mobile Bottom Tab Bar (iPhone thumb zone) */
+    .mob-tabbar {
+      display: none;
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 90;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
       border-top: 1px solid var(--border);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .mob-tab {
+      position: relative;
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 2px;
+      font-family: var(--f-body);
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    .mob-tab.active { color: var(--brass); font-weight: 500; }
+    .mob-tab svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+    .mob-tab.audio-on::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: calc(50% - 14px);
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--brass);
+    }
+
+    .footer {
+      margin-top: 26px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-soft);
       display: flex;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      font-size: 11px;
+      font-family: var(--f-mono);
+      font-size: 10.5px;
       color: var(--dim);
     }
 
     .hidden { display: none !important; }
 
     /* =====================================================================
-       HOUSE-SPECIFIC ARCHITECTURAL SIGNATURES
+       HOUSE-SPECIFIC ARCHITECTURAL SIGNATURES (STRUER / COMO / GENÈVE / KYOTO)
        ===================================================================== */
-    /* 01 · STRUER */
     html[data-house="titanium"] .dot-live { box-shadow: 0 0 8px rgba(125, 156, 138, 0.85); }
-    html[data-house="titanium"] .p-card.primary,
-    html[data-house="titanium"] .kpi-card.accent { box-shadow: inset 0 1px 0 rgba(223, 200, 162, 0.16); }
     html[data-house="titanium"] .tab-btn.active { background: #23211D; border: 1px solid var(--brass); color: var(--brass); }
 
-    /* 02 · COMO */
-    html[data-house="cashmere"] .sw-btn.on { background: #1E1A17; color: #FAF7F1; }
-    html[data-house="cashmere"] .tab-btn.active { background: #1E1A17; color: #FAF7F1; font-weight: 500; }
-    html[data-house="cashmere"] .p-card.primary { border: 1px solid rgba(63, 107, 84, 0.24); border-left: 1px solid rgba(63, 107, 84, 0.24); }
-    html[data-house="cashmere"] .kpi-card { background: #F5F0E6; }
-    html[data-house="cashmere"] .kpi-card.accent { background: #E6EDE4; border-left: 3px solid var(--accent); }
-    html[data-house="cashmere"] .wordmark { letter-spacing: 0.30em; color: #1E1A17; }
-    html[data-house="cashmere"] .p-metric,
+    html[data-house="cashmere"] .sw-btn.on,
+    html[data-house="cashmere"] .nav-tab.active,
+    html[data-house="cashmere"] .tab-btn.active { background: #1E1A17; color: #FAF7F1; }
+    html[data-house="cashmere"] .wordmark { color: #1E1A17; letter-spacing: 0.30em; }
+    html[data-house="cashmere"] .lever-val,
     html[data-house="cashmere"] .kpi-val,
-    html[data-house="cashmere"] .d-num { font-family: var(--f-head); font-weight: 400; }
+    html[data-house="cashmere"] .ch-val { font-family: var(--f-head); font-weight: 400; }
 
-    /* 03 · GENÈVE */
     html[data-house="slate"] .topbar,
-    html[data-house="slate"] .med-panel,
-    html[data-house="slate"] .analytics-panel {
+    html[data-house="slate"] .lever-strip {
       border-top: 3px double rgba(201, 142, 110, 0.45);
-      border-bottom: 3px double rgba(201, 142, 110, 0.30);
+      border-bottom: 3px double rgba(201, 142, 110, 0.32);
     }
-    html[data-house="slate"] .kicker::before,
-    html[data-house="slate"] .kicker::after { content: " ◆ "; color: var(--brass); font-size: 7px; vertical-align: 1px; }
-    html[data-house="slate"] .p-card.primary { outline: 1px solid rgba(201, 142, 110, 0.16); outline-offset: 4px; }
-    html[data-house="slate"] .p-metric,
+    html[data-house="slate"] .nav-tab.active::before { content: "◆ "; font-size: 7px; color: var(--accent); }
+    html[data-house="slate"] .lever-val,
     html[data-house="slate"] .kpi-val,
-    html[data-house="slate"] .d-num { font-family: var(--f-head); font-weight: 400; letter-spacing: 0.01em; }
-    html[data-house="slate"] .tab-btn.active { background: rgba(201, 142, 110, 0.18); color: var(--brass); border-bottom: 1.5px solid var(--accent); }
+    html[data-house="slate"] .ch-val { font-family: var(--f-head); font-weight: 400; }
 
-    /* 04 · KYOTO */
     html[data-house="kyoto"] .topbar,
-    html[data-house="kyoto"] .med-panel,
-    html[data-house="kyoto"] .analytics-panel,
-    html[data-house="kyoto"] .panel {
+    html[data-house="kyoto"] .lever-strip,
+    html[data-house="kyoto"] .panel,
+    html[data-house="kyoto"] .funnel-rail {
       border: none;
       border-top: 1px solid var(--border);
       border-left: 2px solid var(--accent);
     }
-    html[data-house="kyoto"] .p-card { border: none; border-top: 1px solid var(--border); border-bottom: 1px solid var(--line-soft); }
-    html[data-house="kyoto"] .p-card.primary { border-left: 2px solid var(--accent); border-top: 1px solid var(--accent); }
-    html[data-house="kyoto"] .r-row,
-    html[data-house="kyoto"] .q-item,
-    html[data-house="kyoto"] .gate-row,
-    html[data-house="kyoto"] .med-row { border: none; border-bottom: 1px solid var(--line-soft); }
-    html[data-house="kyoto"] .q-item.published,
-    html[data-house="kyoto"] .med-row.active { border-left: 2px solid var(--accent); }
+    html[data-house="kyoto"] .ch-cell { border: none; border-top: 1px solid var(--border); border-bottom: 1px solid var(--line-soft); }
     html[data-house="kyoto"] .sw-btn.on { background: var(--accent); color: #151412; }
+    html[data-house="kyoto"] .nav-tab.active,
     html[data-house="kyoto"] .tab-btn.active { background: transparent; color: var(--brass); border-bottom: 2px solid var(--accent); }
 
     /* Responsive */
-    @media (max-width: 980px) {
-      .platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .med-grid { grid-template-columns: 1fr; }
+    @media (max-width: 960px) {
+      .lever-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lever-cell { border-bottom: 1px solid var(--line-soft); }
+      .summary-pair, .med-grid, .rhythm-grid { grid-template-columns: 1fr; }
+      .funnel-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .channels-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .r-row { grid-template-columns: 46px minmax(0, 1fr); }
-      .r-bar-wrap, .r-metrics { grid-column: 1 / -1; }
-      .main-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 760px) {
-      .topbar { flex-direction: column; align-items: stretch; }
-      .topbar-right { align-items: stretch; width: 100%; }
-      .topbar-pills { justify-content: space-between; }
-      .sync-box { text-align: left; }
+      body { padding: calc(10px + env(safe-area-inset-top)) 12px calc(86px + env(safe-area-inset-bottom)); }
+      body.has-minibar { padding-bottom: calc(146px + env(safe-area-inset-bottom)); }
+      .topbar { min-height: 52px; padding: 8px 12px; margin-bottom: 16px; }
+      .avatar { width: 30px; height: 30px; }
+      .wordmark { font-size: 16px; letter-spacing: 0.28em; }
+      .sync-mini { display: none; }
+      .main-nav, .style-sw { display: none; }
+      .mob-house-btn { display: inline-flex; }
+      .mob-tabbar { display: grid; }
+      .med-minibar { left: 10px; right: 10px; bottom: calc(64px + env(safe-area-inset-bottom)); }
+      .panel { padding: 15px; }
+      .lever-cell { padding: 14px 15px; }
+      .lever-val { font-size: 24px; }
+      .channels-rail { grid-template-columns: 1fr; gap: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-card); overflow: hidden; }
+      .ch-cell, html[data-house="kyoto"] .ch-cell { border: none; border-bottom: 1px solid var(--line-soft); border-radius: 0; flex-direction: row; align-items: center; justify-content: space-between; padding: 11px 14px; }
+      .ch-cell:last-child, html[data-house="kyoto"] .ch-cell:last-child { border-bottom: none; }
+      .ch-sub { display: none; }
+      .r-row { grid-template-columns: 44px minmax(0, 1fr); }
+      .r-bar-wrap, .r-metrics { grid-column: 1 / -1; }
+      .assets-grid { grid-template-columns: 1fr; }
+      .ritual-row { grid-template-columns: 20px minmax(0, 1fr); }
+      .ritual-time { display: none; }
+      .ritual-time-mob { display: inline; }
+      .ritual-actions { grid-column: 2; padding-top: 4px; }
     }
 
-    @media (max-width: 560px) {
-      body { padding: calc(12px + env(safe-area-inset-top)) 10px calc(86px + env(safe-area-inset-bottom)); }
-      .wrap { width: 100%; max-width: 100%; overflow-x: hidden; }
-      .topbar { padding: 13px 13px; }
-      .wordmark { font-size: 21px; }
-      .style-sw {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        width: 100%;
-        gap: 2px;
-        padding: 3px;
-      }
-      .sw-lbl { display: none; }
-      .sw-btn { padding: 6px 2px; font-size: 9.5px; letter-spacing: 0.02em; gap: 3px; min-width: 0; }
-      .sw-dot { width: 5px; height: 5px; }
-      .topbar-pills { justify-content: flex-start; gap: 6px; }
-      .sync-pill, .med-jump-pill { font-size: 10.5px; padding: 4px 9px; }
-      .platforms { grid-template-columns: 1fr; gap: 10px; }
-      .p-card { padding: 13px 14px; min-width: 0; }
-      .p-metric { font-size: 22px; }
-      .med-panel { padding: 12px; }
-      .med-deck { padding: 12px 13px; min-width: 0; }
-      .med-deck-head { flex-wrap: wrap; }
-      .med-controls-top { width: 100%; }
-      .med-wave-box { height: 60px; }
-      .med-list-toggle-row { display: flex; }
-      .med-list-wrap.mobile-collapsed { display: none; }
-      .med-row { grid-template-columns: 20px 56px minmax(0, 1fr) auto; gap: 7px; padding: 8px 9px; }
-      .r-metrics { flex-wrap: wrap; white-space: normal; }
-      .q-item { grid-template-columns: 40px minmax(0, 1fr); }
-      .q-status { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; padding-top: 4px; border-top: 1px solid var(--line-soft); }
+    @media (prefers-reduced-motion: reduce) {
+      .eq-bars i, .nav-tab.audio-on .nav-audio-dot { animation: none; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <!-- ULTRACLEAN HEADER -->
     <header class="topbar">
       <div class="brand">
         <img class="avatar" src="./avatar_tok.jpg" alt="T O K" />
-        <div class="brand-meta">
-          <div class="kicker">Личный пульт · Авторский проект</div>
+        <div class="brand-txt">
           <div class="wordmark">T O K</div>
-          <div class="tagline">О душе, энергии, циклах и твоём выборе</div>
+          <div class="sync-mini" id="syncMini" title="Автообновление: 09:35 · 15:05 · 21:05 МСК"><span class="dot-live"></span><span id="updatedShort">...</span></div>
         </div>
       </div>
-      <div class="topbar-right">
-        <div class="style-sw" role="radiogroup" aria-label="Выбор стиля Хаба">
-          <span class="sw-lbl">TONE</span>
-          <button type="button" class="sw-btn on" data-set-house="titanium" aria-checked="true" role="radio" title="Struer · датский звук и титан"><span class="sw-dot" style="background:#0E0E0D"></span>STRUER</button>
-          <button type="button" class="sw-btn" data-set-house="cashmere" aria-checked="false" role="radio" title="Como · итальянский шёлк и кашемир"><span class="sw-dot" style="background:#F2ECE1"></span>COMO</button>
-          <button type="button" class="sw-btn" data-set-house="slate" aria-checked="false" role="radio" title="Genève · швейцарское часовое искусство"><span class="sw-dot" style="background:#0D1117"></span>GENÈVE</button>
-          <button type="button" class="sw-btn" data-set-house="kyoto" aria-checked="false" role="radio" title="Kyoto · тишина и обожжённый кедр"><span class="sw-dot" style="background:#151412"></span>KYOTO</button>
-        </div>
-        <div class="topbar-pills">
-          <button type="button" class="med-jump-pill" id="medJumpBtn" onclick="jumpToMeditations()">
-            <span class="med-jump-dot"></span>
-            <span>♪ Медитации · 28</span>
-          </button>
-          <div class="sync-pill"><span class="dot-live"></span><span id="updatedAt">Обновлено: ...</span></div>
-        </div>
-        <div class="sync-box">
-          <div class="sync-sub">Автообновление: 09:35 · 15:05 · 21:05 МСК · 0 ₽</div>
-        </div>
+
+      <nav class="main-nav" aria-label="Разделы Хаба">
+        <button type="button" class="nav-tab active" data-view="summary" onclick="openView('summary')">Сводка</button>
+        <button type="button" class="nav-tab" id="navTabMed" data-view="meditations" onclick="openView('meditations')"><span class="nav-audio-dot"></span>Медитации</button>
+        <button type="button" class="nav-tab" data-view="stats" onclick="openView('stats')">Статистика</button>
+        <button type="button" class="nav-tab" data-view="rhythm" onclick="openView('rhythm')">Ритм</button>
+      </nav>
+
+      <div class="style-sw" role="radiogroup" aria-label="4 стиля">
+        <button type="button" class="sw-btn on" data-set-house="titanium" title="Struer · титан"><span class="sw-dot" style="background:#3A362E"></span>STRUER</button>
+        <button type="button" class="sw-btn" data-set-house="cashmere" title="Como · кашемир"><span class="sw-dot" style="background:#F2ECE1"></span>COMO</button>
+        <button type="button" class="sw-btn" data-set-house="slate" title="Genève · часовая классика"><span class="sw-dot" style="background:#2C3E58"></span>GENÈVE</button>
+        <button type="button" class="sw-btn" data-set-house="kyoto" title="Kyoto · кедр"><span class="sw-dot" style="background:#9E6A52"></span>KYOTO</button>
       </div>
+
+      <button type="button" class="mob-house-btn" id="mobHouseBtn" onclick="toggleMobHouseDrawer()">
+        <span class="sw-dot" id="mobHouseDot" style="background:#3A362E"></span>
+        <span id="mobHouseLbl">STRUER</span> ▾
+      </button>
     </header>
 
-    <section>
-      <div class="sec-head">
-        <h2 class="sec-title">Пульс площадок · <span>5 витрин</span></h2>
-        <div class="sec-note">Только живые факты, 72-ФЗ и 152-ФЗ чисто</div>
-      </div>
-      <div class="platforms" id="platformsGrid"></div>
-    </section>
+    <div class="mob-house-drawer" id="mobHouseDrawer">
+      <button type="button" class="sw-btn on" data-set-house="titanium"><span class="sw-dot" style="background:#3A362E"></span>STRUER</button>
+      <button type="button" class="sw-btn" data-set-house="cashmere"><span class="sw-dot" style="background:#F2ECE1"></span>COMO</button>
+      <button type="button" class="sw-btn" data-set-house="slate"><span class="sw-dot" style="background:#2C3E58"></span>GENÈVE</button>
+      <button type="button" class="sw-btn" data-set-house="kyoto"><span class="sw-dot" style="background:#9E6A52"></span>KYOTO</button>
+    </div>
 
-    <section id="meditations">
-      <div class="sec-head">
-        <h2 class="sec-title">Медитации T O K · <span>28 полных записей</span></h2>
-        <div class="med-controls-top">
-          <div class="tabs" role="group" aria-label="Длительность">
-            <button type="button" class="tab-btn active" id="durBtn5" onclick="setMedDur('5m')">5 мин</button>
-            <button type="button" class="tab-btn" id="durBtn15" onclick="setMedDur('15m')">15 мин</button>
+    <!-- =================================================================
+         VIEW 1: СВОДКА (10-СЕКУНДНЫЙ ПУЛЬТ ОСНОВАТЕЛЯ)
+         ================================================================= -->
+    <main id="view-summary" class="view active">
+      <!-- Floor 1: 4 Growth Levers -->
+      <section class="lever-strip" id="leverStrip"></section>
+
+      <!-- Floor 2: Daily Growth Rituals + 1-Tap Meditation -->
+      <section class="summary-pair">
+        <div class="panel">
+          <div class="sec-head">
+            <h2 class="sec-title">Рычаги дня · <span id="ritualProgress">0 / 4</span></h2>
+            <button type="button" class="sec-link" onclick="openView('rhythm')">Вся очередь →</button>
           </div>
-          <div class="tabs" role="group" aria-label="Формат">
-            <button type="button" class="tab-btn active" id="modeBtnVoice" onclick="setMedMode('voice')">С голосом</button>
-            <button type="button" class="tab-btn" id="modeBtnInst" onclick="setMedMode('inst')">Инструментал</button>
+          <div class="ritual-list" id="ritualList"></div>
+        </div>
+
+        <div class="panel med-widget">
+          <div class="sec-head" style="margin-bottom:0;">
+            <h2 class="sec-title">Медитация · <span id="mwHzSpan">528 Гц</span></h2>
+            <button type="button" class="sec-link" onclick="openView('meditations')">Все 28 →</button>
+          </div>
+          <div>
+            <div style="font-size:17px;font-family:var(--f-head);color:var(--text);" id="mwTitle">Возвращение в тело</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px;" id="mwSub">Ясность · 5 мин · С голосом</div>
+          </div>
+          <div class="mw-wave"><canvas id="mwWaveCanvas"></canvas></div>
+          <div class="mw-controls">
+            <div class="mw-play-group">
+              <button type="button" class="mw-step" onclick="stepMedTrack(-1)" aria-label="Предыдущая частота">‹</button>
+              <button type="button" class="mw-play" id="mwPlayBtn" onclick="toggleMedPlay()" aria-label="Воспроизвести медитацию">
+                <svg id="mwPlayIco" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+              <button type="button" class="mw-step" onclick="stepMedTrack(1)" aria-label="Следующая частота">›</button>
+            </div>
+            <div class="mw-pills">
+              <div class="tabs">
+                <button type="button" class="tab-btn active" id="mwDur5" onclick="setMedDur('5m')">5м</button>
+                <button type="button" class="tab-btn" id="mwDur15" onclick="setMedDur('15m')">15м</button>
+              </div>
+              <div class="tabs">
+                <button type="button" class="tab-btn active" id="mwModeV" onclick="setMedMode('voice')">Голос</button>
+                <button type="button" class="tab-btn" id="mwModeI" onclick="setMedMode('inst')">Инстр</button>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="med-panel">
+      <!-- Floor 3: Funnel + Quiet 5-Channel Rail -->
+      <section class="funnel-rail" id="funnelRail"></section>
+      <section class="channels-rail" id="channelsRail"></section>
+    </main>
+
+    <!-- =================================================================
+         VIEW 2: МЕДИТАЦИИ (28 ПОЛНЫХ СТУДИЙНЫХ КОМПОЗИЦИЙ)
+         ================================================================= -->
+    <section id="view-meditations" class="view">
+      <div class="panel">
+        <div class="sec-head">
+          <h2 class="sec-title">Медитации T O K · <span>28 полных записей</span></h2>
+          <div class="med-controls-top">
+            <div class="tabs" role="group" aria-label="Длительность">
+              <button type="button" class="tab-btn active" id="durBtn5" onclick="setMedDur('5m')">5 мин</button>
+              <button type="button" class="tab-btn" id="durBtn15" onclick="setMedDur('15m')">15 мин</button>
+            </div>
+            <div class="tabs" role="group" aria-label="Формат">
+              <button type="button" class="tab-btn active" id="modeBtnVoice" onclick="setMedMode('voice')">С голосом</button>
+              <button type="button" class="tab-btn" id="modeBtnInst" onclick="setMedMode('inst')">Инструментал</button>
+            </div>
+          </div>
+        </div>
+
         <div class="med-grid">
           <div class="med-deck">
             <div class="med-deck-head">
@@ -1644,11 +1364,9 @@
               <span class="badge b-brass" id="medNowBadge">5 мин · С голосом</span>
             </div>
 
-            <div class="med-wave-box">
-              <canvas id="medWaveCanvas"></canvas>
-            </div>
+            <div class="med-wave-box"><canvas id="medWaveCanvas"></canvas></div>
 
-            <div class="med-scrub-wrap">
+            <div>
               <div class="med-scrub-hit" id="medScrubHit" role="slider" tabindex="0" aria-label="Позиция воспроизведения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                 <div class="med-scrub-track">
                   <div class="med-scrub-buf" id="medScrubBuf"></div>
@@ -1658,7 +1376,7 @@
               </div>
               <div class="med-time-row">
                 <span id="medTimeCur">00:00</span>
-                <button type="button" class="med-time-btn" id="medTimeDur" onclick="toggleMedRemaining()" title="Переключить оставшееся время">05:00</button>
+                <button type="button" class="med-time-btn" id="medTimeDur" onclick="toggleMedRemaining()">05:00</button>
               </div>
             </div>
 
@@ -1684,128 +1402,257 @@
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               </a>
             </div>
-
-            <div class="med-list-toggle-row">
-              <span class="sec-note">Библиотека: 7 частот</span>
-              <button type="button" class="tab-btn active" id="medListToggleBtn" onclick="toggleMedListMobile()">7 частот ▾</button>
-            </div>
           </div>
 
           <div class="med-list-wrap" id="medListWrap"></div>
         </div>
       </div>
-
-      <audio id="tokAudio" preload="none" playsinline webkit-playsinline x-webkit-airplay="allow"></audio>
     </section>
 
-    <section>
-      <div class="sec-head">
-        <h2 class="sec-title">Статистика и просмотры · <span id="anTitleSpan">Все 5 площадок</span></h2>
-        <div class="an-tabs" id="anTabs">
-          <button class="tab-btn active" data-an="all" onclick="switchAnTab('all')">Все 5</button>
-          <button class="tab-btn" data-an="ig" onclick="switchAnTab('ig')">Instagram</button>
-          <button class="tab-btn" data-an="tg" onclick="switchAnTab('tg')">Telegram</button>
-          <button class="tab-btn" data-an="vk" onclick="switchAnTab('vk')">ВКонтакте</button>
-          <button class="tab-btn" data-an="tt" onclick="switchAnTab('tt')">TikTok</button>
-          <button class="tab-btn" data-an="yt" onclick="switchAnTab('yt')">YouTube</button>
-        </div>
-      </div>
-      <div class="analytics-panel">
-        <div class="kpi-grid" id="kpiGrid"></div>
-        <div class="reels-list" id="reelsStatsList"></div>
-      </div>
-    </section>
-
-    <div class="main-grid">
-      <section class="panel">
-        <div class="sec-head" style="margin-top:0;">
-          <h2 class="sec-title">Очередь выходов · <span>Ритм</span></h2>
-          <div class="tabs">
-            <button class="tab-btn active" id="tabW1" onclick="switchTab('w1')">Неделя 1 (ПН–ВС)</button>
-            <button class="tab-btn" id="tabF9" onclick="switchTab('f9')">Первые 9 Reels</button>
+    <!-- =================================================================
+         VIEW 3: СТАТИСТИКА (5 ПЛОЩАДОК)
+         ================================================================= -->
+    <section id="view-stats" class="view">
+      <div class="panel">
+        <div class="sec-head">
+          <h2 class="sec-title">Статистика · <span id="anTitleSpan">Все 5 площадок</span></h2>
+          <div class="an-tabs" id="anTabs">
+            <button type="button" class="tab-btn active" data-an="all" onclick="switchAnTab('all')">Все 5</button>
+            <button type="button" class="tab-btn" data-an="ig" onclick="switchAnTab('ig')">Instagram</button>
+            <button type="button" class="tab-btn" data-an="tg" onclick="switchAnTab('tg')">Telegram</button>
+            <button type="button" class="tab-btn" data-an="vk" onclick="switchAnTab('vk')">ВКонтакте</button>
+            <button type="button" class="tab-btn" data-an="tt" onclick="switchAnTab('tt')">TikTok</button>
+            <button type="button" class="tab-btn" data-an="yt" onclick="switchAnTab('yt')">YouTube</button>
           </div>
         </div>
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div id="reelsStatsList"></div>
+      </div>
+    </section>
 
-        <div class="ratio-strip" id="ratioStrip"></div>
-        <div class="queue-list" id="queueW1"></div>
-        <div class="queue-list hidden" id="queueF9"></div>
-      </section>
-
-      <aside class="panel">
-        <div class="sec-head" style="margin-top:0;">
-          <h2 class="sec-title">Пульс спроса · <span>Тихий анонс 4</span></h2>
+    <!-- =================================================================
+         VIEW 4: РИТМ, АКТИВЫ И ГЕЙТЫ
+         ================================================================= -->
+    <section id="view-rhythm" class="view">
+      <div class="rhythm-grid">
+        <div class="panel">
+          <div class="sec-head">
+            <h2 class="sec-title">Очередь выходов · <span>Ритм</span></h2>
+            <div class="tabs">
+              <button type="button" class="tab-btn active" id="tabW1" onclick="switchQueueTab('w1')">Неделя 1</button>
+              <button type="button" class="tab-btn" id="tabF9" onclick="switchQueueTab('f9')">Первые 9</button>
+            </div>
+          </div>
+          <div class="ratio-line" id="ratioStrip"></div>
+          <div id="queueW1"></div>
+          <div id="queueF9" class="hidden"></div>
         </div>
-        <div class="sec-note" style="margin-bottom:11px;">Замер интереса только реакциями в @tok_vnutri</div>
 
-        <div class="demand-grid" id="demandGrid"></div>
+        <aside class="panel">
+          <div class="sec-head">
+            <h2 class="sec-title">4 актива · <span>Экосистема</span></h2>
+          </div>
+          <div class="assets-grid" id="assetsGrid"></div>
 
-        <div class="sec-head" style="margin-top:16px;">
-          <h2 class="sec-title">4 гейта · <span>до запуска продаж</span></h2>
-        </div>
-        <div class="gates-list" id="gatesList"></div>
-      </aside>
-    </div>
+          <div class="sec-head" style="margin-top:8px;">
+            <h2 class="sec-title">4 гейта · <span>до продаж</span></h2>
+          </div>
+          <div id="gatesList"></div>
+        </aside>
+      </div>
+    </section>
 
     <footer class="footer">
-      <div>Контур T O K изолирован · 0 токенов в публичном коде · 0 сбора ПДн</div>
-      <div id="footerMeta">Instagram @tok.vnutri -> Telegram @tok_vnutri</div>
+      <div id="footerUpdated">Обновлено: ...</div>
+      <div>T O K · @tok.vnutri → @tok_vnutri · 0 ₽</div>
     </footer>
   </div>
 
-  <!-- Floating Mini-Bar when scrolling -->
+  <!-- PERSISTENT AUDIO & FLOATING MINI-BAR -->
+  <audio id="tokAudio" preload="none" playsinline webkit-playsinline x-webkit-airplay="allow"></audio>
+
   <div class="med-minibar" id="medMiniBar">
     <div class="med-mini-prog" id="medMiniProg"></div>
     <div class="med-mini-inner">
       <button type="button" class="med-icon-btn active" id="medMiniPlayBtn" onclick="toggleMedPlay()" aria-label="Пауза или воспроизведение">
         <svg id="medMiniPlayIco" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
       </button>
-      <div class="med-mini-info" onclick="jumpToMeditations()">
+      <div class="med-mini-info" onclick="openView('meditations')">
         <div class="med-mini-title" id="medMiniTitle">III · 528 Гц · Возвращение в тело</div>
         <div class="med-mini-sub" id="medMiniTime">00:00 / 05:00 · С голосом</div>
       </div>
-      <button type="button" class="med-icon-btn" onclick="jumpToMeditations()" aria-label="К плееру" title="К плееру">↑</button>
+      <button type="button" class="med-icon-btn" onclick="openView('meditations')" aria-label="Открыть плеер">↗</button>
+      <button type="button" class="med-icon-btn" onclick="dismissMiniBar()" aria-label="Закрыть плеер" title="Остановить и скрыть">×</button>
     </div>
   </div>
 
+  <!-- MOBILE BOTTOM TAB BAR -->
+  <nav class="mob-tabbar" aria-label="Мобильная навигация">
+    <button type="button" class="mob-tab active" data-view="summary" onclick="openView('summary')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Сводка</span>
+    </button>
+    <button type="button" class="mob-tab" id="mobTabMed" data-view="meditations" onclick="openView('meditations')">
+      <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span>Медитации</span>
+    </button>
+    <button type="button" class="mob-tab" data-view="stats" onclick="openView('stats')">
+      <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+      <span>Статистика</span>
+    </button>
+    <button type="button" class="mob-tab" data-view="rhythm" onclick="openView('rhythm')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>Ритм</span>
+    </button>
+  </nav>
+
   <script>
-    const HUB_DATA = {"updated_msk": "30.12.2026 · 20:11 МСК", "platforms": [{"name": "Telegram", "handle": "@tok_vnutri", "url": "https://t.me/tok_vnutri", "status": "LIVE · База", "status_kind": "live", "primary": true, "metric": "3", "metric_sub": "подписчиков · закреп #6", "progress": {"pct": 1, "left": "Порог 300–500", "right": "3 / 300"}}, {"name": "Instagram", "handle": "@tok.vnutri", "url": "https://www.instagram.com/tok.vnutri/", "status": "LIVE · 19:00 МСК", "status_kind": "live", "primary": true, "metric": "1 публ.", "metric_sub": "Автопост 19:00 · готово в очереди: 7"}, {"name": "ВКонтакте", "handle": "vk.ru/tok_vnutri", "url": "https://vk.ru/tok_vnutri", "status": "Отложка VK", "status_kind": "live", "primary": false, "metric": "8 слотов", "metric_sub": "Ручная отложка · 0 ссылок t.me/"}, {"name": "TikTok", "handle": "@denisio_ai", "url": "https://www.tiktok.com/@denisio_ai", "status": "Очередь 8/8", "status_kind": "amber", "primary": false, "metric": "8 уник. MP4", "metric_sub": "AI-метка ON · 0 «Директ» · Студия", "cooldowns": ["Имя -> 03.01.2027", "Логин -> 26.01.2027"]}, {"name": "YouTube", "handle": "ТОК | Shorts", "url": "https://www.youtube.com/", "status": "К запуску", "status_kind": "dim", "primary": false, "metric": "Баннер OK", "metric_sub": "Описание и 4 плейлиста готовы"}], "analytics": {"source_live": true, "all_views": 9, "all_posts": 4, "tg_members": 3, "reels_count": 1, "total_views": 0, "total_reach": 0, "avg_watch_sec": 0.0, "total_watch_min": 0.0, "likes": 0, "comments": 0, "saves": 0, "shares": 0, "profile_views": 0, "link_taps": 0, "reels": [{"title": "Ты уже замечал, что жизнь часто говорит с тобой тише, чем шум вокруг…", "date": "30.12", "url": "https://www.instagram.com/reel/DhkWS6kBkwm/", "views": 0, "reach": 0, "likes": 0, "comments": 0, "saves": 0, "shares": 0, "avg_watch_sec": 0.0, "bar_pct": 0}], "overview_rows": [{"key": "ig", "name": "Instagram", "handle": "@tok.vnutri", "source": "LIVE · ChatPlace", "source_kind": "live", "posts": 1, "views": 0, "sub": "Охват 0 · удержание 0.0с", "bar_pct": 0}, {"key": "tg", "name": "Telegram", "handle": "@tok_vnutri", "source": "LIVE · Канал", "source_kind": "live", "posts": 3, "views": 9, "sub": "3 подп. · ср. 3.0 просм./пост", "bar_pct": 100}, {"key": "vk", "name": "ВКонтакте", "handle": "vk.ru/tok_vnutri", "source": "Ждёт vk_token", "source_kind": "amber", "posts": 1, "views": 0, "sub": "В очереди 8 клипов · 19:15 МСК", "bar_pct": 0}, {"key": "tt", "name": "TikTok", "handle": "@denisio_ai", "source": "Очередь 8/8", "source_kind": "amber", "posts": 0, "views": 0, "sub": "Готово 8 уник. MP4 · Студия", "bar_pct": 0}, {"key": "yt", "name": "YouTube", "handle": "ТОК | Shorts", "source": "К запуску", "source_kind": "dim", "posts": 0, "views": 0, "sub": "Баннер, описание и 4 плейлиста готовы", "bar_pct": 0}], "tg": {"live": true, "members": 3, "views": 9, "posts": 3, "avg_views": 3.0, "items": [{"title": "🎧 528 Гц · Возвращение в тело · 5 минут Лучше слушать в наушниках · …", "date": "28.12", "url": "https://t.me/tok_vnutri/10", "views": 3, "sub": "Пост #10 · @tok_vnutri", "bar_pct": 100}, {"title": "528 Гц · Возвращение в тело Бывает день, когда внешне всё спокойно, …", "date": "28.12", "url": "https://t.me/tok_vnutri/9", "views": 3, "sub": "Пост #9 · @tok_vnutri", "bar_pct": 100}, {"title": "Привет. Я Денис, и ты внутри «ТОК». Ты уже замечал, что самые точные…", "date": "27.12", "url": "https://t.me/tok_vnutri/6", "views": 3, "sub": "Пост #6 · @tok_vnutri", "bar_pct": 100}]}, "vk": {"live": false, "members": null, "views": 0, "posts": 1, "queued": 8, "items": []}, "tt": {"views": 0, "posts": 0, "queued": 8, "items": []}, "yt": {"views": 0, "posts": 0, "items": []}}, "ratio_8_2": {"core_count": 7, "branch1_count": 2, "total": 9, "branch1_pct": 22, "status": "8 к 2 в норме"}, "week1": [{"day": "ПН", "date": "28.12", "title": "Закреп 1 · Когда внутри тихо, слышно главное (Манифест)", "format": "Кабинет карт · HeyGen", "tone": "emerald", "hz": "1111 Гц", "announce": "1 + 3 (на TG)", "status_kind": "published", "status_label": "Опубликовано"}, {"day": "ЧТ", "date": "31.12", "title": "Пилот Б · Второй слой №01: Согласие из вежливости", "format": "Нуар + Рентген · magi_2", "tone": "emerald", "hz": "528 Гц", "announce": "Чистый финал", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "ПТ", "date": "01.01", "title": "Ты не ленивый. Тело нажало на тормоз", "format": "Каминная · Дышащий дизайн", "tone": "amber", "hz": "528 Гц", "announce": "Чистый финал", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "СБ", "date": "02.01", "title": "Диспетчерская совпадений · Дело №01: Сорванная сделка", "format": "Stop-Motion Диорама · Flow", "tone": "emerald", "hz": "417 Гц", "announce": "1 (коммент на TG)", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "ВС", "date": "03.01", "title": "Почему один и тот же сценарий возвращается снова?", "format": "Тихая гостиная · HeyGen", "tone": "emerald", "hz": "639 Гц", "announce": "Чистый финал + Погода в TG", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "ПН", "date": "04.01", "title": "Пилот А · Система Е: 4 уровня человека (v2)", "format": "Кино + Расшифровка · Flow", "tone": "emerald", "hz": "1111 Гц", "announce": "1 (коммент на TG)", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "ВТ", "date": "05.01", "title": "Точка развилки · №01: Сообщение в 23:00", "format": "2D Графический роман · Flow", "tone": "platinum", "hz": "417 Гц", "announce": "1 (коммент на TG)", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "СР", "date": "06.01", "title": "Старт Недели 2 · Что выбираешь именно ты? (Ч/Б Leica)", "format": "Ч/Б Leica V10 · HeyGen", "tone": "platinum", "hz": "417 Гц", "announce": "Чистый финал", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}], "first9": [{"num": 1, "block": 1, "title": "Закреп 1 · Когда внутри тихо, слышно главное", "role": "Лицо канала · Вход", "tone": "emerald", "announce": "1 + 3", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 2, "block": 2, "title": "Ты не ленивый. Тело нажало на тормоз", "role": "Тело как приёмник", "tone": "amber", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 3, "block": 2, "title": "Второй слой · Почему аффирмации не работают", "role": "Шоу · Разрыв шаблона", "tone": "emerald", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 4, "block": 2, "title": "Вечерний выдох · Медитация не работает", "role": "Мост к Ветке 2", "tone": "amber", "announce": "1", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 5, "block": 3, "title": "Что выбираешь именно ты?", "role": "V10 Ч/Б · Стержень", "tone": "platinum", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 6, "block": 3, "title": "Почему приходят одни и те же люди?", "role": "6 оптик · Карма", "tone": "emerald", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 7, "block": 3, "title": "Не строй в год паузы", "role": "Циклы жизни", "tone": "emerald", "announce": "1", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 8, "block": 4, "title": "Закреп 2 · Почему город тянет силы", "role": "Навигация · География", "tone": "emerald", "announce": "1 + 3", "is_branch1": true, "branch_tag": "Ветка 1 (1/2)"}, {"num": 9, "block": 4, "title": "Закреп 3 · Ошибка в 15 минут", "role": "Точность времени", "tone": "emerald", "announce": "1 + 4", "is_branch1": true, "branch_tag": "Ветка 1 (2/2)"}], "demand": {"branch_1_compass": 0, "branch_2_wind": 0, "channel_heart": 0}, "gates": [{"title": "Порог 300–500 тёплых подписчиков в @tok_vnutri", "sub": "Сейчас 3 из 300 (1%)", "done": false}, {"title": "Минимум 2 «Тихих анонса №4» с замером реакций", "sub": "Проведено 0 из 2 (первый запланирован на День 14)", "done": false}, {"title": "Отдельная веб-витрина вне Instagram (54-ФЗ, 152-ФЗ, оферта)", "sub": "Открывается после Гейта 1 и 2", "done": false}, {"title": "Приёмка качества и воспроизводимости продукта", "sub": "До старта первых продаж", "done": false}]};
+    const HUB_DATA = {"updated_msk": "31.12.2026 · 00:21 МСК", "platforms": [{"name": "Telegram", "handle": "@tok_vnutri", "url": "https://t.me/tok_vnutri", "status": "LIVE · База", "status_kind": "live", "primary": true, "metric": "3", "metric_sub": "подписчиков · закреп #6", "progress": {"pct": 1, "left": "Порог 300–500", "right": "3 / 300"}}, {"name": "Instagram", "handle": "@tok.vnutri", "url": "https://www.instagram.com/tok.vnutri/", "status": "LIVE · 19:00 МСК", "status_kind": "live", "primary": true, "metric": "1 публ.", "metric_sub": "Автопост 19:00 · готово в очереди: 8"}, {"name": "ВКонтакте", "handle": "vk.ru/tok_vnutri", "url": "https://vk.ru/tok_vnutri", "status": "Отложка VK", "status_kind": "live", "primary": false, "metric": "8 слотов", "metric_sub": "Ручная отложка · 0 ссылок t.me/"}, {"name": "TikTok", "handle": "@denisio_ai", "url": "https://www.tiktok.com/@denisio_ai", "status": "Очередь 8/8", "status_kind": "amber", "primary": false, "metric": "8 уник. MP4", "metric_sub": "AI-метка ON · 0 «Директ» · Студия", "cooldowns": ["Имя -> 03.01.2027", "Логин -> 26.01.2027"]}, {"name": "YouTube", "handle": "ТОК | Shorts", "url": "https://www.youtube.com/", "status": "К запуску", "status_kind": "dim", "primary": false, "metric": "Баннер OK", "metric_sub": "Описание и 4 плейлиста готовы"}], "analytics": {"source_live": true, "all_views": 9, "all_posts": 4, "tg_members": 3, "reels_count": 1, "total_views": 0, "total_reach": 0, "avg_watch_sec": 0.0, "total_watch_min": 0.0, "likes": 0, "comments": 0, "saves": 0, "shares": 0, "save_share_rate": 0.0, "buffer_days": 7, "buffer_until": "06.01", "approved_slots": 8, "profile_views": 0, "link_taps": 0, "reels": [{"title": "Ты уже замечал, что жизнь часто говорит с тобой тише, чем шум вокруг…", "date": "30.12", "url": "https://www.instagram.com/reel/DhkWS6kBkwm/", "views": 0, "reach": 0, "likes": 0, "comments": 0, "saves": 0, "shares": 0, "avg_watch_sec": 0.0, "bar_pct": 0}], "overview_rows": [{"key": "ig", "name": "Instagram", "handle": "@tok.vnutri", "source": "LIVE · ChatPlace", "source_kind": "live", "posts": 1, "views": 0, "sub": "Охват 0 · удержание 0.0с", "bar_pct": 0}, {"key": "tg", "name": "Telegram", "handle": "@tok_vnutri", "source": "LIVE · Канал", "source_kind": "live", "posts": 3, "views": 9, "sub": "3 подп. · ср. 3.0 просм./пост", "bar_pct": 100}, {"key": "vk", "name": "ВКонтакте", "handle": "vk.ru/tok_vnutri", "source": "Ждёт vk_token", "source_kind": "amber", "posts": 1, "views": 0, "sub": "В очереди 8 клипов · 19:15 МСК", "bar_pct": 0}, {"key": "tt", "name": "TikTok", "handle": "@denisio_ai", "source": "Очередь 8/8", "source_kind": "amber", "posts": 0, "views": 0, "sub": "Готово 8 уник. MP4 · Студия", "bar_pct": 0}, {"key": "yt", "name": "YouTube", "handle": "ТОК | Shorts", "source": "К запуску", "source_kind": "dim", "posts": 0, "views": 0, "sub": "Баннер, описание и 4 плейлиста готовы", "bar_pct": 0}], "tg": {"live": true, "members": 3, "views": 9, "posts": 3, "avg_views": 3.0, "items": [{"title": "🎧 528 Гц · Возвращение в тело · 5 минут Лучше слушать в наушниках · …", "date": "28.12", "url": "https://t.me/tok_vnutri/10", "views": 3, "sub": "Пост #10 · @tok_vnutri", "bar_pct": 100}, {"title": "528 Гц · Возвращение в тело Бывает день, когда внешне всё спокойно, …", "date": "28.12", "url": "https://t.me/tok_vnutri/9", "views": 3, "sub": "Пост #9 · @tok_vnutri", "bar_pct": 100}, {"title": "Привет. Я Денис, и ты внутри «ТОК». Ты уже замечал, что самые точные…", "date": "27.12", "url": "https://t.me/tok_vnutri/6", "views": 3, "sub": "Пост #6 · @tok_vnutri", "bar_pct": 100}]}, "vk": {"live": false, "members": null, "views": 0, "posts": 1, "queued": 8, "items": []}, "tt": {"views": 0, "posts": 0, "queued": 8, "items": []}, "yt": {"views": 0, "posts": 0, "items": []}}, "ratio_8_2": {"core_count": 7, "branch1_count": 2, "total": 9, "branch1_pct": 22, "status": "8 к 2 в норме"}, "week1": [{"day": "ПН", "date": "28.12", "title": "Закреп 1 · Когда внутри тихо, слышно главное (Манифест)", "format": "Кабинет карт · HeyGen", "tone": "emerald", "hz": "1111 Гц", "announce": "1 + 3 (на TG)", "status_kind": "published", "status_label": "Опубликовано"}, {"day": "ЧТ", "date": "31.12", "title": "Пилот Б · Второй слой №01: Согласие из вежливости", "format": "Нуар + Рентген · magi_2", "tone": "emerald", "hz": "528 Гц", "announce": "Чистый финал", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "ПТ", "date": "01.01", "title": "Ты не ленивый. Тело нажало на тормоз", "format": "Каминная · Дышащий дизайн", "tone": "amber", "hz": "528 Гц", "announce": "Чистый финал", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "СБ", "date": "02.01", "title": "Диспетчерская совпадений · Дело №01: Сорванная сделка", "format": "Stop-Motion Диорама · Flow", "tone": "emerald", "hz": "417 Гц", "announce": "1 (коммент на TG)", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "ВС", "date": "03.01", "title": "Почему один и тот же сценарий возвращается снова?", "format": "Тихая гостиная · HeyGen", "tone": "emerald", "hz": "639 Гц", "announce": "Чистый финал + Погода в TG", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "ПН", "date": "04.01", "title": "Пилот А · Система Е: 4 уровня человека (v2)", "format": "Кино + Расшифровка · Flow", "tone": "emerald", "hz": "1111 Гц", "announce": "1 (коммент на TG)", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "ВТ", "date": "05.01", "title": "Локомотив №02 · Почему Москва одних поднимает, а других ломает", "format": "Поле городов · Титан · Живая карта", "tone": "titan", "hz": "417 Гц", "announce": "Голосование городов + Живая карта в шапке", "status_kind": "scheduled", "status_label": "В очереди · 11:30 МСК"}, {"day": "ВТ", "date": "05.01", "title": "Точка развилки · №01: Сообщение в 23:00", "format": "2D Графический роман · Flow", "tone": "platinum", "hz": "417 Гц", "announce": "1 (коммент на TG)", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "СР", "date": "06.01", "title": "Старт Недели 2 · Что выбираешь именно ты? (Ч/Б Leica)", "format": "Ч/Б Leica V10 · HeyGen", "tone": "platinum", "hz": "417 Гц", "announce": "Чистый финал", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}], "first9": [{"num": 1, "block": 1, "title": "Закреп 1 · Когда внутри тихо, слышно главное", "role": "Лицо канала · Вход", "tone": "emerald", "announce": "1 + 3", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 2, "block": 2, "title": "Ты не ленивый. Тело нажало на тормоз", "role": "Тело как приёмник", "tone": "amber", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 3, "block": 2, "title": "Второй слой · Почему аффирмации не работают", "role": "Шоу · Разрыв шаблона", "tone": "emerald", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 4, "block": 2, "title": "Вечерний выдох · Медитация не работает", "role": "Мост к Ветке 2", "tone": "amber", "announce": "1", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 5, "block": 3, "title": "Что выбираешь именно ты?", "role": "V10 Ч/Б · Стержень", "tone": "platinum", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 6, "block": 3, "title": "Почему приходят одни и те же люди?", "role": "6 оптик · Карма", "tone": "emerald", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 7, "block": 3, "title": "Не строй в год паузы", "role": "Циклы жизни", "tone": "emerald", "announce": "1", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 8, "block": 4, "title": "Закреп 2 · Почему город тянет силы", "role": "Навигация · География", "tone": "emerald", "announce": "1 + 3", "is_branch1": true, "branch_tag": "Ветка 1 (1/2)"}, {"num": 9, "block": 4, "title": "Закреп 3 · Ошибка в 15 минут", "role": "Точность времени", "tone": "emerald", "announce": "1 + 4", "is_branch1": true, "branch_tag": "Ветка 1 (2/2)"}], "today_focus": {"is_today": true, "date_short": "31.12", "day": "ЧТ", "time_msk": "19:00", "title": "Пилот Б · Второй слой №01: Согласие из вежливости", "hz": "528 Гц", "status": "APPROVED_FOR_PUBLISH", "pinned_comment": ""}, "demand": {"branch_1_compass": 0, "branch_2_wind": 0, "channel_heart": 0}, "gates": [{"title": "Порог 300–500 тёплых подписчиков в @tok_vnutri", "sub": "Сейчас 3 из 300 (1%)", "done": false}, {"title": "Минимум 2 «Тихих анонса №4» с замером реакций", "sub": "Проведено 0 из 2 (первый запланирован на День 14)", "done": false}, {"title": "Отдельная веб-витрина вне Instagram (54-ФЗ, 152-ФЗ, оферта)", "sub": "Открывается после Гейта 1 и 2", "done": false}, {"title": "Приёмка качества и воспроизводимости продукта", "sub": "До старта первых продаж", "done": false}]};
+    let activeView = 'summary';
 
     /* =====================================================================
        1. 4-HOUSE STYLE SWITCHER (STRUER / COMO / GENÈVE / KYOTO)
        ===================================================================== */
-    (function initHouseSwitcher() {
-      const STORAGE_KEY = 'tok_hub_house';
-      const VALID = ['titanium', 'cashmere', 'slate', 'kyoto'];
-      const THEME_COLOR = {
-        titanium: '#0E0E0D',
-        cashmere: '#F2ECE1',
-        slate: '#0D1117',
-        kyoto: '#151412'
-      };
+    const HOUSE_META = {
+      titanium: { label: 'STRUER', dot: '#3A362E', color: '#0E0E0D' },
+      cashmere: { label: 'COMO',   dot: '#F2ECE1', color: '#F2ECE1' },
+      slate:    { label: 'GENÈVE', dot: '#2C3E58', color: '#0D1117' },
+      kyoto:    { label: 'KYOTO',  dot: '#9E6A52', color: '#151412' }
+    };
 
-      const btns = Array.from(document.querySelectorAll('[data-set-house]'));
+    function applyHouse(house) {
+      const h = HOUSE_META[house] ? house : 'titanium';
+      document.documentElement.setAttribute('data-house', h);
+      try { localStorage.setItem('tok_hub_house', h); } catch (e) {}
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       const metaApple = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+      if (metaTheme) metaTheme.setAttribute('content', HOUSE_META[h].color);
+      if (metaApple) metaApple.setAttribute('content', h === 'cashmere' ? 'default' : 'black-translucent');
+      document.querySelectorAll('[data-set-house]').forEach((b) => {
+        b.classList.toggle('on', b.dataset.setHouse === h);
+      });
+      document.getElementById('mobHouseLbl').textContent = HOUSE_META[h].label;
+      document.getElementById('mobHouseDot').style.background = HOUSE_META[h].dot;
+      document.getElementById('mobHouseDrawer').classList.remove('open');
+    }
 
-      function applyHouse(house) {
-        const h = VALID.includes(house) ? house : 'titanium';
-        document.documentElement.setAttribute('data-house', h);
-        try { localStorage.setItem(STORAGE_KEY, h); } catch (e) {}
-        if (metaTheme) metaTheme.setAttribute('content', THEME_COLOR[h]);
-        if (metaApple) metaApple.setAttribute('content', h === 'cashmere' ? 'default' : 'black-translucent');
-        btns.forEach((b) => {
-          const on = b.dataset.setHouse === h;
-          b.classList.toggle('on', on);
-          b.setAttribute('aria-checked', on ? 'true' : 'false');
-        });
-      }
+    function toggleMobHouseDrawer() {
+      document.getElementById('mobHouseDrawer').classList.toggle('open');
+    }
 
-      applyHouse(document.documentElement.getAttribute('data-house') || 'titanium');
-      btns.forEach((b) => b.addEventListener('click', () => applyHouse(b.dataset.setHouse)));
-    })();
+    document.querySelectorAll('[data-set-house]').forEach((b) => {
+      b.addEventListener('click', () => applyHouse(b.dataset.setHouse));
+    });
+    applyHouse(document.documentElement.getAttribute('data-house') || 'titanium');
 
     /* =====================================================================
-       2. MEDITATIONS STUDIO PLAYER (28 FULL TRACKS + LIVE WAVE + iOS MEDIA SESSION)
+       2. APP SHELL NAVIGATION (4 CLEAN VIEWS)
+       ===================================================================== */
+    function openView(name, statsSubTab) {
+      activeView = name;
+      document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + name));
+      document.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-view') === name));
+      if (name === 'stats' && statsSubTab) switchAnTab(statsSubTab);
+      updateMiniBarVisibility();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      requestAnimationFrame(() => drawAllWaves(0));
+    }
+
+    /* =====================================================================
+       3. DAILY GROWTH RITUALS (AUTO-RESET DAILY + SEED COMMENT COPY)
+       ===================================================================== */
+    function getTodayKey() {
+      const now = new Date();
+      const msk = new Date(now.getTime() + 3 * 3600 * 1000);
+      return msk.toISOString().slice(0, 10);
+    }
+
+    function getRitualChecks() {
+      try { return JSON.parse(localStorage.getItem('tok_rituals_' + getTodayKey()) || '{}'); } catch (e) { return {}; }
+    }
+
+    function toggleRitual(id) {
+      const st = getRitualChecks();
+      st[id] = !st[id];
+      try { localStorage.setItem('tok_rituals_' + getTodayKey(), JSON.stringify(st)); } catch (e) {}
+      if (id === 'voice' && st[id]) {
+        try { localStorage.setItem('tok_last_voice_date', getTodayKey()); } catch (e) {}
+      }
+      renderRituals();
+    }
+
+    function copySeedComment(btn) {
+      const tf = HUB_DATA.today_focus || {};
+      if (!tf.pinned_comment) return;
+      navigator.clipboard.writeText(tf.pinned_comment).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Скопировано ✓';
+        setTimeout(() => { btn.textContent = old; }, 1600);
+      }).catch(() => {});
+    }
+
+    function renderRituals() {
+      const st = getRitualChecks();
+      const tf = HUB_DATA.today_focus;
+      const lastVoice = localStorage.getItem('tok_last_voice_date') || '';
+      const todayKey = getTodayKey();
+      let voiceHint = '1-2 мин в @tok_vnutri · главный якорь доверия';
+      if (lastVoice === todayKey) voiceHint = 'Записано сегодня · следующее через 2 дня';
+
+      const reelTitle = tf
+        ? (tf.is_today ? `Сегодня ${tf.time_msk}: ${tf.title}` : `Ближайший (${tf.date_short} ${tf.time_msk}): ${tf.title}`)
+        : 'Выход Reels в @tok.vnutri';
+      const reelSub = tf && tf.pinned_comment
+        ? 'Проверить выход и закрепить сид-комментарий в первые 5 мин'
+        : 'Проверить выход · чистый финал без закрепа';
+
+      const items = [
+        {
+          id: 'comments',
+          time: '18:00',
+          title: '4 целевых комментария по дайджесту',
+          sub: 'Перехват живой аудитории 15K-100K из @Tok_vnutri_bot',
+          actions: `<a class="micro-btn" href="https://t.me/Tok_vnutri_bot" target="_blank" rel="noopener">Бот ↗</a>`
+        },
+        {
+          id: 'reels',
+          time: tf ? tf.time_msk : '19:00',
+          title: reelTitle,
+          sub: reelSub,
+          actions: `${tf && tf.pinned_comment ? `<button type="button" class="micro-btn" onclick="copySeedComment(this)">Сид</button>` : ''}<a class="micro-btn" href="https://www.instagram.com/tok.vnutri/" target="_blank" rel="noopener">IG ↗</a>`
+        },
+        {
+          id: 'mirror',
+          time: '19:15',
+          title: 'Зеркало: VK Клипы и TikTok',
+          sub: 'VK без ссылок t.me/ · TikTok AI-метка ON',
+          actions: `<a class="micro-btn" href="https://vk.ru/tok_vnutri" target="_blank" rel="noopener">VK</a><a class="micro-btn" href="https://www.tiktok.com/@denisio_ai" target="_blank" rel="noopener">TT</a>`
+        },
+        {
+          id: 'voice',
+          time: '2 дн.',
+          title: 'Живое голосовое в @tok_vnutri',
+          sub: voiceHint,
+          actions: `<a class="micro-btn" href="https://t.me/tok_vnutri" target="_blank" rel="noopener">TG ↗</a>`
+        }
+      ];
+
+      const doneCount = items.filter((i) => st[i.id]).length;
+      document.getElementById('ritualProgress').textContent = `${doneCount} / ${items.length}`;
+      document.getElementById('ritualList').innerHTML = items.map((it) => `
+        <div class="ritual-row ${st[it.id] ? 'done' : ''}">
+          <button type="button" class="ritual-chk" onclick="toggleRitual('${it.id}')" aria-label="Отметить">${st[it.id] ? '✓' : ''}</button>
+          <span class="ritual-time">${it.time}</span>
+          <div style="min-width:0;">
+            <div class="ritual-title"><span class="ritual-time-mob">${it.time} ·</span>${it.title}</div>
+            <div class="ritual-sub">${it.sub}</div>
+          </div>
+          <div class="ritual-actions">${it.actions}</div>
+        </div>`).join('');
+    }
+
+    /* =====================================================================
+       4. PERSISTENT 28-TRACK MEDITATIONS ENGINE + LIVE WAVE + MEDIA SESSION
        ===================================================================== */
     const MEDITATIONS = [
       { hz: 396,  roman: 'I',   title: 'Земля под ногами',   sub: 'Опора · виолончель и тёплый бас',      speed: 0.72 },
@@ -1821,51 +1668,48 @@
     let medState = { freqIdx: 2, dur: '5m', mode: 'voice', repeat: 'all' };
     try {
       const saved = JSON.parse(localStorage.getItem(MED_STORAGE) || 'null');
-      if (saved && typeof saved.freqIdx === 'number' && saved.freqIdx >= 0 && saved.freqIdx < 7) {
-        medState.freqIdx = saved.freqIdx;
-      }
+      if (saved && typeof saved.freqIdx === 'number' && saved.freqIdx >= 0 && saved.freqIdx < 7) medState.freqIdx = saved.freqIdx;
       if (saved && (saved.dur === '5m' || saved.dur === '15m')) medState.dur = saved.dur;
       if (saved && (saved.mode === 'voice' || saved.mode === 'inst')) medState.mode = saved.mode;
       if (saved && ['all', 'one', 'off'].includes(saved.repeat)) medState.repeat = saved.repeat;
     } catch (e) {}
 
     const tokAudio = document.getElementById('tokAudio');
-    let medIsPlaying = false;
-    let medIsBuffering = false;
-    let medShowRemaining = false;
-    let medDragging = false;
-    let medDragPct = 0;
-    let medLastTime = 0;
-    let medLoadedKey = '';
-    let medSectionVisible = true;
-    let medMobileExpanded = false;
+    let medIsPlaying = false, medIsBuffering = false, medShowRemaining = false;
+    let medDragging = false, medDragPct = 0, medLastTime = 0, medLoadedKey = '';
 
-    function saveMedState() {
-      try { localStorage.setItem(MED_STORAGE, JSON.stringify(medState)); } catch (e) {}
-    }
-
-    function medTrackUrl(idx, dur, mode) {
-      const t = MEDITATIONS[idx];
-      return `./audio/${dur}_${mode}_${t.hz}.mp3`;
-    }
-
+    function saveMedState() { try { localStorage.setItem(MED_STORAGE, JSON.stringify(medState)); } catch (e) {} }
+    function medTrackUrl(idx, dur, mode) { return `./audio/${dur}_${mode}_${MEDITATIONS[idx].hz}.mp3`; }
     function fmtTime(sec) {
       if (!Number.isFinite(sec) || sec < 0) return '00:00';
       const s = Math.floor(sec);
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function updateMiniBarVisibility() {
+      const show = medLoadedKey !== '' && (medIsPlaying || tokAudio.currentTime > 0) && activeView !== 'meditations' && activeView !== 'summary';
+      document.getElementById('medMiniBar').classList.toggle('show', show);
+      document.body.classList.toggle('has-minibar', show);
+    }
+
+    function dismissMiniBar() {
+      tokAudio.pause();
+      try { tokAudio.currentTime = 0; } catch (e) {}
+      medIsPlaying = false;
+      medLoadedKey = '';
+      updatePlayIcons();
     }
 
     function updatePlayIcons() {
       const playSvg = '<path d="M8 5v14l11-7z"/>';
       const pauseSvg = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
       const spinSvg = '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="28" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.9s" repeatCount="indefinite"/></circle>';
-
       const ico = medIsBuffering ? spinSvg : (medIsPlaying ? pauseSvg : playSvg);
       document.getElementById('medPlayIco').innerHTML = ico;
       document.getElementById('medMiniPlayIco').innerHTML = ico;
-      document.getElementById('medJumpBtn').classList.toggle('playing', medIsPlaying);
+      document.getElementById('mwPlayIco').innerHTML = ico;
+      document.getElementById('navTabMed').classList.toggle('audio-on', medIsPlaying);
+      document.getElementById('mobTabMed').classList.toggle('audio-on', medIsPlaying);
       updateMiniBarVisibility();
       renderMedList();
     }
@@ -1882,25 +1726,23 @@
       document.getElementById('medNowBadge').textContent = `${durLbl} · ${modeLbl}`;
       document.getElementById('medMiniTitle').textContent = `${t.roman} · ${t.hz} Гц · ${t.title}`;
 
+      // Sync 1-Tap Summary Widget
+      document.getElementById('mwHzSpan').textContent = `${t.hz} Гц`;
+      document.getElementById('mwTitle').textContent = t.title;
+      document.getElementById('mwSub').textContent = `${durLbl} · ${modeLbl} · ${t.sub.split('·')[0].trim()}`;
+      document.getElementById('mwDur5').classList.toggle('active', medState.dur === '5m');
+      document.getElementById('mwDur15').classList.toggle('active', medState.dur === '15m');
+      document.getElementById('mwModeV').classList.toggle('active', medState.mode === 'voice');
+      document.getElementById('mwModeI').classList.toggle('active', medState.mode === 'inst');
+
       document.getElementById('durBtn5').classList.toggle('active', medState.dur === '5m');
       document.getElementById('durBtn15').classList.toggle('active', medState.dur === '15m');
       document.getElementById('modeBtnVoice').classList.toggle('active', medState.mode === 'voice');
       document.getElementById('modeBtnInst').classList.toggle('active', medState.mode === 'inst');
 
       const repBtn = document.getElementById('medRepeatBtn');
-      if (medState.repeat === 'all') {
-        repBtn.textContent = '∞';
-        repBtn.classList.add('active');
-        repBtn.title = 'Автопереход по 7 частотам';
-      } else if (medState.repeat === 'one') {
-        repBtn.textContent = '1';
-        repBtn.classList.add('active');
-        repBtn.title = 'Повтор текущей композиции';
-      } else {
-        repBtn.textContent = '⏹';
-        repBtn.classList.remove('active');
-        repBtn.title = 'Остановить после трека';
-      }
+      repBtn.textContent = medState.repeat === 'all' ? '∞' : (medState.repeat === 'one' ? '1' : '⏹');
+      repBtn.classList.toggle('active', medState.repeat !== 'off');
 
       const dl = document.getElementById('medDownloadBtn');
       dl.href = url;
@@ -1912,17 +1754,14 @@
       document.getElementById('medTimeCur').textContent = fmtTime(cur);
       document.getElementById('medTimeDur').textContent = medShowRemaining ? '-' + fmtTime(Math.max(0, d - cur)) : fmtTime(d);
       document.getElementById('medMiniTime').textContent = `${fmtTime(cur)} / ${fmtTime(d)} · ${modeLbl}`;
-
       renderMedList();
     }
 
     function renderMedList() {
-      const wrap = document.getElementById('medListWrap');
       const durText = medState.dur === '5m' ? '05:00' : '15:00';
-      wrap.innerHTML = MEDITATIONS.map((t, i) => {
+      document.getElementById('medListWrap').innerHTML = MEDITATIONS.map((t, i) => {
         const active = i === medState.freqIdx;
-        const playing = active && medIsPlaying;
-        const rightHtml = playing
+        const rightHtml = (active && medIsPlaying)
           ? '<span class="eq-bars" aria-label="Играет"><i></i><i></i><i></i></span>'
           : `<span>${durText}</span>`;
         return `
@@ -1941,15 +1780,13 @@
     function updateMediaSession() {
       if (!('mediaSession' in navigator)) return;
       const t = MEDITATIONS[medState.freqIdx];
-      const durLbl = medState.dur === '5m' ? '5 мин' : '15 мин';
-      const modeLbl = medState.mode === 'voice' ? 'С голосом' : 'Инструментал';
       let coverUrl = '';
       try { coverUrl = new URL('./meditation_cover.jpg', window.location.href).href; } catch (e) {}
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: `${t.roman} · ${t.hz} Гц · ${t.title}`,
           artist: 'Денис Стребков · T O K',
-          album: `7 частот · ${durLbl} · ${modeLbl}`,
+          album: `7 частот · ${medState.dur === '5m' ? '5 мин' : '15 мин'} · ${medState.mode === 'voice' ? 'С голосом' : 'Инструментал'}`,
           artwork: coverUrl ? [{ src: coverUrl, sizes: '512x512', type: 'image/jpeg' }] : []
         });
       } catch (e) {}
@@ -1958,30 +1795,21 @@
     function updatePositionState() {
       if (!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState) return;
       if (Number.isFinite(tokAudio.duration) && tokAudio.duration > 0) {
-        try {
-          navigator.mediaSession.setPositionState({
-            duration: tokAudio.duration,
-            playbackRate: tokAudio.playbackRate || 1,
-            position: Math.min(tokAudio.currentTime || 0, tokAudio.duration)
-          });
-        } catch (e) {}
+        try { navigator.mediaSession.setPositionState({ duration: tokAudio.duration, playbackRate: 1, position: Math.min(tokAudio.currentTime || 0, tokAudio.duration) }); } catch (e) {}
       }
     }
 
     function loadMedTrack(autoplay, seekSec) {
       const key = `${medState.dur}_${medState.mode}_${medState.freqIdx}`;
-      const url = medTrackUrl(medState.freqIdx, medState.dur, medState.mode);
       document.getElementById('medStatusMsg').classList.remove('show');
       if (medLoadedKey !== key) {
         tokAudio.preload = 'metadata';
-        tokAudio.src = url;
+        tokAudio.src = medTrackUrl(medState.freqIdx, medState.dur, medState.mode);
         medLoadedKey = key;
         if (typeof seekSec === 'number' && seekSec > 0) {
           const onMeta = () => {
             tokAudio.removeEventListener('loadedmetadata', onMeta);
-            if (Number.isFinite(tokAudio.duration) && tokAudio.duration > 1) {
-              tokAudio.currentTime = Math.min(seekSec, tokAudio.duration - 0.5);
-            }
+            if (Number.isFinite(tokAudio.duration) && tokAudio.duration > 1) tokAudio.currentTime = Math.min(seekSec, tokAudio.duration - 0.5);
           };
           tokAudio.addEventListener('loadedmetadata', onMeta);
         }
@@ -1992,254 +1820,102 @@
         medIsBuffering = true;
         updatePlayIcons();
         const p = tokAudio.play();
-        if (p && p.catch) {
-          p.catch((err) => {
-            medIsBuffering = false;
-            if (err && err.name === 'AbortError') return;
-            medIsPlaying = false;
-            updatePlayIcons();
-          });
-        }
+        if (p && p.catch) p.catch((err) => { medIsBuffering = false; if (err && err.name === 'AbortError') return; medIsPlaying = false; updatePlayIcons(); });
       }
     }
 
     function toggleMedPlay() {
-      if (!medLoadedKey) {
-        loadMedTrack(true, 0);
-        return;
-      }
+      if (!medLoadedKey) { loadMedTrack(true, 0); return; }
       if (tokAudio.paused) {
         document.getElementById('medStatusMsg').classList.remove('show');
         medIsBuffering = true;
         updatePlayIcons();
         const p = tokAudio.play();
-        if (p && p.catch) {
-          p.catch((err) => {
-            medIsBuffering = false;
-            if (err && err.name === 'AbortError') return;
-            medIsPlaying = false;
-            updatePlayIcons();
-          });
-        }
-      } else {
-        tokAudio.pause();
-      }
+        if (p && p.catch) p.catch((err) => { medIsBuffering = false; if (err && err.name === 'AbortError') return; medIsPlaying = false; updatePlayIcons(); });
+      } else { tokAudio.pause(); }
     }
 
     function selectMedTrack(idx) {
-      if (idx === medState.freqIdx && medLoadedKey) {
-        toggleMedPlay();
-        return;
-      }
-      medState.freqIdx = idx;
-      saveMedState();
-      loadMedTrack(true, 0);
+      if (idx === medState.freqIdx && medLoadedKey) { toggleMedPlay(); return; }
+      medState.freqIdx = idx; saveMedState(); loadMedTrack(true, 0);
     }
-
-    function stepMedTrack(delta) {
-      medState.freqIdx = (medState.freqIdx + delta + MEDITATIONS.length) % MEDITATIONS.length;
-      saveMedState();
-      loadMedTrack(true, 0);
-    }
-
-    function setMedDur(dur) {
-      if (medState.dur === dur) return;
-      const wasPlaying = !tokAudio.paused;
-      medState.dur = dur;
-      saveMedState();
-      loadMedTrack(wasPlaying, 0);
-    }
-
-    function setMedMode(mode) {
-      if (medState.mode === mode) return;
-      const wasPlaying = !tokAudio.paused;
-      const prevTime = tokAudio.currentTime || 0;
-      medState.mode = mode;
-      saveMedState();
-      loadMedTrack(wasPlaying, prevTime);
-    }
-
-    function cycleMedRepeat() {
-      const order = ['all', 'one', 'off'];
-      medState.repeat = order[(order.indexOf(medState.repeat) + 1) % order.length];
-      saveMedState();
-      updateMedDeckUI();
-    }
-
-    function toggleMedRemaining() {
-      medShowRemaining = !medShowRemaining;
-      updateMedDeckUI();
-    }
-
+    function stepMedTrack(d) { medState.freqIdx = (medState.freqIdx + d + 7) % 7; saveMedState(); loadMedTrack(true, 0); }
+    function setMedDur(dur) { if (medState.dur === dur) return; const w = !tokAudio.paused; medState.dur = dur; saveMedState(); loadMedTrack(w, 0); }
+    function setMedMode(mode) { if (medState.mode === mode) return; const w = !tokAudio.paused; const pt = tokAudio.currentTime || 0; medState.mode = mode; saveMedState(); loadMedTrack(w, pt); }
+    function cycleMedRepeat() { const o = ['all', 'one', 'off']; medState.repeat = o[(o.indexOf(medState.repeat) + 1) % 3]; saveMedState(); updateMedDeckUI(); }
+    function toggleMedRemaining() { medShowRemaining = !medShowRemaining; updateMedDeckUI(); }
     function retryMedAudio() {
       document.getElementById('medStatusMsg').classList.remove('show');
       tokAudio.load();
       if (medLastTime > 0) {
-        const onMeta = () => {
-          tokAudio.removeEventListener('loadedmetadata', onMeta);
-          tokAudio.currentTime = Math.min(medLastTime, (tokAudio.duration || medLastTime) - 0.5);
-        };
+        const onMeta = () => { tokAudio.removeEventListener('loadedmetadata', onMeta); tokAudio.currentTime = Math.min(medLastTime, (tokAudio.duration || medLastTime) - 0.5); };
         tokAudio.addEventListener('loadedmetadata', onMeta);
       }
       tokAudio.play().catch(() => {});
     }
-
     function handleMedShare(e) {
       if (navigator.share && /iPhone|iPad|Android/i.test(navigator.userAgent)) {
         e.preventDefault();
         const t = MEDITATIONS[medState.freqIdx];
-        const url = new URL(medTrackUrl(medState.freqIdx, medState.dur, medState.mode), window.location.href).href;
-        navigator.share({
-          title: `T O K · ${t.hz} Гц · ${t.title}`,
-          text: `${t.title} (${medState.dur === '5m' ? '5 мин' : '15 мин'})`,
-          url
-        }).catch(() => {});
+        navigator.share({ title: `T O K · ${t.hz} Гц · ${t.title}`, url: new URL(medTrackUrl(medState.freqIdx, medState.dur, medState.mode), window.location.href).href }).catch(() => {});
         return false;
       }
       return true;
     }
 
-    function jumpToMeditations() {
-      const el = document.getElementById('meditations');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if (window.innerWidth <= 560 && !medMobileExpanded) toggleMedListMobile();
-    }
-
-    function toggleMedListMobile() {
-      medMobileExpanded = !medMobileExpanded;
-      document.getElementById('medListWrap').classList.toggle('mobile-collapsed', !medMobileExpanded);
-      document.getElementById('medListToggleBtn').textContent = medMobileExpanded ? 'Свернуть ▴' : '7 частот ▾';
-    }
-
-    function updateMiniBarVisibility() {
-      const show = medIsPlaying && !medSectionVisible;
-      document.getElementById('medMiniBar').classList.toggle('show', show);
-    }
-
-    // Audio element events
-    tokAudio.addEventListener('playing', () => {
-      medIsPlaying = true;
-      medIsBuffering = false;
-      document.getElementById('medStatusMsg').classList.remove('show');
-      updatePlayIcons();
-      updateMediaSession();
-      updatePositionState();
-      startWaveLoop();
-    });
-
-    tokAudio.addEventListener('pause', () => {
-      medIsPlaying = false;
-      medIsBuffering = false;
-      updatePlayIcons();
-      updatePositionState();
-    });
-
-    tokAudio.addEventListener('waiting', () => {
-      medIsBuffering = true;
-      updatePlayIcons();
-    });
-
-    tokAudio.addEventListener('canplay', () => {
-      medIsBuffering = false;
-      updatePlayIcons();
-    });
-
-    tokAudio.addEventListener('loadedmetadata', () => {
-      updateMedDeckUI();
-      updatePositionState();
-    });
-
+    tokAudio.addEventListener('playing', () => { medIsPlaying = true; medIsBuffering = false; document.getElementById('medStatusMsg').classList.remove('show'); updatePlayIcons(); updateMediaSession(); updatePositionState(); startWaveLoop(); });
+    tokAudio.addEventListener('pause', () => { medIsPlaying = false; medIsBuffering = false; updatePlayIcons(); updatePositionState(); });
+    tokAudio.addEventListener('waiting', () => { medIsBuffering = true; updatePlayIcons(); });
+    tokAudio.addEventListener('canplay', () => { medIsBuffering = false; updatePlayIcons(); });
+    tokAudio.addEventListener('loadedmetadata', () => { updateMedDeckUI(); updatePositionState(); });
     tokAudio.addEventListener('timeupdate', () => {
       if (medDragging) return;
       const d = tokAudio.duration || (medState.dur === '5m' ? 300 : 900);
-      const cur = tokAudio.currentTime || 0;
-      medLastTime = cur;
+      const cur = tokAudio.currentTime || 0; medLastTime = cur;
       const pct = d > 0 ? Math.min(100, (cur / d) * 100) : 0;
       document.getElementById('medScrubFill').style.width = pct + '%';
       document.getElementById('medScrubThumb').style.left = pct + '%';
       document.getElementById('medMiniProg').style.width = pct + '%';
-      document.getElementById('medScrubHit').setAttribute('aria-valuenow', String(Math.round(pct)));
       document.getElementById('medTimeCur').textContent = fmtTime(cur);
       document.getElementById('medTimeDur').textContent = medShowRemaining ? '-' + fmtTime(Math.max(0, d - cur)) : fmtTime(d);
-      const modeLbl = medState.mode === 'voice' ? 'С голосом' : 'Инструментал';
-      document.getElementById('medMiniTime').textContent = `${fmtTime(cur)} / ${fmtTime(d)} · ${modeLbl}`;
+      document.getElementById('medMiniTime').textContent = `${fmtTime(cur)} / ${fmtTime(d)} · ${medState.mode === 'voice' ? 'С голосом' : 'Инструментал'}`;
     });
-
     tokAudio.addEventListener('progress', () => {
       if (!tokAudio.duration || !tokAudio.buffered.length) return;
-      const end = tokAudio.buffered.end(tokAudio.buffered.length - 1);
-      document.getElementById('medScrubBuf').style.width = Math.min(100, (end / tokAudio.duration) * 100) + '%';
+      document.getElementById('medScrubBuf').style.width = Math.min(100, (tokAudio.buffered.end(tokAudio.buffered.length - 1) / tokAudio.duration) * 100) + '%';
     });
-
     tokAudio.addEventListener('ended', () => {
-      if (medState.repeat === 'one') {
-        tokAudio.currentTime = 0;
-        tokAudio.play().catch(() => {});
-      } else if (medState.repeat === 'all') {
-        stepMedTrack(1);
-      } else {
-        medIsPlaying = false;
-        updatePlayIcons();
-      }
+      if (medState.repeat === 'one') { tokAudio.currentTime = 0; tokAudio.play().catch(() => {}); }
+      else if (medState.repeat === 'all') stepMedTrack(1);
+      else { medIsPlaying = false; updatePlayIcons(); }
     });
-
     tokAudio.addEventListener('error', () => {
-      medIsBuffering = false;
-      medIsPlaying = false;
-      updatePlayIcons();
+      medIsBuffering = false; medIsPlaying = false; updatePlayIcons();
       document.getElementById('medStatusText').textContent = 'Связь прервалась или файл недоступен';
       document.getElementById('medStatusMsg').classList.add('show');
     });
 
-    // Pointer Events Scrub Bar
     (function initScrub() {
       const hit = document.getElementById('medScrubHit');
-      function pctFromEvent(e) {
-        const r = hit.getBoundingClientRect();
-        return Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
-      }
-      function paintScrub(pct) {
+      const pctOf = (e) => { const r = hit.getBoundingClientRect(); return Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)); };
+      const paint = (pct) => {
         document.getElementById('medScrubFill').style.width = pct + '%';
         document.getElementById('medScrubThumb').style.left = pct + '%';
         const d = Number.isFinite(tokAudio.duration) && tokAudio.duration > 0 ? tokAudio.duration : (medState.dur === '5m' ? 300 : 900);
-        const target = (pct / 100) * d;
-        document.getElementById('medTimeCur').textContent = fmtTime(target);
-        document.getElementById('medTimeDur').textContent = medShowRemaining ? '-' + fmtTime(Math.max(0, d - target)) : fmtTime(d);
-      }
-      hit.addEventListener('pointerdown', (e) => {
-        medDragging = true;
-        hit.classList.add('dragging');
-        if (hit.setPointerCapture) hit.setPointerCapture(e.pointerId);
-        medDragPct = pctFromEvent(e);
-        paintScrub(medDragPct);
-      });
-      hit.addEventListener('pointermove', (e) => {
-        if (!medDragging) return;
-        medDragPct = pctFromEvent(e);
-        paintScrub(medDragPct);
-      });
-      function finishDrag() {
-        if (!medDragging) return;
-        medDragging = false;
-        hit.classList.remove('dragging');
+        document.getElementById('medTimeCur').textContent = fmtTime((pct / 100) * d);
+      };
+      hit.addEventListener('pointerdown', (e) => { medDragging = true; hit.classList.add('dragging'); if (hit.setPointerCapture) hit.setPointerCapture(e.pointerId); medDragPct = pctOf(e); paint(medDragPct); });
+      hit.addEventListener('pointermove', (e) => { if (!medDragging) return; medDragPct = pctOf(e); paint(medDragPct); });
+      const endDrag = () => {
+        if (!medDragging) return; medDragging = false; hit.classList.remove('dragging');
         if (!medLoadedKey) loadMedTrack(false, 0);
-        if (Number.isFinite(tokAudio.duration) && tokAudio.duration > 0) {
-          tokAudio.currentTime = (medDragPct / 100) * tokAudio.duration;
-          updatePositionState();
-        }
-      }
-      hit.addEventListener('pointerup', finishDrag);
-      hit.addEventListener('pointercancel', finishDrag);
-      hit.addEventListener('keydown', (e) => {
-        if (!Number.isFinite(tokAudio.duration)) return;
-        if (e.key === 'ArrowRight') { tokAudio.currentTime = Math.min(tokAudio.duration, tokAudio.currentTime + 5); }
-        if (e.key === 'ArrowLeft') { tokAudio.currentTime = Math.max(0, tokAudio.currentTime - 5); }
-      });
+        if (Number.isFinite(tokAudio.duration) && tokAudio.duration > 0) { tokAudio.currentTime = (medDragPct / 100) * tokAudio.duration; updatePositionState(); }
+      };
+      hit.addEventListener('pointerup', endDrag); hit.addEventListener('pointercancel', endDrag);
     })();
 
-    // Media Session Handlers (Lock Screen + AirPods)
     if ('mediaSession' in navigator) {
-      const bindMS = (action, fn) => { try { navigator.mediaSession.setActionHandler(action, fn); } catch (e) {} };
+      const bindMS = (a, fn) => { try { navigator.mediaSession.setActionHandler(a, fn); } catch (e) {} };
       bindMS('play', () => { if (!medLoadedKey) loadMedTrack(true, 0); else tokAudio.play().catch(() => {}); });
       bindMS('pause', () => tokAudio.pause());
       bindMS('previoustrack', () => stepMedTrack(-1));
@@ -2249,118 +1925,74 @@
       bindMS('seekto', (d) => { if (typeof d.seekTime === 'number') { tokAudio.currentTime = d.seekTime; updatePositionState(); } });
     }
 
-    // IntersectionObserver for Mini-Bar
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        medSectionVisible = entries[0].isIntersecting;
-        updateMiniBarVisibility();
-      }, { threshold: 0.08 });
-      io.observe(document.getElementById('meditations'));
-    }
-
-    // Deterministic 3-Harmonic String Canvas Visualizer (Safe for iOS Background Audio!)
-    const waveCanvas = document.getElementById('medWaveCanvas');
-    const waveCtx = waveCanvas.getContext('2d');
+    // Dual-Canvas Wave Visualizer (Summary 1-Tap Widget + Studio Deck)
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let waveRaf = null;
-    let waveAmp = 0.14;
-    let wavePhase = 0;
+    let waveRaf = null, waveAmp = 0.14, wavePhase = 0, lastWaveTs = performance.now();
 
-    function readWaveColors() {
-      const cs = getComputedStyle(document.documentElement);
-      return {
-        brass: cs.getPropertyValue('--brass').trim() || '#DFC8A2',
-        amber: cs.getPropertyValue('--amber').trim() || '#C98C5E',
-        line: cs.getPropertyValue('--border').trim() || 'rgba(223,200,162,0.22)'
-      };
-    }
-
-    function drawWaveFrame(dt) {
+    function drawWaveOn(canvas) {
+      if (!canvas || !canvas.clientWidth) return;
+      const ctx = canvas.getContext('2d');
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = waveCanvas.clientWidth || 320;
-      const h = waveCanvas.clientHeight || 72;
-      if (waveCanvas.width !== Math.round(w * dpr) || waveCanvas.height !== Math.round(h * dpr)) {
-        waveCanvas.width = Math.round(w * dpr);
-        waveCanvas.height = Math.round(h * dpr);
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       }
-      waveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      waveCtx.clearRect(0, 0, w, h);
-
-      const cols = readWaveColors();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      const cs = getComputedStyle(document.documentElement);
+      const brass = cs.getPropertyValue('--brass').trim() || '#DFC8A2';
+      const amber = cs.getPropertyValue('--amber').trim() || '#C98C5E';
+      const line = cs.getPropertyValue('--border').trim() || 'rgba(223,200,162,0.2)';
       const t = MEDITATIONS[medState.freqIdx];
-      const targetAmp = medIsPlaying ? 1 : 0.14;
-      waveAmp += (targetAmp - waveAmp) * Math.min(1, dt * 4.5);
-      wavePhase += dt * t.speed * (medIsPlaying ? 2.1 : 0.35);
+      const mid = h / 2, breath = 0.82 + 0.18 * Math.sin(wavePhase * 0.35);
 
-      const mid = h / 2;
-      const breath = 0.82 + 0.18 * Math.sin(wavePhase * 0.35);
-      const layers = [
-        { freq: 1.0 * t.speed, amp: h * 0.24 * waveAmp * breath, alpha: 0.92, width: 1.6, color: cols.brass, off: 0 },
-        { freq: 1.8 * t.speed, amp: h * 0.14 * waveAmp * breath, alpha: 0.48, width: 1.1, color: cols.amber, off: 1.4 },
-        { freq: 2.7 * t.speed, amp: h * 0.08 * waveAmp * breath, alpha: 0.28, width: 0.9, color: cols.brass, off: 2.8 }
-      ];
+      ctx.strokeStyle = line; ctx.lineWidth = 0.75;
+      ctx.beginPath(); ctx.moveTo(0, mid); ctx.lineTo(w, mid); ctx.stroke();
 
-      // Center hairline
-      waveCtx.strokeStyle = cols.line;
-      waveCtx.lineWidth = 0.75;
-      waveCtx.beginPath();
-      waveCtx.moveTo(0, mid);
-      waveCtx.lineTo(w, mid);
-      waveCtx.stroke();
-
-      layers.forEach((L) => {
-        waveCtx.save();
-        waveCtx.globalAlpha = L.alpha;
-        waveCtx.strokeStyle = L.color;
-        waveCtx.lineWidth = L.width;
-        waveCtx.beginPath();
-        const steps = 84;
-        for (let i = 0; i <= steps; i++) {
-          const u = i / steps;
-          const env = Math.sin(u * Math.PI);
+      [
+        { freq: 1.0 * t.speed, amp: h * 0.24 * waveAmp * breath, alpha: 0.92, width: 1.5, color: brass, off: 0 },
+        { freq: 1.8 * t.speed, amp: h * 0.14 * waveAmp * breath, alpha: 0.45, width: 1.0, color: amber, off: 1.4 },
+        { freq: 2.6 * t.speed, amp: h * 0.08 * waveAmp * breath, alpha: 0.26, width: 0.8, color: brass, off: 2.8 }
+      ].forEach((L) => {
+        ctx.save(); ctx.globalAlpha = L.alpha; ctx.strokeStyle = L.color; ctx.lineWidth = L.width;
+        ctx.beginPath();
+        for (let i = 0; i <= 72; i++) {
+          const u = i / 72, env = Math.sin(u * Math.PI);
           const y = mid + Math.sin(u * Math.PI * 2 * (1.2 + L.freq) + wavePhase + L.off) * L.amp * env;
-          if (i === 0) waveCtx.moveTo(u * w, y);
-          else waveCtx.lineTo(u * w, y);
+          if (i === 0) ctx.moveTo(u * w, y); else ctx.lineTo(u * w, y);
         }
-        waveCtx.stroke();
-        waveCtx.restore();
+        ctx.stroke(); ctx.restore();
       });
     }
 
-    let lastWaveTs = performance.now();
+    function drawAllWaves(dt) {
+      const targetAmp = medIsPlaying ? 1 : 0.14;
+      waveAmp += (targetAmp - waveAmp) * Math.min(1, dt * 4.5);
+      wavePhase += dt * MEDITATIONS[medState.freqIdx].speed * (medIsPlaying ? 2.1 : 0.35);
+      drawWaveOn(document.getElementById('medWaveCanvas'));
+      drawWaveOn(document.getElementById('mwWaveCanvas'));
+    }
+
     function waveTick(ts) {
-      const dt = Math.min(0.05, (ts - lastWaveTs) / 1000);
-      lastWaveTs = ts;
-      drawWaveFrame(dt);
+      const dt = Math.min(0.05, (ts - lastWaveTs) / 1000); lastWaveTs = ts;
+      drawAllWaves(dt);
       if ((medIsPlaying || Math.abs(waveAmp - 0.14) > 0.01) && !reducedMotion && document.visibilityState !== 'hidden') {
         waveRaf = requestAnimationFrame(waveTick);
-      } else {
-        waveRaf = null;
-      }
+      } else { waveRaf = null; }
     }
 
     function startWaveLoop() {
-      if (reducedMotion) { drawWaveFrame(0); return; }
-      if (!waveRaf) {
-        lastWaveTs = performance.now();
-        waveRaf = requestAnimationFrame(waveTick);
-      }
+      if (reducedMotion) { drawAllWaves(0); return; }
+      if (!waveRaf) { lastWaveTs = performance.now(); waveRaf = requestAnimationFrame(waveTick); }
     }
 
-    // Re-tint wave instantly when house style switches
-    new MutationObserver(() => drawWaveFrame(0)).observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-house']
-    });
-    window.addEventListener('resize', () => drawWaveFrame(0));
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && medIsPlaying) startWaveLoop();
-    });
+    new MutationObserver(() => drawAllWaves(0)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-house'] });
+    window.addEventListener('resize', () => drawAllWaves(0));
 
     /* =====================================================================
-       3. EXISTING HUB ANALYTICS, QUEUE & GATES RENDERER
+       5. RENDER SUMMARY, STATS & RHYTHM
        ===================================================================== */
-    function switchTab(name) {
+    function switchQueueTab(name) {
       document.getElementById('tabW1').classList.toggle('active', name === 'w1');
       document.getElementById('tabF9').classList.toggle('active', name === 'f9');
       document.getElementById('queueW1').classList.toggle('hidden', name !== 'w1');
@@ -2368,9 +2000,7 @@
     }
 
     function switchAnTab(key) {
-      document.querySelectorAll('#anTabs .tab-btn').forEach(b => {
-        b.classList.toggle('active', b.getAttribute('data-an') === key);
-      });
+      document.querySelectorAll('#anTabs .tab-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-an') === key));
       renderAnalytics(key);
     }
 
@@ -2378,57 +2008,18 @@
       const an = HUB_DATA.analytics || {};
       const kpi = document.getElementById('kpiGrid');
       const list = document.getElementById('reelsStatsList');
-      const titleMap = {
-        all: 'Все 5 площадок',
-        ig: 'Instagram · @tok.vnutri',
-        tg: 'Telegram · @tok_vnutri',
-        vk: 'ВКонтакте · vk.ru/tok_vnutri',
-        tt: 'TikTok · @denisio_ai',
-        yt: 'YouTube · Shorts',
-      };
+      const titleMap = { all: 'Все 5 площадок', ig: 'Instagram · @tok.vnutri', tg: 'Telegram · @tok_vnutri', vk: 'ВКонтакте · vk.ru/tok_vnutri', tt: 'TikTok · @denisio_ai', yt: 'YouTube · Shorts' };
       document.getElementById('anTitleSpan').textContent = titleMap[key] || 'Все 5 площадок';
 
       if (key === 'all') {
-        const rows = an.overview_rows || [];
         kpi.innerHTML = `
-          <div class="kpi-card accent">
-            <div class="kpi-lbl">Всего просмотров</div>
-            <div class="kpi-val">${an.all_views || 0}</div>
-            <div class="kpi-sub">Сумма по 5 площадкам · публ.: ${an.all_posts || 0}</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">База Telegram</div>
-            <div class="kpi-val">${an.tg_members || 0}</div>
-            <div class="kpi-sub">Охват IG Reels: ${an.total_reach || 0} акк.</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">Ср. удержание IG</div>
-            <div class="kpi-val">${an.avg_watch_sec ? an.avg_watch_sec + 'с' : '—'}</div>
-            <div class="kpi-sub">Всего просмотрено: ${an.total_watch_min || 0} мин</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">Сохранения · Репосты</div>
-            <div class="kpi-val">${an.saves || 0} · ${an.shares || 0}</div>
-            <div class="kpi-sub">Лайки ${an.likes || 0} · Комменты ${an.comments || 0}</div>
-          </div>`;
-
-        list.innerHTML = rows.map(r => {
+          <div class="kpi-card accent"><div class="kpi-lbl">Просмотры IG + TG</div><div class="kpi-val">${an.all_views || 0}</div><div class="kpi-sub">Публикаций: ${an.all_posts || 0}</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">База Telegram</div><div class="kpi-val">${an.tg_members || 0}</div><div class="kpi-sub">Охват IG: ${an.total_reach || 0} акк.</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Удержание IG</div><div class="kpi-val">${an.avg_watch_sec ? an.avg_watch_sec + 'с' : '—'}</div><div class="kpi-sub">Save+Share: ${an.save_share_rate || 0}%</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Буфер роликов</div><div class="kpi-val">${an.buffer_days || 0} дн.</div><div class="kpi-sub">До ${an.buffer_until || '—'} · ${an.approved_slots || 0} шт.</div></div>`;
+        list.innerHTML = (an.overview_rows || []).map((r) => {
           const bCls = r.source_kind === 'live' ? 'b-live' : (r.source_kind === 'amber' ? 'b-amber' : 'b-dim');
-          return `
-            <div class="r-row clickable" onclick="switchAnTab('${r.key}')">
-              <div class="r-date">${r.key.toUpperCase()}</div>
-              <div style="min-width:0;">
-                <div class="r-title">${r.name} · <span style="color:var(--muted);font-weight:400;">${r.handle}</span></div>
-                <div class="r-sub">${r.sub}</div>
-              </div>
-              <div class="r-bar-wrap">
-                <div class="r-bar"><div class="r-bar-fill" style="width:${r.bar_pct}%"></div></div>
-                <div class="r-views">${r.views}</div>
-              </div>
-              <div class="r-metrics">
-                <span class="badge ${bCls}">${r.source}</span>
-              </div>
-            </div>`;
+          return `<div class="r-row clickable" onclick="switchAnTab('${r.key}')"><div class="r-date">${r.key.toUpperCase()}</div><div style="min-width:0;"><div class="r-title">${r.name} · <span style="color:var(--muted);font-weight:400;">${r.handle}</span></div><div class="r-sub">${r.sub}</div></div><div class="r-bar-wrap"><div class="r-bar"><div class="r-bar-fill" style="width:${r.bar_pct}%"></div></div><div class="r-views">${r.views}</div></div><div class="r-metrics"><span class="badge ${bCls}">${r.source}</span></div></div>`;
         }).join('');
         return;
       }
@@ -2436,301 +2027,162 @@
       if (key === 'ig') {
         const reels = an.reels || [];
         kpi.innerHTML = `
-          <div class="kpi-card accent">
-            <div class="kpi-lbl">Просмотры IG</div>
-            <div class="kpi-val">${an.total_views || 0}</div>
-            <div class="kpi-sub">Охват: ${an.total_reach || 0} акк.</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">Ср. удержание</div>
-            <div class="kpi-val">${an.avg_watch_sec ? an.avg_watch_sec + 'с' : '—'}</div>
-            <div class="kpi-sub">Всего: ${an.total_watch_min || 0} мин</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">Сохранения · Репосты</div>
-            <div class="kpi-val">${an.saves || 0} · ${an.shares || 0}</div>
-            <div class="kpi-sub">Главный сигнал роста 2026</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">Лайки · Комменты</div>
-            <div class="kpi-val">${an.likes || 0} · ${an.comments || 0}</div>
-            <div class="kpi-sub">Профиль: ${an.profile_views || 0} · Ссылка: ${an.link_taps || 0}</div>
-          </div>`;
-
+          <div class="kpi-card accent"><div class="kpi-lbl">Просмотры IG</div><div class="kpi-val">${an.total_views || 0}</div><div class="kpi-sub">Охват: ${an.total_reach || 0} акк.</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Ср. удержание</div><div class="kpi-val">${an.avg_watch_sec ? an.avg_watch_sec + 'с' : '—'}</div><div class="kpi-sub">Всего: ${an.total_watch_min || 0} мин</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Save + Share Rate</div><div class="kpi-val">${an.save_share_rate || 0}%</div><div class="kpi-sub">🔖 ${an.saves || 0} · ↗ ${an.shares || 0}</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Профиль · Ссылка</div><div class="kpi-val">${an.profile_views || 0} · ${an.link_taps || 0}</div><div class="kpi-sub">♡ ${an.likes || 0} · 💬 ${an.comments || 0}</div></div>`;
         list.innerHTML = reels.length
-          ? reels.map(r => `
-              <div class="r-row">
-                <div class="r-date">${r.date}</div>
-                <div style="min-width:0;">
-                  <a class="r-title" href="${r.url}" target="_blank" rel="noopener">${r.title}</a>
-                  <div class="r-sub">Охват ${r.reach} · ср. просмотр ${r.avg_watch_sec}с</div>
-                </div>
-                <div class="r-bar-wrap">
-                  <div class="r-bar"><div class="r-bar-fill" style="width:${r.bar_pct}%"></div></div>
-                  <div class="r-views">${r.views}</div>
-                </div>
-                <div class="r-metrics">
-                  <span>♡ ${r.likes}</span><span>💬 ${r.comments}</span><span>🔖 ${r.saves}</span><span>↗ ${r.shares}</span>
-                </div>
-              </div>`).join('')
-          : '<div class="r-empty">Опубликованные Reels появятся здесь автоматически.</div>';
+          ? reels.map((r) => `<div class="r-row"><div class="r-date">${r.date}</div><div style="min-width:0;"><a class="r-title" href="${r.url}" target="_blank" rel="noopener">${r.title}</a><div class="r-sub">Охват ${r.reach} · удержание ${r.avg_watch_sec}с</div></div><div class="r-bar-wrap"><div class="r-bar"><div class="r-bar-fill" style="width:${r.bar_pct}%"></div></div><div class="r-views">${r.views}</div></div><div class="r-metrics"><span>♡ ${r.likes}</span><span>💬 ${r.comments}</span><span>🔖 ${r.saves}</span><span>↗ ${r.shares}</span></div></div>`).join('')
+          : '<div class="r-empty">ChatPlace собирает статистику по @tok.vnutri: ролики появятся здесь автоматически.</div>';
         return;
       }
 
       if (key === 'tg') {
-        const tg = an.tg || {};
-        const items = tg.items || [];
-        const errPct = tg.members ? Math.min(100, Math.round((tg.avg_views || 0) / tg.members * 100)) : 0;
+        const tg = an.tg || {}, items = tg.items || [];
         kpi.innerHTML = `
-          <div class="kpi-card accent">
-            <div class="kpi-lbl">Просмотры постов</div>
-            <div class="kpi-val">${tg.views || 0}</div>
-            <div class="kpi-sub">Живые данные t.me/s/tok_vnutri</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">Подписчики</div>
-            <div class="kpi-val">${tg.members || 0}</div>
-            <div class="kpi-sub">Порог до продаж: 300–500</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">Ср. на пост</div>
-            <div class="kpi-val">${tg.avg_views || 0}</div>
-            <div class="kpi-sub">Охват аудитории: ~${errPct}%</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">Постов в ленте</div>
-            <div class="kpi-val">${tg.posts || 0}</div>
-            <div class="kpi-sub">Обновляется 3 раза в день</div>
-          </div>`;
-
+          <div class="kpi-card accent"><div class="kpi-lbl">Просмотры постов</div><div class="kpi-val">${tg.views || 0}</div><div class="kpi-sub">t.me/s/tok_vnutri</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Подписчики</div><div class="kpi-val">${tg.members || 0}</div><div class="kpi-sub">Цель Гейта 1: 300</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Ср. на пост</div><div class="kpi-val">${tg.avg_views || 0}</div><div class="kpi-sub">Постов: ${tg.posts || 0}</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Статус</div><div class="kpi-val">LIVE</div><div class="kpi-sub">Автосбор 3×/день</div></div>`;
         list.innerHTML = items.length
-          ? items.map(i => `
-              <div class="r-row">
-                <div class="r-date">${i.date}</div>
-                <div style="min-width:0;">
-                  <a class="r-title" href="${i.url}" target="_blank" rel="noopener">${i.title}</a>
-                  <div class="r-sub">${i.sub}</div>
-                </div>
-                <div class="r-bar-wrap">
-                  <div class="r-bar"><div class="r-bar-fill" style="width:${i.bar_pct}%"></div></div>
-                  <div class="r-views">${i.views}</div>
-                </div>
-                <div class="r-metrics"><span class="badge b-live">LIVE</span></div>
-              </div>`).join('')
-          : '<div class="r-empty">Посты канала @tok_vnutri подтянутся при следующей синхронизации.</div>';
+          ? items.map((i) => `<div class="r-row"><div class="r-date">${i.date}</div><div style="min-width:0;"><a class="r-title" href="${i.url}" target="_blank" rel="noopener">${i.title}</a><div class="r-sub">${i.sub}</div></div><div class="r-bar-wrap"><div class="r-bar"><div class="r-bar-fill" style="width:${i.bar_pct}%"></div></div><div class="r-views">${i.views}</div></div><div class="r-metrics"><span class="badge b-live">LIVE</span></div></div>`).join('')
+          : '<div class="r-empty">Посты @tok_vnutri подтянутся при следующей синхронизации.</div>';
         return;
       }
 
       if (key === 'vk') {
-        const vk = an.vk || {};
-        const items = vk.items || [];
+        const vk = an.vk || {}, items = vk.items || [];
         kpi.innerHTML = `
-          <div class="kpi-card accent">
-            <div class="kpi-lbl">Просмотры VK</div>
-            <div class="kpi-val">${vk.views || 0}</div>
-            <div class="kpi-sub">${vk.live ? 'Живые данные VK API' : 'Ожидает vk_token'}</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">Участники</div>
-            <div class="kpi-val">${vk.members !== null && vk.members !== undefined ? vk.members : '—'}</div>
-            <div class="kpi-sub">vk.ru/tok_vnutri</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">В очереди клипов</div>
-            <div class="kpi-val">${vk.queued || 0}</div>
-            <div class="kpi-sub">Автовыход в 19:15 МСК</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">Записей на стене</div>
-            <div class="kpi-val">${vk.posts || 0}</div>
-            <div class="kpi-sub">0 ссылок t.me/</div>
-          </div>`;
-
+          <div class="kpi-card accent"><div class="kpi-lbl">Просмотры VK</div><div class="kpi-val">${vk.views || 0}</div><div class="kpi-sub">${vk.live ? 'VK API LIVE' : 'Ждёт vk_token'}</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Участники</div><div class="kpi-val">${vk.members ?? '—'}</div><div class="kpi-sub">vk.ru/tok_vnutri</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Очередь клипов</div><div class="kpi-val">${vk.queued || 0}</div><div class="kpi-sub">19:15 МСК</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Записей</div><div class="kpi-val">${vk.posts || 0}</div><div class="kpi-sub">0 ссылок t.me/</div></div>`;
         list.innerHTML = items.length
-          ? items.map(i => `
-              <div class="r-row">
-                <div class="r-date">${i.date}</div>
-                <div style="min-width:0;">
-                  <a class="r-title" href="${i.url}" target="_blank" rel="noopener">${i.title}</a>
-                  <div class="r-sub">VK · vk.ru/tok_vnutri</div>
-                </div>
-                <div class="r-bar-wrap">
-                  <div class="r-bar"><div class="r-bar-fill" style="width:${i.bar_pct}%"></div></div>
-                  <div class="r-views">${i.views}</div>
-                </div>
-                <div class="r-metrics"><span>♡ ${i.likes || 0}</span><span>💬 ${i.comments || 0}</span><span>↗ ${i.shares || 0}</span></div>
-              </div>`).join('')
-          : '<div class="r-empty">Чтобы Хаб сам тянул просмотры клипов и постов ВКонтакте 3 раза в день, положи 1 токен пользователя VK в <code>~/.config/tok_bot/vk_token</code>: сбор включится автоматически.</div>';
+          ? items.map((i) => `<div class="r-row"><div class="r-date">${i.date}</div><div style="min-width:0;"><a class="r-title" href="${i.url}" target="_blank" rel="noopener">${i.title}</a></div><div class="r-bar-wrap"><div class="r-bar"><div class="r-bar-fill" style="width:${i.bar_pct}%"></div></div><div class="r-views">${i.views}</div></div><div class="r-metrics"><span>♡ ${i.likes || 0}</span></div></div>`).join('')
+          : '<div class="r-empty">Положи токен VK в ~/.config/tok_bot/vk_token, чтобы подтягивать живые просмотры ВКонтакте.</div>';
         return;
       }
 
       if (key === 'tt') {
         const tt = an.tt || {};
         kpi.innerHTML = `
-          <div class="kpi-card accent">
-            <div class="kpi-lbl">Просмотры TikTok</div>
-            <div class="kpi-val">${tt.views || 0}</div>
-            <div class="kpi-sub">@denisio_ai -> @tok_vnutri</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">Опубликовано</div>
-            <div class="kpi-val">${tt.posts || 0}</div>
-            <div class="kpi-sub">0 «Директ» · AI-метка ON</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">Уникальных MP4</div>
-            <div class="kpi-val">${tt.queued || 0}</div>
-            <div class="kpi-sub">Готовы в TIKTOK_UNIQUE_QUEUE</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">Кулдауны</div>
-            <div class="kpi-val">03.01</div>
-            <div class="kpi-sub">Имя 03.01 · Логин 26.01.2027</div>
-          </div>`;
-        list.innerHTML = '<div class="r-empty">Ролики TikTok готовы (8/8 уникальных MP4). После первой публикации через TikTok Studio просмотры появятся здесь.</div>';
+          <div class="kpi-card accent"><div class="kpi-lbl">Просмотры TikTok</div><div class="kpi-val">${tt.views || 0}</div><div class="kpi-sub">@denisio_ai</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Готово MP4</div><div class="kpi-val">${tt.queued || 0}</div><div class="kpi-sub">TIKTOK_UNIQUE_QUEUE</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Смена имени</div><div class="kpi-val">03.01</div><div class="kpi-sub">Денис | ТОК</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Смена логина</div><div class="kpi-val">26.01</div><div class="kpi-sub">@tok_vnutri</div></div>`;
+        list.innerHTML = '<div class="r-empty">8/8 уникальных MP4 готовы к загрузке в TikTok Studio (AI-метка ON, без слова «Директ»).</div>';
         return;
       }
 
       const yt = an.yt || {};
       kpi.innerHTML = `
-        <div class="kpi-card accent">
-          <div class="kpi-lbl">Просмотры YouTube</div>
-          <div class="kpi-val">${yt.views || 0}</div>
-          <div class="kpi-sub">Shorts · ТОК</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-lbl">Опубликовано</div>
-          <div class="kpi-val">${yt.posts || 0}</div>
-          <div class="kpi-sub">Старт без длинных видео</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-lbl">Упаковка канала</div>
-          <div class="kpi-val">100%</div>
-          <div class="kpi-sub">Баннер 2560×1440 и 4 плейлиста</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-lbl">Статус</div>
-          <div class="kpi-val">Готов</div>
-          <div class="kpi-sub">К регистрации и первым Shorts</div>
-        </div>`;
-      list.innerHTML = '<div class="r-empty">Канал YouTube Shorts готов к запуску: как только выйдут первые Shorts, здесь появится статистика просмотров и удержания.</div>';
+        <div class="kpi-card accent"><div class="kpi-lbl">Просмотры YouTube</div><div class="kpi-val">${yt.views || 0}</div><div class="kpi-sub">Shorts · ТОК</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">Упаковка</div><div class="kpi-val">100%</div><div class="kpi-sub">Баннер и 4 плейлиста</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">Статус</div><div class="kpi-val">Готов</div><div class="kpi-sub">К запуску Shorts</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">Опубликовано</div><div class="kpi-val">${yt.posts || 0}</div><div class="kpi-sub">Старт с Shorts</div></div>`;
+      list.innerHTML = '<div class="r-empty">Канал YouTube Shorts упакован и готов к первым публикациям.</div>';
     }
 
     function render() {
       const d = HUB_DATA;
-      document.getElementById('updatedAt').textContent = 'Обновлено: ' + d.updated_msk;
+      const an = d.analytics || {};
+      const dp = d.demand || {};
+      const shortTime = (d.updated_msk || '').split('·')[1] ? (d.updated_msk.split('·')[1].trim()) : d.updated_msk;
+      document.getElementById('updatedShort').textContent = shortTime;
+      document.getElementById('footerUpdated').textContent = 'Обновлено: ' + d.updated_msk;
 
-      const pGrid = document.getElementById('platformsGrid');
-      pGrid.innerHTML = d.platforms.map(p => {
-        const badgeCls = p.status_kind === 'live' ? 'b-live' : (p.status_kind === 'amber' ? 'b-amber' : 'b-dim');
-        const progHtml = p.progress ? `
-          <div class="prog-wrap">
-            <div class="prog-bar"><div class="prog-fill" style="width:${p.progress.pct}%"></div></div>
-            <div class="prog-label"><span>${p.progress.left}</span><span>${p.progress.right}</span></div>
-          </div>` : '';
-        const cdHtml = (p.cooldowns && p.cooldowns.length) ? `
-          <div class="cooldowns">
-            ${p.cooldowns.map(c => `<span class="badge b-amber">${c}</span>`).join('')}
-          </div>` : '';
-        return `
-          <div class="p-card ${p.primary ? 'primary' : ''}">
-            <div class="p-head">
-              <div class="p-name">${p.name}</div>
-              <span class="badge ${badgeCls}">${p.status}</span>
-            </div>
-            <a class="p-handle" href="${p.url}" target="_blank" rel="noopener">${p.handle}</a>
-            <div class="p-metric">${p.metric}</div>
-            <div class="p-metric-sub">${p.metric_sub}</div>
-            ${progHtml}
-            ${cdHtml}
-          </div>`;
-      }).join('');
+      // 1. Monolithic 4 Growth Levers
+      const tgMembers = an.tg_members || 0;
+      const tgPct = Math.max(1, Math.min(100, Math.round((tgMembers / 300) * 100)));
+      const tgSig = tgMembers >= 300 ? 'sig-green' : (tgMembers >= 30 ? 'sig-amber' : 'sig-dim');
+      const watch = an.avg_watch_sec || 0;
+      const watchSig = watch >= 14 ? 'sig-green' : (watch >= 9 ? 'sig-amber' : 'sig-dim');
+      const ssr = an.save_share_rate || 0;
+      const ssrSig = ssr >= 3.5 ? 'sig-green' : (ssr >= 1.5 ? 'sig-amber' : 'sig-dim');
+      const buf = an.buffer_days || 0;
+      const bufSig = buf >= 6 ? 'sig-green' : (buf >= 3 ? 'sig-amber' : 'sig-dim');
 
-      renderAnalytics('all');
-
-      const r = d.ratio_8_2;
-      document.getElementById('ratioStrip').innerHTML = `
-        <div class="ratio-label">Правило <strong>8 к 2</strong>: чистая суть <strong>${r.core_count}</strong> · Ветка 1 (навигация) <strong>${r.branch1_count}</strong> из ${r.total} (${r.branch1_pct}%)</div>
-        <span class="badge b-live">${r.status}</span>`;
-
-      document.getElementById('queueW1').innerHTML = d.week1.map(item => {
-        const toneCls = item.tone === 'amber' ? 'tone-amber' : (item.tone === 'platinum' ? 'tone-platinum' : 'tone-emerald');
-        const stCls = item.status_kind === 'published' ? 'b-brass' : (item.status_kind === 'scheduled' ? 'b-dim' : 'b-amber');
-        return `
-          <div class="q-item ${item.status_kind === 'published' ? 'published' : ''}">
-            <div class="q-day">
-              <div class="q-day-w">${item.day}</div>
-              <div class="q-day-d">${item.date}</div>
-            </div>
-            <div>
-              <div class="q-title">${item.title}</div>
-              <div class="q-meta">
-                <span><span class="tone-dot ${toneCls}"></span>${item.format}</span>
-                <span class="hz-pill">${item.hz}</span>
-                <span>Анонс: ${item.announce}</span>
-              </div>
-            </div>
-            <div class="q-status">
-              <span class="badge ${stCls}">${item.status_label}</span>
-            </div>
-          </div>`;
-      }).join('');
-
-      document.getElementById('queueF9').innerHTML = d.first9.map(item => {
-        const toneCls = item.tone === 'amber' ? 'tone-amber' : (item.tone === 'platinum' ? 'tone-platinum' : 'tone-emerald');
-        const bCls = item.is_branch1 ? 'b-amber' : 'b-dim';
-        return `
-          <div class="q-item">
-            <div class="q-day">
-              <div class="q-day-w">#0${item.num}</div>
-              <div class="q-day-d">Блок ${item.block}</div>
-            </div>
-            <div>
-              <div class="q-title">${item.title}</div>
-              <div class="q-meta">
-                <span><span class="tone-dot ${toneCls}"></span>${item.role}</span>
-                <span>Анонс: ${item.announce}</span>
-              </div>
-            </div>
-            <div class="q-status">
-              <span class="badge ${bCls}">${item.branch_tag}</span>
-            </div>
-          </div>`;
-      }).join('');
-
-      const dp = d.demand;
-      document.getElementById('demandGrid').innerHTML = `
-        <div class="d-card">
-          <div class="d-ico">🧭</div>
-          <div class="d-num">${dp.branch_1_compass}</div>
-          <div class="d-lbl">Ветка 1 · Навигация</div>
+      document.getElementById('leverStrip').innerHTML = `
+        <div class="lever-cell">
+          <div class="lever-lbl"><span>База @tok_vnutri</span><span class="sig-dot ${tgSig}"></span></div>
+          <div class="lever-val">${tgMembers} <span style="font-size:14px;color:var(--dim);">/ 300</span></div>
+          <div class="mini-bar"><div class="mini-bar-fill" style="width:${tgPct}%"></div></div>
+          <div class="lever-sub">Гейт 1 (${tgPct}%) · ср. ${(an.tg && an.tg.avg_views) || 0} просм./пост</div>
         </div>
-        <div class="d-card">
-          <div class="d-ico">🌬</div>
-          <div class="d-num">${dp.branch_2_wind}</div>
-          <div class="d-lbl">Ветка 2 · Практики</div>
+        <div class="lever-cell">
+          <div class="lever-lbl"><span>Удержание IG</span><span class="sig-dot ${watchSig}"></span></div>
+          <div class="lever-val">${watch ? watch + 'с' : '—'}</div>
+          <div class="lever-sub">Цель >14с · охват: ${an.total_reach || 0} акк.</div>
         </div>
-        <div class="d-card">
-          <div class="d-ico">🤍</div>
-          <div class="d-num">${dp.channel_heart}</div>
-          <div class="d-lbl">Слушаю @tok_vnutri</div>
+        <div class="lever-cell">
+          <div class="lever-lbl"><span>Save + Share</span><span class="sig-dot ${ssrSig}"></span></div>
+          <div class="lever-val">${ssr ? ssr + '%' : '0%'}</div>
+          <div class="lever-sub">Цель >3.5% · сохр. ${an.saves || 0} · реп. ${an.shares || 0}</div>
+        </div>
+        <div class="lever-cell">
+          <div class="lever-lbl"><span>Буфер выходов</span><span class="sig-dot ${bufSig}"></span></div>
+          <div class="lever-val">${buf} <span style="font-size:14px;color:var(--dim);">дн.</span></div>
+          <div class="lever-sub">До ${an.buffer_until || '—'} · 8:2 в норме</div>
         </div>`;
 
-      document.getElementById('gatesList').innerHTML = d.gates.map(g => `
+      // 2. Daily Rituals
+      renderRituals();
+
+      // 3. Funnel Rail
+      const demandSum = (dp.branch_1_compass || 0) + (dp.branch_2_wind || 0) + (dp.channel_heart || 0);
+      document.getElementById('funnelRail').innerHTML = `
+        <div class="f-step"><div class="f-lbl">1 · Охват IG</div><div class="f-val">${an.total_reach || 0}</div><div class="f-sub">аккаунтов</div></div>
+        <div class="f-step"><div class="f-lbl">2 · Цепкость</div><div class="f-val">${(an.saves || 0) + (an.shares || 0)}</div><div class="f-sub">сохр. + репосты</div></div>
+        <div class="f-step"><div class="f-lbl">3 · Профиль</div><div class="f-val">${an.profile_views || 0}</div><div class="f-sub">клики в ссылку: ${an.link_taps || 0}</div></div>
+        <div class="f-step"><div class="f-lbl">4 · База TG</div><div class="f-val">${tgMembers}</div><div class="f-sub">подписчиков</div></div>
+        <div class="f-step"><div class="f-lbl">5 · Спрос</div><div class="f-val">${demandSum}</div><div class="f-sub">реакций в канале</div></div>`;
+
+      // 4. Quiet 5-Channel Rail
+      const keyMap = { 'Telegram': 'tg', 'Instagram': 'ig', 'ВКонтакте': 'vk', 'TikTok': 'tt', 'YouTube': 'yt' };
+      document.getElementById('channelsRail').innerHTML = (d.platforms || []).map((p) => {
+        const k = keyMap[p.name] || 'all';
+        const dotCls = p.status_kind === 'live' ? 'sig-green' : (p.status_kind === 'amber' ? 'sig-amber' : 'sig-dim');
+        return `
+          <div class="ch-cell" onclick="openView('stats','${k}')">
+            <div class="ch-top">
+              <span class="ch-name"><span class="sig-dot ${dotCls}"></span>${p.name}</span>
+              <a class="ch-ext" href="${p.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Открыть ${p.handle}">↗</a>
+            </div>
+            <div class="ch-val">${p.metric}</div>
+            <div class="ch-sub">${p.metric_sub}</div>
+          </div>`;
+      }).join('');
+
+      // 5. Analytics & Rhythm
+      renderAnalytics('all');
+      const r = d.ratio_8_2 || {};
+      document.getElementById('ratioStrip').innerHTML = `<span>Правило <strong>8 к 2</strong>: суть <strong>${r.core_count}</strong> · Ветка 1 <strong>${r.branch1_count}</strong> из ${r.total} (${r.branch1_pct}%)</span><span class="badge b-live">${r.status || 'OK'}</span>`;
+
+      document.getElementById('queueW1').innerHTML = (d.week1 || []).map((item) => {
+        const stCls = item.status_kind === 'published' ? 'b-brass' : (item.status_kind === 'scheduled' ? 'b-dim' : 'b-amber');
+        return `<div class="q-item ${item.status_kind === 'published' ? 'published' : ''}"><div class="q-day"><div class="q-day-w">${item.day}</div><div class="q-day-d">${item.date}</div></div><div><div class="q-title">${item.title}</div><div class="q-meta"><span>${item.format}</span><span class="hz-pill">${item.hz}</span></div></div><div><span class="badge ${stCls}">${item.status_label}</span></div></div>`;
+      }).join('');
+
+      document.getElementById('queueF9').innerHTML = (d.first9 || []).map((item) => {
+        const bCls = item.is_branch1 ? 'b-amber' : 'b-dim';
+        return `<div class="q-item"><div class="q-day"><div class="q-day-w">#0${item.num}</div><div class="q-day-d">Бл.${item.block}</div></div><div><div class="q-title">${item.title}</div><div class="q-meta"><span>${item.role}</span><span>Анонс: ${item.announce}</span></div></div><div><span class="badge ${bCls}">${item.branch_tag}</span></div></div>`;
+      }).join('');
+
+      // 6. 4-Asset Ecosystem Matrix
+      document.getElementById('assetsGrid').innerHTML = `
+        <div class="asset-card"><div class="asset-top"><span class="asset-name">Сайт T O K</span><span class="badge b-brass">4 стиля</span></div><div class="asset-sub">Клики из IG: ${an.link_taps || 0} · витрина</div></div>
+        <div class="asset-card" style="cursor:pointer;" onclick="openView('meditations')"><div class="asset-top"><span class="asset-name">28 медитаций</span><span class="badge b-live">Ветка 2</span></div><div class="asset-sub">7 частот × 5/15м · 🌬 ${dp.branch_2_wind || 0}</div></div>
+        <div class="asset-card"><div class="asset-top"><span class="asset-name">Навигатор</span><span class="badge b-amber">Ветка 1</span></div><div class="asset-sub">489 городов · 🧭 ${dp.branch_1_compass || 0}</div></div>
+        <a class="asset-card" href="https://t.me/tok_vnutri" target="_blank" rel="noopener"><div class="asset-top"><span class="asset-name">Telegram-ядро</span><span class="badge b-live">${tgMembers}/300</span></div><div class="asset-sub">@tok_vnutri · 🤍 ${dp.channel_heart || 0}</div></a>`;
+
+      document.getElementById('gatesList').innerHTML = (d.gates || []).map((g) => `
         <div class="gate-row">
           <div class="gate-check ${g.done ? 'done' : ''}">${g.done ? '✓' : ''}</div>
-          <div>
-            <div class="gate-title">${g.title}</div>
-            <div class="gate-sub">${g.sub}</div>
-          </div>
+          <div><div class="gate-title">${g.title}</div><div class="gate-sub">${g.sub}</div></div>
         </div>`).join('');
 
-      // Init meditations player UI
-      if (window.innerWidth <= 560) {
-        document.getElementById('medListWrap').classList.add('mobile-collapsed');
-      }
       updateMedDeckUI();
-      drawWaveFrame(0);
+      drawAllWaves(0);
     }
 
     render();

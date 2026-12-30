@@ -346,8 +346,46 @@ def build_payload() -> dict:
     ig_summary = ig_live.get("summary", {})
     url_to_title = {}
     for s in slots_raw:
-        if s.get("published_url"):
-            url_to_title[s["published_url"].rstrip("/")] = s.get("title", "")
+        pub_u = s.get("instagram_url") or s.get("published_url")
+        if pub_u:
+            url_to_title[pub_u.rstrip("/")] = s.get("title", "")
+
+    today_iso = datetime.datetime.now(MSK_TZ).strftime("%Y-%m-%d")
+    future_approved_dates = sorted({
+        str(s.get("date", ""))
+        for s in slots_raw
+        if s.get("status") == "APPROVED_FOR_PUBLISH" and str(s.get("date", "")) >= today_iso
+    })
+    buffer_days = len(future_approved_dates)
+    if future_approved_dates:
+        bp = future_approved_dates[-1].split("-")
+        buffer_until = f"{bp[2]}.{bp[1]}" if len(bp) == 3 else future_approved_dates[-1]
+    else:
+        buffer_until = "—"
+
+    today_slot = None
+    for s in slots_raw:
+        if str(s.get("date", "")) == today_iso:
+            today_slot = s
+            break
+    if not today_slot:
+        for s in slots_raw:
+            if s.get("status") == "APPROVED_FOR_PUBLISH" and str(s.get("date", "")) >= today_iso:
+                today_slot = s
+                break
+    today_focus = None
+    if today_slot:
+        dp_t = str(today_slot.get("date", "")).split("-")
+        today_focus = {
+            "is_today": str(today_slot.get("date", "")) == today_iso,
+            "date_short": f"{dp_t[2]}.{dp_t[1]}" if len(dp_t) == 3 else str(today_slot.get("date", "")),
+            "day": today_slot.get("day", ""),
+            "time_msk": today_slot.get("time_msk", "19:00"),
+            "title": today_slot.get("title", ""),
+            "hz": today_slot.get("hz", ""),
+            "status": today_slot.get("status", ""),
+            "pinned_comment": today_slot.get("pinned_comment") or "",
+        }
 
     reels_stats = []
     sum_views = 0
@@ -403,6 +441,9 @@ def build_payload() -> dict:
 
     total_views = max(sum_views, int(ig_summary.get("views") or 0))
     total_reach = max(sum_reach, int(ig_summary.get("reach") or 0))
+    total_saves = max(sum_saves, int(ig_summary.get("saves") or 0))
+    total_shares = max(sum_shares, int(ig_summary.get("shares") or 0))
+    save_share_rate = round(((total_saves + total_shares) / total_reach) * 100.0, 1) if total_reach > 0 else 0.0
     avg_watch = round(sum(watch_samples) / len(watch_samples), 1) if watch_samples else 0.0
     total_watch_min = round(sum_watch_sec / 60.0, 1)
     max_reel_views = max([r["views"] for r in reels_stats], default=1) or 1
@@ -592,8 +633,12 @@ def build_payload() -> dict:
             "total_watch_min": total_watch_min,
             "likes": max(sum_likes, int(ig_summary.get("likes") or 0)),
             "comments": max(sum_comments, int(ig_summary.get("comments") or 0)),
-            "saves": max(sum_saves, int(ig_summary.get("saves") or 0)),
-            "shares": max(sum_shares, int(ig_summary.get("shares") or 0)),
+            "saves": total_saves,
+            "shares": total_shares,
+            "save_share_rate": save_share_rate,
+            "buffer_days": buffer_days,
+            "buffer_until": buffer_until,
+            "approved_slots": approved_count,
             "profile_views": int(ig_summary.get("profileViews") or 0),
             "link_taps": int(ig_summary.get("profileLinksTaps") or 0) + int(ig_summary.get("websiteClicks") or 0),
             "reels": reels_stats,
@@ -691,6 +736,7 @@ def build_payload() -> dict:
         },
         "week1": week1,
         "first9": first9,
+        "today_focus": today_focus,
         "demand": {
             "branch_1_compass": int(rx.get("branch_1_compass", 0)),
             "branch_2_wind": int(rx.get("branch_2_wind", 0)),
