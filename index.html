@@ -235,6 +235,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    :focus-visible { outline: 1.5px solid var(--brass); outline-offset: 2px; }
 
     html, body {
       max-width: 100%;
@@ -302,10 +303,11 @@
       border: 1px solid var(--border);
       box-shadow: var(--shadow-top);
       border-radius: var(--r-card);
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       position: sticky;
       top: calc(10px + env(safe-area-inset-top));
       z-index: 60;
+      transition: background-color 0.26s ease, border-color 0.26s ease, color 0.22s ease;
     }
 
     .brand {
@@ -492,6 +494,7 @@
       box-shadow: var(--shadow-card);
       padding: 20px 22px;
       min-width: 0;
+      transition: background-color 0.26s ease, border-color 0.26s ease;
     }
 
     .sec-head {
@@ -554,12 +557,13 @@
       border: 1px solid var(--border);
       border-radius: var(--r-card);
       box-shadow: var(--shadow-card);
-      margin-bottom: 22px;
+      margin-bottom: 12px;
       overflow: hidden;
+      transition: background-color 0.26s ease, border-color 0.26s ease;
     }
 
     .lever-cell {
-      padding: 18px 20px;
+      padding: 17px 20px;
       border-right: 1px solid var(--line-soft);
       display: flex;
       flex-direction: column;
@@ -594,11 +598,37 @@
       line-height: 1.1;
     }
 
+    .is-zero { color: var(--dim) !important; opacity: 0.78; }
+
     .lever-sub {
       font-size: 11.5px;
       color: var(--dim);
       font-variant-numeric: tabular-nums;
+      margin-top: auto;
+      padding-top: 2px;
     }
+
+    /* Auto-Diagnosis 1-line Strip */
+    .diag-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 36px;
+      padding: 7px 16px;
+      margin-bottom: 18px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--r-card);
+      font-size: 12px;
+      color: var(--text-soft);
+      flex-wrap: wrap;
+      transition: background-color 0.26s ease, border-color 0.26s ease;
+    }
+
+    .diag-main { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+    .diag-lbl { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); white-space: nowrap; }
+    .diag-hint { font-family: var(--f-mono); font-size: 10px; color: var(--dim); white-space: nowrap; }
 
     .mini-bar {
       width: 100%;
@@ -661,8 +691,10 @@
     }
 
     .ritual-time-mob { display: none; font-family: var(--f-mono); font-size: 10.5px; color: var(--brass); margin-right: 5px; }
-    .ritual-title { font-size: 13px; color: var(--text); font-weight: 500; }
-    .ritual-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .ritual-title { font-size: 13px; color: var(--text); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ritual-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ritual-tag { font-family: var(--f-mono); font-size: 9.5px; color: var(--brass); padding: 1px 5px; border: 1px solid var(--border); border-radius: var(--r-btn); }
+    .streak-pill { font-family: var(--f-mono); font-size: 10.5px; color: var(--brass); margin-left: 8px; opacity: 0.9; }
 
     .ritual-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
 
@@ -684,6 +716,7 @@
     }
 
     .micro-btn:hover { border-color: var(--border-strong); color: var(--brass); }
+    .micro-btn.active { border-color: var(--brass); color: var(--brass); background: var(--brass-soft); }
 
     /* 1-Tap Meditation Widget on Summary */
     .med-widget {
@@ -746,27 +779,33 @@
     .mw-step:hover { border-color: var(--border-strong); color: var(--brass); }
     .mw-pills { display: flex; gap: 6px; flex-wrap: wrap; }
 
-    /* Floor 3: Funnel Strip + 5-Channel Quiet Rail + Quick Dock */
+    /* Floor 3: Compact 1-Line Funnel Ribbon + Quiet 5-Channel Rail */
     .funnel-rail {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-height: 40px;
+      padding: 8px 16px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--r-card);
-      margin-bottom: 18px;
-      overflow: hidden;
+      margin-bottom: 14px;
+      transition: background-color 0.26s ease, border-color 0.26s ease;
     }
 
     .f-step {
-      padding: 13px 16px;
-      border-right: 1px solid var(--line-soft);
-      position: relative;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      white-space: nowrap;
     }
 
-    .f-step:last-child { border-right: none; }
-    .f-lbl { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-    .f-val { font-size: 19px; color: var(--text); font-variant-numeric: tabular-nums; margin-top: 3px; }
-    .f-sub { font-size: 11px; color: var(--dim); margin-top: 2px; }
+    .f-lbl { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .f-val { font-family: var(--f-mono); font-size: 13px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+    .f-cr { font-family: var(--f-mono); font-size: 10px; color: var(--dim); }
+    .f-arr { color: var(--dim); font-size: 11px; opacity: 0.55; }
 
     .channels-rail {
       display: grid;
@@ -1037,17 +1076,33 @@
     }
     .ratio-line strong { color: var(--brass); }
 
+    .q-wrap { border-bottom: 1px solid var(--line-soft); }
+    .q-wrap:last-child { border-bottom: none; }
     .q-item {
       display: grid;
       grid-template-columns: 44px minmax(0, 1fr) auto;
       gap: 12px;
       align-items: center;
       padding: 11px 6px;
-      border-bottom: 1px solid var(--line-soft);
       border-left: 2px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
     }
-    .q-item:last-child { border-bottom: none; }
+    .q-item:hover { background: var(--row-hover-bg); }
     .q-item.published { border-left-color: var(--brass); padding-left: 10px; background: var(--row-pub-bg); }
+    .q-details {
+      display: none;
+      padding: 10px 12px 13px 58px;
+      background: var(--surface-subtle);
+      border-top: 1px solid var(--line-soft);
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+    .q-wrap.open .q-details { display: block; }
+    .q-det-cap { white-space: pre-line; line-height: 1.48; color: var(--muted); max-height: 120px; overflow-y: auto; margin: 6px 0 9px; font-size: 11.5px; }
+    .q-det-seed { padding: 7px 10px; border-left: 2px solid var(--brass); background: var(--bg-deep); font-size: 11.5px; color: var(--text-soft); margin-bottom: 9px; }
+    .q-det-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .role-filters { display: inline-flex; gap: 4px; flex-wrap: wrap; }
     .q-day { text-align: center; padding: 5px 4px; border-radius: var(--r-btn); background: var(--bg-deep); border: 1px solid var(--border); }
     .q-day-w { font-size: 10.5px; font-weight: 700; color: var(--brass); }
     .q-day-d { font-size: 10px; color: var(--dim); font-variant-numeric: tabular-nums; }
@@ -1233,7 +1288,10 @@
       .ritual-row { grid-template-columns: 20px minmax(0, 1fr); }
       .ritual-time { display: none; }
       .ritual-time-mob { display: inline; }
+      .ritual-title { white-space: normal; }
       .ritual-actions { grid-column: 2; padding-top: 4px; }
+      .diag-hint { display: none; }
+      .q-details { padding-left: 12px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1284,14 +1342,15 @@
          VIEW 1: СВОДКА (10-СЕКУНДНЫЙ ПУЛЬТ ОСНОВАТЕЛЯ)
          ================================================================= -->
     <main id="view-summary" class="view active">
-      <!-- Floor 1: 4 Growth Levers -->
+      <!-- Floor 1: 4 Growth Levers + 1-Line Auto-Diagnosis -->
       <section class="lever-strip" id="leverStrip"></section>
+      <section class="diag-strip" id="diagStrip"></section>
 
       <!-- Floor 2: Daily Growth Rituals + 1-Tap Meditation -->
       <section class="summary-pair">
         <div class="panel">
           <div class="sec-head">
-            <h2 class="sec-title">Рычаги дня · <span id="ritualProgress">0 / 4</span></h2>
+            <h2 class="sec-title">Рычаги дня · <span id="ritualProgress">0 / 4</span><span class="streak-pill" id="ritualStreak"></span></h2>
             <button type="button" class="sec-link" onclick="openView('rhythm')">Вся очередь →</button>
           </div>
           <div class="ritual-list" id="ritualList"></div>
@@ -1507,7 +1566,7 @@
   </nav>
 
   <script>
-    const HUB_DATA = {"updated_msk": "31.12.2026 · 00:21 МСК", "platforms": [{"name": "Telegram", "handle": "@tok_vnutri", "url": "https://t.me/tok_vnutri", "status": "LIVE · База", "status_kind": "live", "primary": true, "metric": "3", "metric_sub": "подписчиков · закреп #6", "progress": {"pct": 1, "left": "Порог 300–500", "right": "3 / 300"}}, {"name": "Instagram", "handle": "@tok.vnutri", "url": "https://www.instagram.com/tok.vnutri/", "status": "LIVE · 19:00 МСК", "status_kind": "live", "primary": true, "metric": "1 публ.", "metric_sub": "Автопост 19:00 · готово в очереди: 8"}, {"name": "ВКонтакте", "handle": "vk.ru/tok_vnutri", "url": "https://vk.ru/tok_vnutri", "status": "Отложка VK", "status_kind": "live", "primary": false, "metric": "8 слотов", "metric_sub": "Ручная отложка · 0 ссылок t.me/"}, {"name": "TikTok", "handle": "@denisio_ai", "url": "https://www.tiktok.com/@denisio_ai", "status": "Очередь 8/8", "status_kind": "amber", "primary": false, "metric": "8 уник. MP4", "metric_sub": "AI-метка ON · 0 «Директ» · Студия", "cooldowns": ["Имя -> 03.01.2027", "Логин -> 26.01.2027"]}, {"name": "YouTube", "handle": "ТОК | Shorts", "url": "https://www.youtube.com/", "status": "К запуску", "status_kind": "dim", "primary": false, "metric": "Баннер OK", "metric_sub": "Описание и 4 плейлиста готовы"}], "analytics": {"source_live": true, "all_views": 9, "all_posts": 4, "tg_members": 3, "reels_count": 1, "total_views": 0, "total_reach": 0, "avg_watch_sec": 0.0, "total_watch_min": 0.0, "likes": 0, "comments": 0, "saves": 0, "shares": 0, "save_share_rate": 0.0, "buffer_days": 7, "buffer_until": "06.01", "approved_slots": 8, "profile_views": 0, "link_taps": 0, "reels": [{"title": "Ты уже замечал, что жизнь часто говорит с тобой тише, чем шум вокруг…", "date": "30.12", "url": "https://www.instagram.com/reel/DhkWS6kBkwm/", "views": 0, "reach": 0, "likes": 0, "comments": 0, "saves": 0, "shares": 0, "avg_watch_sec": 0.0, "bar_pct": 0}], "overview_rows": [{"key": "ig", "name": "Instagram", "handle": "@tok.vnutri", "source": "LIVE · ChatPlace", "source_kind": "live", "posts": 1, "views": 0, "sub": "Охват 0 · удержание 0.0с", "bar_pct": 0}, {"key": "tg", "name": "Telegram", "handle": "@tok_vnutri", "source": "LIVE · Канал", "source_kind": "live", "posts": 3, "views": 9, "sub": "3 подп. · ср. 3.0 просм./пост", "bar_pct": 100}, {"key": "vk", "name": "ВКонтакте", "handle": "vk.ru/tok_vnutri", "source": "Ждёт vk_token", "source_kind": "amber", "posts": 1, "views": 0, "sub": "В очереди 8 клипов · 19:15 МСК", "bar_pct": 0}, {"key": "tt", "name": "TikTok", "handle": "@denisio_ai", "source": "Очередь 8/8", "source_kind": "amber", "posts": 0, "views": 0, "sub": "Готово 8 уник. MP4 · Студия", "bar_pct": 0}, {"key": "yt", "name": "YouTube", "handle": "ТОК | Shorts", "source": "К запуску", "source_kind": "dim", "posts": 0, "views": 0, "sub": "Баннер, описание и 4 плейлиста готовы", "bar_pct": 0}], "tg": {"live": true, "members": 3, "views": 9, "posts": 3, "avg_views": 3.0, "items": [{"title": "🎧 528 Гц · Возвращение в тело · 5 минут Лучше слушать в наушниках · …", "date": "28.12", "url": "https://t.me/tok_vnutri/10", "views": 3, "sub": "Пост #10 · @tok_vnutri", "bar_pct": 100}, {"title": "528 Гц · Возвращение в тело Бывает день, когда внешне всё спокойно, …", "date": "28.12", "url": "https://t.me/tok_vnutri/9", "views": 3, "sub": "Пост #9 · @tok_vnutri", "bar_pct": 100}, {"title": "Привет. Я Денис, и ты внутри «ТОК». Ты уже замечал, что самые точные…", "date": "27.12", "url": "https://t.me/tok_vnutri/6", "views": 3, "sub": "Пост #6 · @tok_vnutri", "bar_pct": 100}]}, "vk": {"live": false, "members": null, "views": 0, "posts": 1, "queued": 8, "items": []}, "tt": {"views": 0, "posts": 0, "queued": 8, "items": []}, "yt": {"views": 0, "posts": 0, "items": []}}, "ratio_8_2": {"core_count": 7, "branch1_count": 2, "total": 9, "branch1_pct": 22, "status": "8 к 2 в норме"}, "week1": [{"day": "ПН", "date": "28.12", "title": "Закреп 1 · Когда внутри тихо, слышно главное (Манифест)", "format": "Кабинет карт · HeyGen", "tone": "emerald", "hz": "1111 Гц", "announce": "1 + 3 (на TG)", "status_kind": "published", "status_label": "Опубликовано"}, {"day": "ЧТ", "date": "31.12", "title": "Пилот Б · Второй слой №01: Согласие из вежливости", "format": "Нуар + Рентген · magi_2", "tone": "emerald", "hz": "528 Гц", "announce": "Чистый финал", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "ПТ", "date": "01.01", "title": "Ты не ленивый. Тело нажало на тормоз", "format": "Каминная · Дышащий дизайн", "tone": "amber", "hz": "528 Гц", "announce": "Чистый финал", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "СБ", "date": "02.01", "title": "Диспетчерская совпадений · Дело №01: Сорванная сделка", "format": "Stop-Motion Диорама · Flow", "tone": "emerald", "hz": "417 Гц", "announce": "1 (коммент на TG)", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "ВС", "date": "03.01", "title": "Почему один и тот же сценарий возвращается снова?", "format": "Тихая гостиная · HeyGen", "tone": "emerald", "hz": "639 Гц", "announce": "Чистый финал + Погода в TG", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "ПН", "date": "04.01", "title": "Пилот А · Система Е: 4 уровня человека (v2)", "format": "Кино + Расшифровка · Flow", "tone": "emerald", "hz": "1111 Гц", "announce": "1 (коммент на TG)", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "ВТ", "date": "05.01", "title": "Локомотив №02 · Почему Москва одних поднимает, а других ломает", "format": "Поле городов · Титан · Живая карта", "tone": "titan", "hz": "417 Гц", "announce": "Голосование городов + Живая карта в шапке", "status_kind": "scheduled", "status_label": "В очереди · 11:30 МСК"}, {"day": "ВТ", "date": "05.01", "title": "Точка развилки · №01: Сообщение в 23:00", "format": "2D Графический роман · Flow", "tone": "platinum", "hz": "417 Гц", "announce": "1 (коммент на TG)", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "СР", "date": "06.01", "title": "Старт Недели 2 · Что выбираешь именно ты? (Ч/Б Leica)", "format": "Ч/Б Leica V10 · HeyGen", "tone": "platinum", "hz": "417 Гц", "announce": "Чистый финал", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}], "first9": [{"num": 1, "block": 1, "title": "Закреп 1 · Когда внутри тихо, слышно главное", "role": "Лицо канала · Вход", "tone": "emerald", "announce": "1 + 3", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 2, "block": 2, "title": "Ты не ленивый. Тело нажало на тормоз", "role": "Тело как приёмник", "tone": "amber", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 3, "block": 2, "title": "Второй слой · Почему аффирмации не работают", "role": "Шоу · Разрыв шаблона", "tone": "emerald", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 4, "block": 2, "title": "Вечерний выдох · Медитация не работает", "role": "Мост к Ветке 2", "tone": "amber", "announce": "1", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 5, "block": 3, "title": "Что выбираешь именно ты?", "role": "V10 Ч/Б · Стержень", "tone": "platinum", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 6, "block": 3, "title": "Почему приходят одни и те же люди?", "role": "6 оптик · Карма", "tone": "emerald", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 7, "block": 3, "title": "Не строй в год паузы", "role": "Циклы жизни", "tone": "emerald", "announce": "1", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 8, "block": 4, "title": "Закреп 2 · Почему город тянет силы", "role": "Навигация · География", "tone": "emerald", "announce": "1 + 3", "is_branch1": true, "branch_tag": "Ветка 1 (1/2)"}, {"num": 9, "block": 4, "title": "Закреп 3 · Ошибка в 15 минут", "role": "Точность времени", "tone": "emerald", "announce": "1 + 4", "is_branch1": true, "branch_tag": "Ветка 1 (2/2)"}], "today_focus": {"is_today": true, "date_short": "31.12", "day": "ЧТ", "time_msk": "19:00", "title": "Пилот Б · Второй слой №01: Согласие из вежливости", "hz": "528 Гц", "status": "APPROVED_FOR_PUBLISH", "pinned_comment": ""}, "demand": {"branch_1_compass": 0, "branch_2_wind": 0, "channel_heart": 0}, "gates": [{"title": "Порог 300–500 тёплых подписчиков в @tok_vnutri", "sub": "Сейчас 3 из 300 (1%)", "done": false}, {"title": "Минимум 2 «Тихих анонса №4» с замером реакций", "sub": "Проведено 0 из 2 (первый запланирован на День 14)", "done": false}, {"title": "Отдельная веб-витрина вне Instagram (54-ФЗ, 152-ФЗ, оферта)", "sub": "Открывается после Гейта 1 и 2", "done": false}, {"title": "Приёмка качества и воспроизводимости продукта", "sub": "До старта первых продаж", "done": false}]};
+    const HUB_DATA = {"updated_msk": "31.12.2026 · 00:32 МСК", "platforms": [{"name": "Telegram", "handle": "@tok_vnutri", "url": "https://t.me/tok_vnutri", "status": "LIVE · База", "status_kind": "live", "primary": true, "metric": "3", "metric_sub": "подписчиков · закреп #6", "progress": {"pct": 1, "left": "Порог 300–500", "right": "3 / 300"}}, {"name": "Instagram", "handle": "@tok.vnutri", "url": "https://www.instagram.com/tok.vnutri/", "status": "LIVE · 19:00 МСК", "status_kind": "live", "primary": true, "metric": "1 публ.", "metric_sub": "Автопост 19:00 · очередь: 8"}, {"name": "ВКонтакте", "handle": "vk.ru/tok_vnutri", "url": "https://vk.ru/tok_vnutri", "status": "Отложка VK", "status_kind": "live", "primary": false, "metric": "8 слотов", "metric_sub": "Отложка · без ссылок t.me/"}, {"name": "TikTok", "handle": "@denisio_ai", "url": "https://www.tiktok.com/@denisio_ai", "status": "Очередь 8/8", "status_kind": "amber", "primary": false, "metric": "8 уник. MP4", "metric_sub": "AI-метка ON · без «Директ»", "cooldowns": ["Имя -> 03.01.2027", "Логин -> 26.01.2027"]}, {"name": "YouTube", "handle": "ТОК | Shorts", "url": "https://www.youtube.com/", "status": "К запуску", "status_kind": "dim", "primary": false, "metric": "Баннер OK", "metric_sub": "Описание и 4 плейлиста готовы"}], "analytics": {"source_live": true, "all_views": 9, "all_posts": 4, "tg_members": 3, "reels_count": 1, "total_views": 0, "total_reach": 0, "avg_watch_sec": 0.0, "total_watch_min": 0.0, "likes": 0, "comments": 0, "saves": 0, "shares": 0, "save_share_rate": 0.0, "buffer_days": 7, "buffer_until": "06.01", "approved_slots": 8, "tg_delta": 0, "win_days": 0, "gate1_eta_days": null, "funnel_cr": {"engage_pct": null, "profile_pct": null, "link_pct": null}, "diagnosis": {"kind": "dim", "label": "Холодный старт IG", "text": "Охват 0/200 для статзначимости · фокус: 4 комментария в 18:00 и ритм 19:00"}, "profile_views": 0, "link_taps": 0, "reels": [{"title": "Ты уже замечал, что жизнь часто говорит с тобой тише, чем шум вокруг…", "date": "30.12", "url": "https://www.instagram.com/reel/DhkWS6kBkwm/", "views": 0, "reach": 0, "likes": 0, "comments": 0, "saves": 0, "shares": 0, "avg_watch_sec": 0.0, "bar_pct": 0, "ssr": 0.0, "outlier_x": null}], "overview_rows": [{"key": "ig", "name": "Instagram", "handle": "@tok.vnutri", "source": "LIVE · ChatPlace", "source_kind": "live", "posts": 1, "views": 0, "sub": "Охват 0 · удержание 0.0с", "bar_pct": 0}, {"key": "tg", "name": "Telegram", "handle": "@tok_vnutri", "source": "LIVE · Канал", "source_kind": "live", "posts": 3, "views": 9, "sub": "3 подп. · ср. 3.0 просм./пост", "bar_pct": 100}, {"key": "vk", "name": "ВКонтакте", "handle": "vk.ru/tok_vnutri", "source": "Ждёт vk_token", "source_kind": "amber", "posts": 1, "views": 0, "sub": "В очереди 8 клипов · 19:15 МСК", "bar_pct": 0}, {"key": "tt", "name": "TikTok", "handle": "@denisio_ai", "source": "Очередь 8/8", "source_kind": "amber", "posts": 0, "views": 0, "sub": "Готово 8 уник. MP4 · Студия", "bar_pct": 0}, {"key": "yt", "name": "YouTube", "handle": "ТОК | Shorts", "source": "К запуску", "source_kind": "dim", "posts": 0, "views": 0, "sub": "Баннер, описание и 4 плейлиста готовы", "bar_pct": 0}], "tg": {"live": true, "members": 3, "views": 9, "posts": 3, "avg_views": 3.0, "items": [{"title": "🎧 528 Гц · Возвращение в тело · 5 минут Лучше слушать в наушниках · …", "date": "28.12", "url": "https://t.me/tok_vnutri/10", "views": 3, "sub": "Пост #10 · @tok_vnutri", "bar_pct": 100}, {"title": "528 Гц · Возвращение в тело Бывает день, когда внешне всё спокойно, …", "date": "28.12", "url": "https://t.me/tok_vnutri/9", "views": 3, "sub": "Пост #9 · @tok_vnutri", "bar_pct": 100}, {"title": "Привет. Я Денис, и ты внутри «ТОК». Ты уже замечал, что самые точные…", "date": "27.12", "url": "https://t.me/tok_vnutri/6", "views": 3, "sub": "Пост #6 · @tok_vnutri", "bar_pct": 100}]}, "vk": {"live": false, "members": null, "views": 0, "posts": 1, "queued": 8, "items": []}, "tt": {"views": 0, "posts": 0, "queued": 8, "items": []}, "yt": {"views": 0, "posts": 0, "items": []}}, "ratio_8_2": {"core_count": 7, "branch1_count": 2, "total": 9, "branch1_pct": 22, "status": "8 к 2 в норме"}, "week1": [{"day": "ПН", "date": "28.12", "title": "Закреп 1 · Когда внутри тихо, слышно главное (Манифест)", "format": "Кабинет карт · HeyGen", "tone": "emerald", "hz": "1111 Гц", "announce": "1 + 3 (на TG)", "status_kind": "published", "status_label": "Опубликовано", "role_key": "product", "role_label": "Продукт", "hook": "Ты уже замечал, что жизнь часто говорит с тобой тише, чем шум вокруг?", "caption": "Ты уже замечал, что жизнь часто говорит с тобой тише, чем шум вокруг?\n\nЯ Денис. Я создал «ТОК», чтобы вернуть эту слышимость. Не через громкие обещания и красивые слова, а через честный разговор один на один о том, что ты и так чувствуешь каждый день.\n\nО чём я здесь говорю:\n1. О теле как о приёмнике и проводнике энергии: почему один длинный выдох и ходьба меняют твоё состояние быстрее десятка советов.\n2. О втором слое: что на самом деле происходит внутри за секунду, когда ты соглашаешься против себя.\n3. О циклах, совпадениях и незакрытых уроках души: почему одни и те же сцены возвращаются, пока ты не пройдёшь выбор по-другому.\n4. О географии силы и точном времени рождения: почему в одном городе ток течёт свободно, а в другом его словно перекрывает.\n\nА если захочется слушать мои живые голосовые на 1-2 минуты и заметки между выпусками, приходи в бесплатный Telegram «ТОК» (@tok_vnutri, ссылка в шапке).\n\nНапиши в комментариях, какая из четырёх тем тебе сейчас ближе: тело, второй слой, циклы или город.\n\n#бытоваяэзотерика #осознанность #телоидуша #состояние #энергиячеловека", "pinned_comment": "Я завёл отдельный бесплатный Telegram «ТОК» (@tok_vnutri) для тех, кому мало 30 секунд. Там живые голосовые на 2 минуты, короткие разборы дня и заметки в своём ритме. Ссылка в шапке.", "cover_missing": false}, {"day": "ЧТ", "date": "31.12", "title": "Пилот Б · Второй слой №01: Согласие из вежливости", "format": "Нуар + Рентген · magi_2", "tone": "emerald", "hz": "528 Гц", "announce": "Чистый финал", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК", "role_key": "reach", "role_label": "Охват", "hook": "Ты уже чувствовал этот узел в груди. Просто раньше называл его усталостью. Перешли тому, кто слишком часто отвечает «да, без проблем», когда внутри всё сжалось.", "caption": "Ты уже чувствовал этот узел в груди. Просто раньше называл его усталостью. Перешли тому, кто слишком часто отвечает «да, без проблем», когда внутри всё сжалось.\n\n#бытоваяэзотерика #второйслой #осознанность #телоидуша #энергиячеловека", "pinned_comment": "", "cover_missing": false}, {"day": "ПТ", "date": "01.01", "title": "Ты не ленивый. Тело нажало на тормоз", "format": "Каминная · Дышащий дизайн", "tone": "amber", "hz": "528 Гц", "announce": "Чистый финал", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК", "role_key": "reach", "role_label": "Охват", "hook": "Ты не ленивый. Просто твоё тело само нажало на тормоз.", "caption": "Ты не ленивый. Просто твоё тело само нажало на тормоз.\n\nОпусти плечи, разожми зубы и сделай один тихий выдох чуть длиннее вдоха. Сохрани на тот вечер, когда почувствуешь, что сигнал пропал.\n\n#бытоваяэзотерика #телоидуша #энергиячеловека #состояние #дыхание", "pinned_comment": "", "cover_missing": false}, {"day": "СБ", "date": "02.01", "title": "Диспетчерская совпадений · Дело №01: Сорванная сделка", "format": "Stop-Motion Диорама · Flow", "tone": "emerald", "hz": "417 Гц", "announce": "1 (коммент на TG)", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК", "role_key": "tg", "role_label": "→ TG", "hook": "Иногда мир закрывает дверь, потому что за ней пожар. Спроси себя спокойно: от чего меня только что освободили?", "caption": "Иногда мир закрывает дверь, потому что за ней пожар. Спроси себя спокойно: от чего меня только что освободили?\n\n#бытоваяэзотерика #совпадения #циклыжизни #выбор #осознанность", "pinned_comment": "Раз в неделю в бесплатном Telegram «ТОК» (@tok_vnutri) разбираю такие живые совпадения и сорванные планы: почему они случаются вовремя. Ссылка в шапке.", "cover_missing": false}, {"day": "ВС", "date": "03.01", "title": "Почему один и тот же сценарий возвращается снова?", "format": "Тихая гостиная · HeyGen", "tone": "emerald", "hz": "639 Гц", "announce": "Чистый финал + Погода в TG", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК", "role_key": "tg", "role_label": "→ TG", "hook": "Карма, это не приговор и не месть судьбы. Это незакрытый урок души. Жизнь аккуратно приносит ту же точку выбора снова, пока ты не пройдёшь её по-другому.", "caption": "Карма, это не приговор и не месть судьбы. Это незакрытый урок души. Жизнь аккуратно приносит ту же точку выбора снова, пока ты не пройдёшь её по-другому.\n\nПерешли тому, кто прямо сейчас снова попал в знакомый сценарий.\n\n#бытоваяэзотерика #карма #душа #выбор #осознанность", "pinned_comment": "", "cover_missing": false}, {"day": "ПН", "date": "04.01", "title": "Пилот А · Система Е: 4 уровня человека (v2)", "format": "Кино + Расшифровка · Flow", "tone": "emerald", "hz": "1111 Гц", "announce": "1 (коммент на TG)", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК", "role_key": "product", "role_label": "Продукт", "hook": "Ты не заканчиваешься там, где заканчивается кожа. Четыре слоя человека за 20 секунд: физика, энергия, душа и твой выбор.", "caption": "Ты не заканчиваешься там, где заканчивается кожа. Четыре слоя человека за 20 секунд: физика, энергия, душа и твой выбор.\n\nЖивые голосовые и заметки ждут в бесплатном Telegram «ТОК» (@tok_vnutri, ссылка в шапке).\n\n#бытоваяэзотерика #мироздание #энергиячеловека #душа #осознанность", "pinned_comment": "Если хочется слушать живые голосовые на 1-2 минуты и спокойные заметки между роликами, приходи в бесплатный Telegram «ТОК» (@tok_vnutri, ссылка в шапке).", "cover_missing": false}, {"day": "ВТ", "date": "05.01", "title": "Локомотив №02 · Почему Москва одних поднимает, а других ломает", "format": "Поле городов · Титан · Живая карта", "tone": "titan", "hz": "417 Гц", "announce": "Голосование городов + Живая карта в шапке", "status_kind": "scheduled", "status_label": "В очереди · 11:30 МСК", "role_key": "product", "role_label": "Продукт", "hook": "Один и тот же город даёт одному масштаб, а другого обесточивает за два года.", "caption": "Один и тот же город даёт одному масштаб, а другого обесточивает за два года.\n\nНа Живой карте T O K видно, какие из 7 частот включаются именно в вашей точке: рост, деньги, фокус или жёсткая нагрузка.\n\nНапишите свой город в комментариях (или поддержите лайком, если он уже есть): город-лидер разберу на карте в следующем выпуске.\n\nПроверить любой город по своей дате и минуте рождения можно самостоятельно и бесплатно: ссылка на Живую карту T O K в шапке профиля.\n\n#бытоваяэзотерика #астрокартография #москва #переезд #энергиягорода", "pinned_comment": "Напиши свой город здесь. Город с наибольшим числом упоминаний и лайков разберу на Живой карте T O K в следующем выпуске.", "cover_missing": true}, {"day": "ВТ", "date": "05.01", "title": "Точка развилки · №01: Сообщение в 23:00", "format": "2D Графический роман · Flow", "tone": "platinum", "hz": "417 Гц", "announce": "1 (коммент на TG)", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК", "role_key": "product", "role_label": "Продукт", "hook": "Десять секунд паузы перед ответом меняют всю ветку завтрашнего дня.", "caption": "Десять секунд паузы перед ответом меняют всю ветку завтрашнего дня.\n\n#бытоваяэзотерика #точкаразвилки #выбор #осознанность #энергиячеловека", "pinned_comment": "Живые голосовые и спокойные разборы между роликами ждут в бесплатном Telegram «ТОК» (@tok_vnutri, ссылка в шапке).", "cover_missing": false}, {"day": "СР", "date": "06.01", "title": "Старт Недели 2 · Что выбираешь именно ты? (Ч/Б Leica)", "format": "Ч/Б Leica V10 · HeyGen", "tone": "platinum", "hz": "417 Гц", "announce": "Чистый финал", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК", "role_key": "reach", "role_label": "Охват", "hook": "Если у души есть замысел, что выбираешь именно ты?", "caption": "Если у души есть замысел, что выбираешь именно ты?\n\n#бытоваяэзотерика #душа #выбор #осознанность #циклыжизни", "pinned_comment": "", "cover_missing": true}], "first9": [{"num": 1, "block": 1, "title": "Закреп 1 · Когда внутри тихо, слышно главное", "role": "Лицо канала · Вход", "tone": "emerald", "announce": "1 + 3", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 2, "block": 2, "title": "Ты не ленивый. Тело нажало на тормоз", "role": "Тело как приёмник", "tone": "amber", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 3, "block": 2, "title": "Второй слой · Почему аффирмации не работают", "role": "Шоу · Разрыв шаблона", "tone": "emerald", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 4, "block": 2, "title": "Вечерний выдох · Медитация не работает", "role": "Мост к Ветке 2", "tone": "amber", "announce": "1", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 5, "block": 3, "title": "Что выбираешь именно ты?", "role": "V10 Ч/Б · Стержень", "tone": "platinum", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 6, "block": 3, "title": "Почему приходят одни и те же люди?", "role": "6 оптик · Карма", "tone": "emerald", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 7, "block": 3, "title": "Не строй в год паузы", "role": "Циклы жизни", "tone": "emerald", "announce": "1", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 8, "block": 4, "title": "Закреп 2 · Почему город тянет силы", "role": "Навигация · География", "tone": "emerald", "announce": "1 + 3", "is_branch1": true, "branch_tag": "Ветка 1 (1/2)"}, {"num": 9, "block": 4, "title": "Закреп 3 · Ошибка в 15 минут", "role": "Точность времени", "tone": "emerald", "announce": "1 + 4", "is_branch1": true, "branch_tag": "Ветка 1 (2/2)"}], "today_focus": {"is_today": true, "date_short": "31.12", "day": "ЧТ", "time_msk": "19:00", "title": "Пилот Б · Второй слой №01: Согласие из вежливости", "hz": "528 Гц", "status": "APPROVED_FOR_PUBLISH", "caption": "Ты уже чувствовал этот узел в груди. Просто раньше называл его усталостью. Перешли тому, кто слишком часто отвечает «да, без проблем», когда внутри всё сжалось.\n\n#бытоваяэзотерика #второйслой #осознанность #телоидуша #энергиячеловека", "pinned_comment": "", "role_key": "reach", "role_label": "Охват", "cover_missing": false}, "demand": {"branch_1_compass": 0, "branch_2_wind": 0, "channel_heart": 0}, "gates": [{"title": "Порог 300–500 тёплых подписчиков в @tok_vnutri", "sub": "Сейчас 3 из 300 (1%)", "done": false}, {"title": "Минимум 2 «Тихих анонса №4» с замером реакций", "sub": "Проведено 0 из 2 (первый запланирован на День 14)", "done": false}, {"title": "Отдельная веб-витрина вне Instagram (54-ФЗ, 152-ФЗ, оферта)", "sub": "Открывается после Гейта 1 и 2", "done": false}, {"title": "Приёмка качества и воспроизводимости продукта", "sub": "До старта первых продаж", "done": false}]};
     let activeView = 'summary';
 
     /* =====================================================================
@@ -1581,37 +1640,68 @@
       renderRituals();
     }
 
-    function copySeedComment(btn) {
-      const tf = HUB_DATA.today_focus || {};
-      if (!tf.pinned_comment) return;
-      navigator.clipboard.writeText(tf.pinned_comment).then(() => {
+    function copyTextValue(text, btn) {
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
         const old = btn.textContent;
         btn.textContent = 'Скопировано ✓';
-        setTimeout(() => { btn.textContent = old; }, 1600);
+        setTimeout(() => { btn.textContent = old; }, 1500);
       }).catch(() => {});
+    }
+
+    function copyTodayCaption(btn) { copyTextValue((HUB_DATA.today_focus || {}).caption || '', btn); }
+    function copySeedComment(btn) { copyTextValue((HUB_DATA.today_focus || {}).pinned_comment || '', btn); }
+
+    function calcRitualStreak() {
+      let streak = 0;
+      const now = new Date();
+      for (let d = 0; d < 60; d++) {
+        const dt = new Date(now.getTime() + 3 * 3600 * 1000 - d * 86400 * 1000);
+        const key = dt.toISOString().slice(0, 10);
+        try {
+          const obj = JSON.parse(localStorage.getItem('tok_rituals_' + key) || 'null');
+          const done = obj ? Object.values(obj).filter(Boolean).length : 0;
+          if (done >= 3) streak++;
+          else if (d === 0) continue;
+          else break;
+        } catch (e) { break; }
+      }
+      return streak;
+    }
+
+    function daysSinceVoice() {
+      const last = localStorage.getItem('tok_last_voice_date') || '';
+      if (!last) return null;
+      const d1 = new Date(last + 'T00:00:00Z');
+      const d2 = new Date(getTodayKey() + 'T00:00:00Z');
+      return Math.max(0, Math.round((d2 - d1) / 86400000));
     }
 
     function renderRituals() {
       const st = getRitualChecks();
       const tf = HUB_DATA.today_focus;
-      const lastVoice = localStorage.getItem('tok_last_voice_date') || '';
-      const todayKey = getTodayKey();
-      let voiceHint = '1-2 мин в @tok_vnutri · главный якорь доверия';
-      if (lastVoice === todayKey) voiceHint = 'Записано сегодня · следующее через 2 дня';
+      const vDays = daysSinceVoice();
+      const voiceTimeLbl = vDays === 0 ? 'Сегодня ✓' : (vDays === 1 ? '1 дн.' : (vDays !== null ? `${vDays} дн.` : '2 дн.'));
+      const voiceHint = vDays === 0
+        ? 'Записано сегодня · следующее через 2 дня'
+        : (vDays === 1 ? 'Сделано вчера · следующее завтра' : '1-2 мин в @tok_vnutri · пора записать голосовое');
 
       const reelTitle = tf
-        ? (tf.is_today ? `Сегодня ${tf.time_msk}: ${tf.title}` : `Ближайший (${tf.date_short} ${tf.time_msk}): ${tf.title}`)
+        ? (tf.is_today ? tf.title : `${tf.date_short}: ${tf.title}`)
         : 'Выход Reels в @tok.vnutri';
+      const reelMetaTags = tf
+        ? `${tf.hz ? `<span class="ritual-tag">${tf.hz}</span>` : ''}${tf.role_label ? `<span class="ritual-tag">${tf.role_label}</span>` : ''}`
+        : '';
       const reelSub = tf && tf.pinned_comment
-        ? 'Проверить выход и закрепить сид-комментарий в первые 5 мин'
-        : 'Проверить выход · чистый финал без закрепа';
+        ? `${reelMetaTags}<span>Закрепить сид в первые 5 мин</span>`
+        : `${reelMetaTags}<span>Чистый финал без закрепа</span>`;
 
       const items = [
         {
           id: 'comments',
           time: '18:00',
           title: '4 целевых комментария по дайджесту',
-          sub: 'Перехват живой аудитории 15K-100K из @Tok_vnutri_bot',
+          sub: '<span>Перехват живой аудитории 15K-100K из @Tok_vnutri_bot</span>',
           actions: `<a class="micro-btn" href="https://t.me/Tok_vnutri_bot" target="_blank" rel="noopener">Бот ↗</a>`
         },
         {
@@ -1619,32 +1709,34 @@
           time: tf ? tf.time_msk : '19:00',
           title: reelTitle,
           sub: reelSub,
-          actions: `${tf && tf.pinned_comment ? `<button type="button" class="micro-btn" onclick="copySeedComment(this)">Сид</button>` : ''}<a class="micro-btn" href="https://www.instagram.com/tok.vnutri/" target="_blank" rel="noopener">IG ↗</a>`
+          actions: `${tf && tf.caption ? `<button type="button" class="micro-btn" onclick="copyTodayCaption(this)">Текст</button>` : ''}${tf && tf.pinned_comment ? `<button type="button" class="micro-btn" onclick="copySeedComment(this)">Сид</button>` : ''}<a class="micro-btn" href="https://www.instagram.com/tok.vnutri/" target="_blank" rel="noopener">IG ↗</a>`
         },
         {
           id: 'mirror',
           time: '19:15',
           title: 'Зеркало: VK Клипы и TikTok',
-          sub: 'VK без ссылок t.me/ · TikTok AI-метка ON',
+          sub: '<span>VK без ссылок t.me/ · TikTok AI-метка ON</span>',
           actions: `<a class="micro-btn" href="https://vk.ru/tok_vnutri" target="_blank" rel="noopener">VK</a><a class="micro-btn" href="https://www.tiktok.com/@denisio_ai" target="_blank" rel="noopener">TT</a>`
         },
         {
           id: 'voice',
-          time: '2 дн.',
+          time: voiceTimeLbl,
           title: 'Живое голосовое в @tok_vnutri',
-          sub: voiceHint,
+          sub: `<span>${voiceHint}</span>`,
           actions: `<a class="micro-btn" href="https://t.me/tok_vnutri" target="_blank" rel="noopener">TG ↗</a>`
         }
       ];
 
       const doneCount = items.filter((i) => st[i.id]).length;
+      const streak = calcRitualStreak();
       document.getElementById('ritualProgress').textContent = `${doneCount} / ${items.length}`;
+      document.getElementById('ritualStreak').textContent = streak > 0 ? `· Серия ${streak} дн.` : '';
       document.getElementById('ritualList').innerHTML = items.map((it) => `
         <div class="ritual-row ${st[it.id] ? 'done' : ''}">
           <button type="button" class="ritual-chk" onclick="toggleRitual('${it.id}')" aria-label="Отметить">${st[it.id] ? '✓' : ''}</button>
           <span class="ritual-time">${it.time}</span>
           <div style="min-width:0;">
-            <div class="ritual-title"><span class="ritual-time-mob">${it.time} ·</span>${it.title}</div>
+            <div class="ritual-title" title="${it.title.replace(/"/g, '&quot;')}"><span class="ritual-time-mob">${it.time} ·</span>${it.title}</div>
             <div class="ritual-sub">${it.sub}</div>
           </div>
           <div class="ritual-actions">${it.actions}</div>
@@ -2032,7 +2124,12 @@
           <div class="kpi-card"><div class="kpi-lbl">Save + Share Rate</div><div class="kpi-val">${an.save_share_rate || 0}%</div><div class="kpi-sub">🔖 ${an.saves || 0} · ↗ ${an.shares || 0}</div></div>
           <div class="kpi-card"><div class="kpi-lbl">Профиль · Ссылка</div><div class="kpi-val">${an.profile_views || 0} · ${an.link_taps || 0}</div><div class="kpi-sub">♡ ${an.likes || 0} · 💬 ${an.comments || 0}</div></div>`;
         list.innerHTML = reels.length
-          ? reels.map((r) => `<div class="r-row"><div class="r-date">${r.date}</div><div style="min-width:0;"><a class="r-title" href="${r.url}" target="_blank" rel="noopener">${r.title}</a><div class="r-sub">Охват ${r.reach} · удержание ${r.avg_watch_sec}с</div></div><div class="r-bar-wrap"><div class="r-bar"><div class="r-bar-fill" style="width:${r.bar_pct}%"></div></div><div class="r-views">${r.views}</div></div><div class="r-metrics"><span>♡ ${r.likes}</span><span>💬 ${r.comments}</span><span>🔖 ${r.saves}</span><span>↗ ${r.shares}</span></div></div>`).join('')
+          ? reels.map((r) => {
+              const outBadge = r.outlier_x
+                ? `<span class="badge ${r.outlier_x >= 1.5 ? 'b-live' : (r.outlier_x <= 0.6 ? 'b-amber' : 'b-dim')}">×${r.outlier_x}</span>`
+                : '';
+              return `<div class="r-row"><div class="r-date">${r.date}</div><div style="min-width:0;"><a class="r-title" href="${r.url}" target="_blank" rel="noopener">${r.title}</a><div class="r-sub">Охват ${r.reach} · удержание ${r.avg_watch_sec}с · SSR ${r.ssr || 0}%</div></div><div class="r-bar-wrap"><div class="r-bar"><div class="r-bar-fill" style="width:${r.bar_pct}%"></div></div><div class="r-views">${r.views}</div></div><div class="r-metrics">${outBadge}<span>♡ ${r.likes}</span><span>💬 ${r.comments}</span><span>сохр. ${r.saves}</span><span>↗ ${r.shares}</span></div></div>`;
+            }).join('')
           : '<div class="r-empty">ChatPlace собирает статистику по @tok.vnutri: ролики появятся здесь автоматически.</div>';
         return;
       }
@@ -2102,40 +2199,59 @@
       const buf = an.buffer_days || 0;
       const bufSig = buf >= 6 ? 'sig-green' : (buf >= 3 ? 'sig-amber' : 'sig-dim');
 
+      const tgDeltaStr = an.win_days > 0
+        ? `${an.tg_delta >= 0 ? '+' : ''}${an.tg_delta} за ${an.win_days}д${an.gate1_eta_days ? ` · ~${an.gate1_eta_days}д до 300` : ''}`
+        : `Гейт 1 (${tgPct}%) · ср. ${(an.tg && an.tg.avg_views) || 0} просм./пост`;
+
       document.getElementById('leverStrip').innerHTML = `
         <div class="lever-cell">
           <div class="lever-lbl"><span>База @tok_vnutri</span><span class="sig-dot ${tgSig}"></span></div>
           <div class="lever-val">${tgMembers} <span style="font-size:14px;color:var(--dim);">/ 300</span></div>
           <div class="mini-bar"><div class="mini-bar-fill" style="width:${tgPct}%"></div></div>
-          <div class="lever-sub">Гейт 1 (${tgPct}%) · ср. ${(an.tg && an.tg.avg_views) || 0} просм./пост</div>
+          <div class="lever-sub">${tgDeltaStr}</div>
         </div>
         <div class="lever-cell">
           <div class="lever-lbl"><span>Удержание IG</span><span class="sig-dot ${watchSig}"></span></div>
-          <div class="lever-val">${watch ? watch + 'с' : '—'}</div>
+          <div class="lever-val ${watch ? '' : 'is-zero'}">${watch ? watch + 'с' : '—'}</div>
           <div class="lever-sub">Цель >14с · охват: ${an.total_reach || 0} акк.</div>
         </div>
         <div class="lever-cell">
           <div class="lever-lbl"><span>Save + Share</span><span class="sig-dot ${ssrSig}"></span></div>
-          <div class="lever-val">${ssr ? ssr + '%' : '0%'}</div>
+          <div class="lever-val ${ssr ? '' : 'is-zero'}">${ssr ? ssr + '%' : '0%'}</div>
           <div class="lever-sub">Цель >3.5% · сохр. ${an.saves || 0} · реп. ${an.shares || 0}</div>
         </div>
         <div class="lever-cell">
           <div class="lever-lbl"><span>Буфер выходов</span><span class="sig-dot ${bufSig}"></span></div>
-          <div class="lever-val">${buf} <span style="font-size:14px;color:var(--dim);">дн.</span></div>
+          <div class="lever-val ${buf ? '' : 'is-zero'}">${buf} <span style="font-size:14px;color:var(--dim);">дн.</span></div>
           <div class="lever-sub">До ${an.buffer_until || '—'} · 8:2 в норме</div>
         </div>`;
+
+      // 1.5 Auto-Diagnosis 1-line Strip
+      const diag = an.diagnosis || { kind: 'dim', label: 'Фокус', text: 'Ритм 19:00 МСК и 4 комментария в 18:00' };
+      const diagDot = diag.kind === 'green' ? 'sig-green' : (diag.kind === 'amber' ? 'sig-amber' : 'sig-dim');
+      document.getElementById('diagStrip').innerHTML = `
+        <div class="diag-main"><span class="sig-dot ${diagDot}"></span><span class="diag-lbl">${diag.label}</span><span>${diag.text}</span></div>
+        <div class="diag-hint">1-4 разделы · Space звук · H стиль</div>`;
 
       // 2. Daily Rituals
       renderRituals();
 
-      // 3. Funnel Rail
+      // 3. Compact 1-Line Funnel Ribbon with CR%
       const demandSum = (dp.branch_1_compass || 0) + (dp.branch_2_wind || 0) + (dp.channel_heart || 0);
+      const fcr = an.funnel_cr || {};
+      const reachVal = an.total_reach || 0;
+      const engVal = (an.saves || 0) + (an.shares || 0);
+      const profVal = an.profile_views || 0;
       document.getElementById('funnelRail').innerHTML = `
-        <div class="f-step"><div class="f-lbl">1 · Охват IG</div><div class="f-val">${an.total_reach || 0}</div><div class="f-sub">аккаунтов</div></div>
-        <div class="f-step"><div class="f-lbl">2 · Цепкость</div><div class="f-val">${(an.saves || 0) + (an.shares || 0)}</div><div class="f-sub">сохр. + репосты</div></div>
-        <div class="f-step"><div class="f-lbl">3 · Профиль</div><div class="f-val">${an.profile_views || 0}</div><div class="f-sub">клики в ссылку: ${an.link_taps || 0}</div></div>
-        <div class="f-step"><div class="f-lbl">4 · База TG</div><div class="f-val">${tgMembers}</div><div class="f-sub">подписчиков</div></div>
-        <div class="f-step"><div class="f-lbl">5 · Спрос</div><div class="f-val">${demandSum}</div><div class="f-sub">реакций в канале</div></div>`;
+        <span class="f-step"><span class="f-lbl">Охват</span><span class="f-val ${reachVal ? '' : 'is-zero'}">${reachVal}</span></span>
+        <span class="f-arr">→</span>
+        <span class="f-step"><span class="f-lbl">Цепкость</span><span class="f-val ${engVal ? '' : 'is-zero'}">${engVal}</span>${fcr.engage_pct != null ? `<span class="f-cr">${fcr.engage_pct}%</span>` : ''}</span>
+        <span class="f-arr">→</span>
+        <span class="f-step"><span class="f-lbl">Профиль</span><span class="f-val ${profVal ? '' : 'is-zero'}">${profVal}</span>${fcr.profile_pct != null ? `<span class="f-cr">${fcr.profile_pct}%</span>` : ''}</span>
+        <span class="f-arr">→</span>
+        <span class="f-step"><span class="f-lbl">База TG</span><span class="f-val ${tgMembers ? '' : 'is-zero'}">${tgMembers}</span></span>
+        <span class="f-arr">→</span>
+        <span class="f-step"><span class="f-lbl">Спрос</span><span class="f-val ${demandSum ? '' : 'is-zero'}">${demandSum}</span></span>`;
 
       // 4. Quiet 5-Channel Rail
       const keyMap = { 'Telegram': 'tg', 'Instagram': 'ig', 'ВКонтакте': 'vk', 'TikTok': 'tt', 'YouTube': 'yt' };
@@ -2153,19 +2269,13 @@
           </div>`;
       }).join('');
 
-      // 5. Analytics & Rhythm
+      // 5. Analytics & Rhythm with Role Filter & Interactive Slot Accordion
       renderAnalytics('all');
-      const r = d.ratio_8_2 || {};
-      document.getElementById('ratioStrip').innerHTML = `<span>Правило <strong>8 к 2</strong>: суть <strong>${r.core_count}</strong> · Ветка 1 <strong>${r.branch1_count}</strong> из ${r.total} (${r.branch1_pct}%)</span><span class="badge b-live">${r.status || 'OK'}</span>`;
-
-      document.getElementById('queueW1').innerHTML = (d.week1 || []).map((item) => {
-        const stCls = item.status_kind === 'published' ? 'b-brass' : (item.status_kind === 'scheduled' ? 'b-dim' : 'b-amber');
-        return `<div class="q-item ${item.status_kind === 'published' ? 'published' : ''}"><div class="q-day"><div class="q-day-w">${item.day}</div><div class="q-day-d">${item.date}</div></div><div><div class="q-title">${item.title}</div><div class="q-meta"><span>${item.format}</span><span class="hz-pill">${item.hz}</span></div></div><div><span class="badge ${stCls}">${item.status_label}</span></div></div>`;
-      }).join('');
+      renderQueueW1('all');
 
       document.getElementById('queueF9').innerHTML = (d.first9 || []).map((item) => {
         const bCls = item.is_branch1 ? 'b-amber' : 'b-dim';
-        return `<div class="q-item"><div class="q-day"><div class="q-day-w">#0${item.num}</div><div class="q-day-d">Бл.${item.block}</div></div><div><div class="q-title">${item.title}</div><div class="q-meta"><span>${item.role}</span><span>Анонс: ${item.announce}</span></div></div><div><span class="badge ${bCls}">${item.branch_tag}</span></div></div>`;
+        return `<div class="q-wrap"><div class="q-item" style="cursor:default;"><div class="q-day"><div class="q-day-w">#0${item.num}</div><div class="q-day-d">Бл.${item.block}</div></div><div><div class="q-title">${item.title}</div><div class="q-meta"><span>${item.role}</span><span>Анонс: ${item.announce}</span></div></div><div><span class="badge ${bCls}">${item.branch_tag}</span></div></div></div>`;
       }).join('');
 
       // 6. 4-Asset Ecosystem Matrix
@@ -2184,6 +2294,85 @@
       updateMedDeckUI();
       drawAllWaves(0);
     }
+
+    function renderQueueW1(roleFilter) {
+      const all = HUB_DATA.week1 || [];
+      const cReach = all.filter((x) => x.role_key === 'reach').length;
+      const cTg = all.filter((x) => x.role_key === 'tg').length;
+      const cProd = all.filter((x) => x.role_key === 'product').length;
+      document.getElementById('ratioStrip').innerHTML = `
+        <div class="role-filters">
+          <button type="button" class="micro-btn ${roleFilter === 'all' ? 'active' : ''}" onclick="renderQueueW1('all')">Все ${all.length}</button>
+          <button type="button" class="micro-btn ${roleFilter === 'reach' ? 'active' : ''}" onclick="renderQueueW1('reach')">Охват ${cReach}</button>
+          <button type="button" class="micro-btn ${roleFilter === 'tg' ? 'active' : ''}" onclick="renderQueueW1('tg')">→ TG ${cTg}</button>
+          <button type="button" class="micro-btn ${roleFilter === 'product' ? 'active' : ''}" onclick="renderQueueW1('product')">Продукт ${cProd}</button>
+        </div>
+        <span class="badge b-live">8 к 2 OK</span>`;
+
+      const list = roleFilter === 'all' ? all : all.filter((x) => x.role_key === roleFilter);
+      document.getElementById('queueW1').innerHTML = list.map((item, idx) => {
+        const stCls = item.status_kind === 'published' ? 'b-brass' : (item.status_kind === 'scheduled' ? 'b-dim' : 'b-amber');
+        const roleCls = item.role_key === 'product' ? 'b-amber' : (item.role_key === 'tg' ? 'b-brass' : 'b-dim');
+        const covFlag = item.cover_missing ? '<span class="badge b-amber">Нет обложки</span>' : '';
+        const escCap = (item.caption || '').replace(/</g, '&lt;');
+        const escSeed = (item.pinned_comment || '').replace(/</g, '&lt;');
+        return `
+          <div class="q-wrap" id="qWrap-${idx}">
+            <div class="q-item ${item.status_kind === 'published' ? 'published' : ''}" onclick="toggleQueueAcc(${idx})">
+              <div class="q-day"><div class="q-day-w">${item.day}</div><div class="q-day-d">${item.date}</div></div>
+              <div style="min-width:0;">
+                <div class="q-title">${item.title}</div>
+                <div class="q-meta">
+                  <span class="badge ${roleCls}">${item.role_label || 'Охват'}</span>
+                  <span class="hz-pill">${item.hz}</span>
+                  ${covFlag}
+                </div>
+              </div>
+              <div><span class="badge ${stCls}">${item.status_label}</span></div>
+            </div>
+            <div class="q-details">
+              ${escCap ? `<div class="q-det-cap">${escCap}</div>` : '<div class="q-det-cap">Текст подписи не заполнен</div>'}
+              ${escSeed ? `<div class="q-det-seed"><strong>Сид:</strong> ${escSeed}</div>` : ''}
+              <div class="q-det-actions">
+                ${item.caption ? `<button type="button" class="micro-btn" onclick="event.stopPropagation();copyQueueField(${idx},'caption',this)">Копировать текст</button>` : ''}
+                ${item.pinned_comment ? `<button type="button" class="micro-btn" onclick="event.stopPropagation();copyQueueField(${idx},'pinned_comment',this)">Копировать сид</button>` : ''}
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+      window._currentQueueList = list;
+    }
+
+    function toggleQueueAcc(idx) {
+      document.querySelectorAll('#queueW1 .q-wrap').forEach((el, i) => {
+        if (i === idx) el.classList.toggle('open');
+        else el.classList.remove('open');
+      });
+    }
+
+    function copyQueueField(idx, field, btn) {
+      const it = (window._currentQueueList || [])[idx];
+      if (it && it[field]) copyTextValue(it[field], btn);
+    }
+
+    // Hardware Tactile Keyboard Shortcuts on Mac (1-4 views, Space play/pause, [ ] freq, H house)
+    document.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === '1') openView('summary');
+      else if (e.key === '2') openView('meditations');
+      else if (e.key === '3') openView('stats');
+      else if (e.key === '4') openView('rhythm');
+      else if (e.code === 'Space') { e.preventDefault(); toggleMedPlay(); }
+      else if (e.key === '[') stepMedTrack(-1);
+      else if (e.key === ']') stepMedTrack(1);
+      else if (e.key === 'h' || e.key === 'H' || e.key === 'р' || e.key === 'Р') {
+        const order = ['titanium', 'cashmere', 'slate', 'kyoto'];
+        const cur = document.documentElement.getAttribute('data-house') || 'titanium';
+        applyHouse(order[(order.indexOf(cur) + 1) % order.length]);
+      }
+    });
 
     render();
   </script>

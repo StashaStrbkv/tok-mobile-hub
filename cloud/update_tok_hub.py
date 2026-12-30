@@ -373,9 +373,20 @@ def build_payload() -> dict:
             if s.get("status") == "APPROVED_FOR_PUBLISH" and str(s.get("date", "")) >= today_iso:
                 today_slot = s
                 break
+    def classify_role(slot: dict) -> tuple:
+        ann = str(slot.get("announce") or "").lower()
+        fmt = str(slot.get("format") or "").lower()
+        ttl = str(slot.get("title") or "").lower()
+        if any(k in ann or k in ttl or k in fmt for k in ["карт", "навигац", "медитац", "ветк", "локомотив", "3", "4"]):
+            return ("product", "Продукт")
+        if any(k in ann for k in ["tg", "телеграм", "1", "2"]) or slot.get("pinned_comment"):
+            return ("tg", "→ TG")
+        return ("reach", "Охват")
+
     today_focus = None
     if today_slot:
         dp_t = str(today_slot.get("date", "")).split("-")
+        r_key, r_lbl = classify_role(today_slot)
         today_focus = {
             "is_today": str(today_slot.get("date", "")) == today_iso,
             "date_short": f"{dp_t[2]}.{dp_t[1]}" if len(dp_t) == 3 else str(today_slot.get("date", "")),
@@ -384,7 +395,11 @@ def build_payload() -> dict:
             "title": today_slot.get("title", ""),
             "hz": today_slot.get("hz", ""),
             "status": today_slot.get("status", ""),
+            "caption": today_slot.get("caption") or "",
             "pinned_comment": today_slot.get("pinned_comment") or "",
+            "role_key": r_key,
+            "role_label": r_lbl,
+            "cover_missing": not bool(today_slot.get("cover_path")),
         }
 
     reels_stats = []
@@ -447,8 +462,59 @@ def build_payload() -> dict:
     avg_watch = round(sum(watch_samples) / len(watch_samples), 1) if watch_samples else 0.0
     total_watch_min = round(sum_watch_sec / 60.0, 1)
     max_reel_views = max([r["views"] for r in reels_stats], default=1) or 1
+    views_sorted = sorted([r["views"] for r in reels_stats if r["views"] > 0])
+    median_views = views_sorted[len(views_sorted) // 2] if len(views_sorted) >= 2 else 0
     for r in reels_stats:
         r["bar_pct"] = max(6, round(r["views"] / max_reel_views * 100)) if r["views"] > 0 else 0
+        r["ssr"] = round((r["saves"] + r["shares"]) / r["reach"] * 100.0, 1) if r["reach"] > 0 else 0.0
+        r["outlier_x"] = round(r["views"] / median_views, 1) if median_views > 0 else None
+
+    # Metrics history (90d snapshots for 7d delta & Gate 1 ETA)
+    hist_path = HUB_DIR / "tok_metrics_history.json"
+    hist_data = read_json_cached(hist_path, "tok_metrics_history.json", {"entries": []})
+    entries = [e for e in (hist_data.get("entries") or []) if isinstance(e, dict) and e.get("date") != today_iso]
+    entries.append({"date": today_iso, "tg": tg_count, "reach": total_reach, "watch": avg_watch, "ssr": save_share_rate})
+    entries = sorted(entries, key=lambda x: x["date"])[-90:]
+    try:
+        hist_path.write_text(json.dumps({"entries": entries}, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+    try:
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        (CACHE_DIR / "tok_metrics_history.json").write_text(json.dumps({"entries": entries}, ensure_ascii=False), encoding="utf-8")
+    except Exception:
+        pass
+
+    today_dt = datetime.date.fromisoformat(today_iso)
+    cutoff_iso = (today_dt - datetime.timedelta(days=7)).isoformat()
+    older = [e for e in entries if e["date"] <= cutoff_iso]
+    base_snap = older[-1] if older else entries[0]
+    base_dt = datetime.date.fromisoformat(base_snap["date"])
+    win_days = max(1, (today_dt - base_dt).days) if base_snap["date"] != today_iso else 0
+    tg_delta = tg_count - int(base_snap.get("tg", tg_count))
+    tg_daily_vel = (tg_delta / win_days) if (win_days > 0 and tg_delta > 0) else 0.0
+    gate1_eta_days = round((tg_min - tg_count) / tg_daily_vel) if (tg_daily_vel > 0 and tg_count < tg_min) else None
+
+    profile_views = int(ig_summary.get("profileViews") or 0)
+    link_taps = int(ig_summary.get("profileLinksTaps") or 0) + int(ig_summary.get("websiteClicks") or 0)
+    funnel_cr = {
+        "engage_pct": round((total_saves + total_shares) / total_reach * 100.0, 1) if total_reach > 0 else None,
+        "profile_pct": round(profile_views / total_reach * 100.0, 1) if total_reach > 0 else None,
+        "link_pct": round(link_taps / profile_views * 100.0, 1) if profile_views > 0 else None,
+    }
+
+    if buffer_days < 3:
+        diag = {"kind": "amber", "label": "Риск срыва ритма", "text": f"Буфер {buffer_days} дн. (<3) · дособрать {3 - buffer_days} слота до {buffer_until}"}
+    elif total_reach < 200:
+        diag = {"kind": "dim", "label": "Холодный старт IG", "text": f"Охват {total_reach}/200 для статзначимости · фокус: 4 комментария в 18:00 и ритм 19:00"}
+    elif avg_watch < 14.0:
+        diag = {"kind": "amber", "label": "Усилить хук 0-3с", "text": f"Удержание {avg_watch}с (цель >14с) · ускорить первую фразу и смену кадра"}
+    elif save_share_rate < 3.5:
+        diag = {"kind": "amber", "label": "Мало виральности", "text": f"Save+Share {save_share_rate}% (цель >3.5%) · добавить 1 острую фразу для пересылки"}
+    elif profile_views >= 30 and (link_taps / profile_views * 100.0) < 5.0:
+        diag = {"kind": "amber", "label": "Утечка в профиле", "text": f"Клик в ссылку {round(link_taps / profile_views * 100.0, 1)}% (<5%) · усилить шапку @tok.vnutri"}
+    else:
+        diag = {"kind": "green", "label": "Воронка в норме", "text": f"Удержание {avg_watch}с · Save+Share {save_share_rate}% · масштабировать топ-формат"}
 
     # Live Telegram post views (@tok_vnutri)
     tg_posts_live = fetch_tg_posts_live()
@@ -515,7 +581,7 @@ def build_payload() -> dict:
             "status_kind": "live",
             "primary": True,
             "metric": ig_metric,
-            "metric_sub": f"Автопост 19:00 · готово в очереди: {approved_count}",
+            "metric_sub": f"Автопост 19:00 · очередь: {approved_count}",
         },
         {
             "name": "ВКонтакте",
@@ -525,7 +591,7 @@ def build_payload() -> dict:
             "status_kind": "live",
             "primary": False,
             "metric": "8 слотов",
-            "metric_sub": "Ручная отложка · 0 ссылок t.me/",
+            "metric_sub": "Отложка · без ссылок t.me/",
         },
         {
             "name": "TikTok",
@@ -535,7 +601,7 @@ def build_payload() -> dict:
             "status_kind": "amber",
             "primary": False,
             "metric": "8 уник. MP4",
-            "metric_sub": "AI-метка ON · 0 «Директ» · Студия",
+            "metric_sub": "AI-метка ON · без «Директ»",
             "cooldowns": ["Имя -> 03.01.2027", "Логин -> 26.01.2027"],
         },
         {
@@ -566,6 +632,9 @@ def build_payload() -> dict:
             st_lbl = f"В очереди · {s.get('time_msk', '19:00')} МСК"
         d_parts = str(s.get("date", "")).split("-")
         short_date = f"{d_parts[2]}.{d_parts[1]}" if len(d_parts) == 3 else str(s.get("date", ""))
+        r_key, r_lbl = classify_role(s)
+        cap = s.get("caption") or ""
+        hook = cap.strip().splitlines()[0] if cap.strip() else ""
         week1.append({
             "day": s.get("day", ""),
             "date": short_date,
@@ -576,6 +645,12 @@ def build_payload() -> dict:
             "announce": s.get("announce", ""),
             "status_kind": st_kind,
             "status_label": st_lbl,
+            "role_key": r_key,
+            "role_label": r_lbl,
+            "hook": hook,
+            "caption": cap,
+            "pinned_comment": s.get("pinned_comment") or "",
+            "cover_missing": not bool(s.get("cover_path")),
         })
 
     first9 = [
@@ -639,8 +714,13 @@ def build_payload() -> dict:
             "buffer_days": buffer_days,
             "buffer_until": buffer_until,
             "approved_slots": approved_count,
-            "profile_views": int(ig_summary.get("profileViews") or 0),
-            "link_taps": int(ig_summary.get("profileLinksTaps") or 0) + int(ig_summary.get("websiteClicks") or 0),
+            "tg_delta": tg_delta,
+            "win_days": win_days,
+            "gate1_eta_days": gate1_eta_days,
+            "funnel_cr": funnel_cr,
+            "diagnosis": diag,
+            "profile_views": profile_views,
+            "link_taps": link_taps,
             "reels": reels_stats,
             "overview_rows": [
                 {
@@ -775,7 +855,7 @@ def render_and_publish(push: bool = True) -> None:
     cloud_data.mkdir(parents=True, exist_ok=True)
     (cloud_dir / "tok_hub_template.html").write_text(tpl, encoding="utf-8")
     shutil.copy2(pathlib.Path(__file__).resolve(), cloud_dir / "update_tok_hub.py")
-    for jf in ["tok_publish_schedule.json", "tok_vk_schedule.json", "tok_tiktok_schedule.json", "tok_demand_pulse.json"]:
+    for jf in ["tok_publish_schedule.json", "tok_vk_schedule.json", "tok_tiktok_schedule.json", "tok_demand_pulse.json", "tok_metrics_history.json"]:
         src_j = HUB_DIR / jf
         if src_j.exists():
             shutil.copy2(src_j, cloud_data / jf)
