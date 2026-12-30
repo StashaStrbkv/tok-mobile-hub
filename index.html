@@ -1,36 +1,313 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-house="titanium">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="T O K" />
-  <meta name="theme-color" content="#060807" />
+  <meta name="theme-color" content="#0E0E0D" />
+  <script>
+    (function () {
+      var v = ['titanium', 'cashmere', 'slate', 'kyoto'];
+      var c = { titanium: '#0E0E0D', cashmere: '#F2ECE1', slate: '#0D1117', kyoto: '#151412' };
+      var q = new URLSearchParams(location.search).get('theme');
+      var s = null;
+      try { s = localStorage.getItem('tok_hub_house'); } catch (e) {}
+      var h = v.indexOf(q) > -1 ? q : (v.indexOf(s) > -1 ? s : 'titanium');
+      document.documentElement.setAttribute('data-house', h);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', c[h]);
+    })();
+  </script>
   <title>T O K · Контент-Хаб</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./avatar_tok.jpg" />
   <style>
-    :root {
-      --bg: #070808;
-      --bg-deep: #0B0D0C;
-      --card: rgba(17, 19, 18, 0.72);
-      --card-elev: rgba(23, 26, 24, 0.84);
-      --border: rgba(213, 180, 124, 0.16);
-      --border-strong: rgba(213, 180, 124, 0.36);
-      --brass: #D5B47C;
-      --brass-soft: rgba(213, 180, 124, 0.10);
+    /* =====================================================================
+       BASE TOKENS & 4 T O K DESIGN HOUSES (STRUER / COMO / GENÈVE / KYOTO)
+       ===================================================================== */
+    :root,
+    html[data-house="titanium"] {
+      /* 01 · STRUER (Titanium · Bang & Olufsen / Rimowa) */
+      --bg: #0E0E0D;
+      --bg-deep: #121210;
+      --topbar-bg: rgba(20, 20, 19, 0.86);
+      --card: rgba(20, 20, 19, 0.88);
+      --card-elev: #1B1B19;
+      --card-primary-bg: linear-gradient(160deg, #1E1D1A 0%, #141413 100%);
+      --row-bg: rgba(27, 27, 25, 0.72);
+      --row-hover-bg: rgba(38, 37, 33, 0.90);
+      --row-pub-bg: rgba(35, 33, 29, 0.86);
+      --surface-subtle: rgba(243, 239, 232, 0.04);
+
+      --text: #F3EFE8;
+      --text-soft: rgba(243, 239, 232, 0.82);
+      --muted: #9A958C;
+      --dim: #6C6860;
+
+      --accent: #A88962;
+      --brass: #DFC8A2;
+      --brass-soft: rgba(223, 200, 162, 0.11);
+      --accent-soft: rgba(168, 137, 98, 0.12);
       --amber: #C98C5E;
-      --amber-soft: rgba(201, 140, 94, 0.12);
       --platinum: #B9BFC4;
       --sage: #7D9C8A;
-      --text: #ECE7DC;
-      --muted: rgba(236, 231, 220, 0.56);
-      --dim: rgba(236, 231, 220, 0.36);
-      --radius: 14px;
-      --serif: 'Georgia', 'Times New Roman', serif;
-      --optima: 'Optima', 'Candara', 'Georgia', serif;
-      --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+
+      --border: rgba(223, 200, 162, 0.18);
+      --border-strong: rgba(223, 200, 162, 0.42);
+      --line-soft: rgba(223, 200, 162, 0.10);
+
+      --shadow-top: inset 0 0.5px 0 rgba(223, 200, 162, 0.24), 0 18px 44px rgba(0, 0, 0, 0.45);
+      --shadow-card: none;
+
+      --b-live-bg: rgba(125, 156, 138, 0.12);
+      --b-live-ink: #B7CCBF;
+      --b-live-bd: rgba(125, 156, 138, 0.28);
+
+      --b-amber-bg: rgba(201, 140, 94, 0.12);
+      --b-amber-ink: #DFB593;
+      --b-amber-bd: rgba(201, 140, 94, 0.28);
+
+      --b-dim-bg: rgba(243, 239, 232, 0.05);
+      --b-dim-ink: #A39E94;
+      --b-dim-bd: rgba(243, 239, 232, 0.12);
+
+      --b-accent-bg: rgba(223, 200, 162, 0.12);
+      --b-accent-ink: #DFC8A2;
+      --b-accent-bd: rgba(223, 200, 162, 0.36);
+
+      --track-bg: rgba(243, 239, 232, 0.08);
+      --prog-fill: linear-gradient(90deg, #A88962, #DFC8A2);
+      --tone-glow-1: 0 0 6px rgba(223, 200, 162, 0.5);
+      --tone-glow-2: 0 0 6px rgba(201, 140, 94, 0.5);
+
+      --r-card: 4px;
+      --r-inner: 3px;
+      --r-btn: 2px;
+      --r-pill: 999px;
+
+      --f-head: "Helvetica Neue", "Avenir Next", -apple-system, BlinkMacSystemFont, sans-serif;
+      --f-body: "Helvetica Neue", "Avenir Next", -apple-system, BlinkMacSystemFont, sans-serif;
+      --f-serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --f-mono: "SF Mono", Menlo, ui-monospace, monospace;
+
+      --bg-glow: radial-gradient(ellipse 68% 42% at 50% 10%, rgba(50, 46, 39, 0.48), transparent 72%);
+      --tex-op: 0.05;
+      --tex-blend: overlay;
+      --tex-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* 02 · COMO (Cashmere · Loro Piana / Bottega Veneta · Light Luxury) */
+    html[data-house="cashmere"] {
+      --bg: #F2ECE1;
+      --bg-deep: #EAE2D4;
+      --topbar-bg: rgba(250, 247, 241, 0.90);
+      --card: #FAF7F1;
+      --card-elev: #FFFFFF;
+      --card-primary-bg: linear-gradient(160deg, #E6EDE4 0%, #EFF3EC 100%);
+      --row-bg: #F5F0E6;
+      --row-hover-bg: #ECE5D8;
+      --row-pub-bg: #E6EDE4;
+      --surface-subtle: rgba(30, 26, 23, 0.045);
+
+      --text: #1E1A17;
+      --text-soft: #3B342D;
+      --muted: #5E554B;
+      --dim: #7C7266;
+
+      --accent: #8A683B;
+      --brass: #8A683B;
+      --brass-soft: rgba(138, 104, 59, 0.12);
+      --accent-soft: rgba(138, 104, 59, 0.10);
+      --amber: #A66335;
+      --platinum: #6E767A;
+      --sage: #3F6B54;
+
+      --border: rgba(138, 104, 59, 0.22);
+      --border-strong: rgba(138, 104, 59, 0.48);
+      --line-soft: rgba(30, 26, 23, 0.09);
+
+      --shadow-top: 0 12px 32px rgba(30, 26, 23, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      --shadow-card: 0 10px 28px rgba(30, 26, 23, 0.045);
+
+      --b-live-bg: rgba(63, 107, 84, 0.12);
+      --b-live-ink: #2C543F;
+      --b-live-bd: rgba(63, 107, 84, 0.28);
+
+      --b-amber-bg: rgba(166, 99, 53, 0.12);
+      --b-amber-ink: #824820;
+      --b-amber-bd: rgba(166, 99, 53, 0.28);
+
+      --b-dim-bg: rgba(30, 26, 23, 0.06);
+      --b-dim-ink: #574F46;
+      --b-dim-bd: rgba(30, 26, 23, 0.14);
+
+      --b-accent-bg: rgba(138, 104, 59, 0.13);
+      --b-accent-ink: #6D5029;
+      --b-accent-bd: rgba(138, 104, 59, 0.34);
+
+      --track-bg: rgba(30, 26, 23, 0.09);
+      --prog-fill: linear-gradient(90deg, #8A683B, #B08B57);
+      --tone-glow-1: none;
+      --tone-glow-2: none;
+
+      --r-card: 16px;
+      --r-inner: 12px;
+      --r-btn: 999px;
+      --r-pill: 999px;
+
+      --f-head: "Baskerville", "Palatino Linotype", Georgia, serif;
+      --f-body: "Optima", "Avenir Next", -apple-system, sans-serif;
+      --f-serif: "Baskerville", "Palatino Linotype", Georgia, serif;
+      --f-mono: "SF Mono", Menlo, ui-monospace, monospace;
+
+      --bg-glow: radial-gradient(ellipse 70% 44% at 50% 8%, rgba(255, 252, 245, 0.85), transparent 72%);
+      --tex-op: 0.044;
+      --tex-blend: multiply;
+      --tex-img:
+        repeating-linear-gradient(45deg, rgba(30, 26, 23, 0.14) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(-45deg, rgba(30, 26, 23, 0.10) 0 1px, transparent 1px 4px);
+    }
+
+    /* 03 · GENÈVE (Slate 5N · Patek Philippe / JLC · Swiss Horology) */
+    html[data-house="slate"] {
+      --bg: #0D1117;
+      --bg-deep: #10151D;
+      --topbar-bg: rgba(19, 24, 33, 0.90);
+      --card: #131821;
+      --card-elev: #181F2B;
+      --card-primary-bg: linear-gradient(160deg, #1B2331 0%, #131821 100%);
+      --row-bg: rgba(24, 31, 43, 0.72);
+      --row-hover-bg: rgba(33, 43, 60, 0.88);
+      --row-pub-bg: rgba(32, 36, 46, 0.86);
+      --surface-subtle: rgba(239, 234, 225, 0.04);
+
+      --text: #EFEAE1;
+      --text-soft: rgba(239, 234, 225, 0.82);
+      --muted: #9297A0;
+      --dim: #6C727C;
+
+      --accent: #C98E6E;
+      --brass: #E5CAA2;
+      --brass-soft: rgba(201, 142, 110, 0.14);
+      --accent-soft: rgba(201, 142, 110, 0.13);
+      --amber: #D4916A;
+      --platinum: #AEB6C4;
+      --sage: #739A8B;
+
+      --border: rgba(201, 142, 110, 0.25);
+      --border-strong: rgba(229, 202, 162, 0.45);
+      --line-soft: rgba(201, 142, 110, 0.13);
+
+      --shadow-top: 0 20px 46px rgba(4, 7, 12, 0.56);
+      --shadow-card: none;
+
+      --b-live-bg: rgba(115, 154, 139, 0.13);
+      --b-live-ink: #A8CCBE;
+      --b-live-bd: rgba(115, 154, 139, 0.30);
+
+      --b-amber-bg: rgba(201, 142, 110, 0.14);
+      --b-amber-ink: #E5B496;
+      --b-amber-bd: rgba(201, 142, 110, 0.32);
+
+      --b-dim-bg: rgba(239, 234, 225, 0.05);
+      --b-dim-ink: #9AA0AA;
+      --b-dim-bd: rgba(239, 234, 225, 0.12);
+
+      --b-accent-bg: rgba(229, 202, 162, 0.13);
+      --b-accent-ink: #E5CAA2;
+      --b-accent-bd: rgba(229, 202, 162, 0.38);
+
+      --track-bg: rgba(239, 234, 225, 0.08);
+      --prog-fill: linear-gradient(90deg, #C98E6E, #E5CAA2);
+      --tone-glow-1: 0 0 6px rgba(229, 202, 162, 0.45);
+      --tone-glow-2: 0 0 6px rgba(201, 142, 110, 0.50);
+
+      --r-card: 2px;
+      --r-inner: 1px;
+      --r-btn: 0px;
+      --r-pill: 2px;
+
+      --f-head: "Garamond", "Palatino Linotype", Georgia, serif;
+      --f-body: "Optima", "Avenir Next", -apple-system, sans-serif;
+      --f-serif: "Garamond", "Palatino Linotype", Georgia, serif;
+      --f-mono: "SF Mono", Menlo, ui-monospace, monospace;
+
+      --bg-glow: radial-gradient(ellipse 72% 46% at 50% 12%, rgba(36, 48, 68, 0.56), transparent 72%);
+      --tex-op: 0.052;
+      --tex-blend: overlay;
+      --tex-img: repeating-linear-gradient(0deg, rgba(255, 250, 242, 0.22) 0 1px, transparent 1px 3px);
+    }
+
+    /* 04 · KYOTO (Shou Sugi Ban · Kyoto Machiya / Rick Owens · Monolith) */
+    html[data-house="kyoto"] {
+      --bg: #151412;
+      --bg-deep: #181614;
+      --topbar-bg: rgba(28, 26, 23, 0.92);
+      --card: #1C1A17;
+      --card-elev: #221F1B;
+      --card-primary-bg: #221F1B;
+      --row-bg: rgba(34, 31, 27, 0.72);
+      --row-hover-bg: rgba(45, 41, 35, 0.90);
+      --row-pub-bg: rgba(42, 36, 31, 0.88);
+      --surface-subtle: rgba(235, 228, 216, 0.04);
+
+      --text: #EBE4D8;
+      --text-soft: rgba(235, 228, 216, 0.82);
+      --muted: #988F83;
+      --dim: #70685E;
+
+      --accent: #AE7B62;
+      --brass: #D0BC92;
+      --brass-soft: rgba(174, 123, 98, 0.16);
+      --accent-soft: rgba(174, 123, 98, 0.14);
+      --amber: #C48766;
+      --platinum: #A9A299;
+      --sage: #809383;
+
+      --border: rgba(208, 188, 146, 0.18);
+      --border-strong: rgba(174, 123, 98, 0.50);
+      --line-soft: rgba(208, 188, 146, 0.10);
+
+      --shadow-top: none;
+      --shadow-card: none;
+
+      --b-live-bg: rgba(128, 147, 131, 0.13);
+      --b-live-ink: #B7C7B9;
+      --b-live-bd: rgba(128, 147, 131, 0.28);
+
+      --b-amber-bg: rgba(174, 123, 98, 0.15);
+      --b-amber-ink: #DCA98E;
+      --b-amber-bd: rgba(174, 123, 98, 0.34);
+
+      --b-dim-bg: rgba(235, 228, 216, 0.04);
+      --b-dim-ink: #9E9589;
+      --b-dim-bd: rgba(235, 228, 216, 0.12);
+
+      --b-accent-bg: rgba(208, 188, 146, 0.12);
+      --b-accent-ink: #D0BC92;
+      --b-accent-bd: rgba(208, 188, 146, 0.32);
+
+      --track-bg: rgba(235, 228, 216, 0.08);
+      --prog-fill: linear-gradient(90deg, #AE7B62, #D0BC92);
+      --tone-glow-1: none;
+      --tone-glow-2: none;
+
+      --r-card: 0px;
+      --r-inner: 0px;
+      --r-btn: 0px;
+      --r-pill: 0px;
+
+      --f-head: "Iowan Old Style", "Hiragino Mincho ProN", Georgia, serif;
+      --f-body: "Avenir Next", "Helvetica Neue", -apple-system, sans-serif;
+      --f-serif: "Iowan Old Style", "Hiragino Mincho ProN", Georgia, serif;
+      --f-mono: "SF Mono", Menlo, ui-monospace, monospace;
+
+      --bg-glow: radial-gradient(ellipse 68% 44% at 50% 12%, rgba(54, 46, 39, 0.48), transparent 72%);
+      --tex-op: 0.065;
+      --tex-blend: soft-light;
+      --tex-img: repeating-linear-gradient(90deg, rgba(255, 245, 230, 0.22) 0 1px, transparent 1px 4px);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,31 +316,39 @@
       max-width: 100%;
       overflow-x: hidden;
       background: var(--bg);
+      color: var(--text);
+      transition: background-color 0.35s ease, color 0.3s ease;
     }
 
     body {
-      background:
-        radial-gradient(ellipse 68% 48% at 78% 6%, rgba(28, 38, 34, 0.22), transparent 68%),
-        radial-gradient(ellipse 52% 40% at 14% 78%, rgba(213, 180, 124, 0.04), transparent 62%),
-        var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
+      position: relative;
+      background: var(--bg);
+      font-family: var(--f-body);
       font-size: 14px;
       line-height: 1.45;
       min-height: 100vh;
-      padding: calc(18px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom));
+      padding: calc(18px + env(safe-area-inset-top)) 16px calc(86px + env(safe-area-inset-bottom));
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Subtle 2% Leica analog film grain */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 99;
-      opacity: 0.03;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 0;
+      opacity: var(--tex-op);
+      mix-blend-mode: var(--tex-blend);
+      background-image: var(--tex-img);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: var(--bg-glow);
     }
 
     .wrap {
@@ -73,20 +358,21 @@
       z-index: 1;
     }
 
-    /* Header — Smoked Glass + Hairline Brass Bevel */
+    /* Header */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       padding: 18px 22px;
-      background: var(--card);
+      background: var(--topbar-bg);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
-      border: 0.5px solid var(--border);
-      box-shadow: inset 0 0.5px 0 rgba(235, 206, 152, 0.28), 0 18px 44px rgba(0, 0, 0, 0.45);
-      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-top);
+      border-radius: var(--r-card);
       margin-bottom: 20px;
+      transition: background-color 0.3s ease, border-color 0.3s ease, border-radius 0.3s ease;
     }
 
     .brand {
@@ -101,26 +387,25 @@
       height: 54px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid rgba(223, 184, 107, 0.55);
+      border: 1.5px solid var(--border-strong);
       flex-shrink: 0;
       background: var(--bg-deep);
     }
 
-    .brand-meta {
-      min-width: 0;
-    }
+    .brand-meta { min-width: 0; }
 
     .kicker {
+      font-family: var(--f-mono);
       font-size: 10px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--brass);
-      opacity: 0.85;
+      color: var(--accent);
+      opacity: 0.9;
       margin-bottom: 2px;
     }
 
     .wordmark {
-      font-family: var(--optima);
+      font-family: var(--f-head);
       font-weight: 400;
       font-size: 26px;
       letter-spacing: 0.34em;
@@ -134,20 +419,117 @@
       margin-top: 3px;
     }
 
-    .sync-box {
-      text-align: right;
+    .topbar-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 9px;
       flex-shrink: 0;
     }
+
+    /* 4-House Style Switcher */
+    .style-sw {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 4px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .sw-lbl {
+      font-family: var(--f-mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--dim);
+      padding: 0 7px 0 9px;
+    }
+
+    .sw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border: none;
+      background: transparent;
+      border-radius: var(--r-pill);
+      font-family: var(--f-body);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .sw-btn:hover { color: var(--text); }
+    .sw-btn.on { background: var(--brass); color: #0E0E0D; font-weight: 600; }
+
+    .sw-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+      border: 0.5px solid rgba(128, 128, 128, 0.5);
+    }
+
+    .topbar-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .med-jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-family: var(--f-body);
+      color: var(--brass);
+      background: var(--brass-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-pill);
+      padding: 5px 11px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .med-jump-pill:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .med-jump-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brass);
+    }
+
+    .med-jump-pill.playing .med-jump-dot {
+      animation: tokPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes tokPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.65); opacity: 0.45; }
+    }
+
+    .sync-box { text-align: right; flex-shrink: 0; }
 
     .sync-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       font-size: 11px;
-      color: rgba(236, 231, 220, 0.80);
-      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-soft);
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
-      border-radius: 999px;
+      border-radius: var(--r-pill);
       padding: 5px 11px;
       font-variant-numeric: tabular-nums;
     }
@@ -163,7 +545,7 @@
     .sync-sub {
       font-size: 11px;
       color: var(--dim);
-      margin-top: 5px;
+      margin-top: 4px;
     }
 
     /* Section Header */
@@ -177,7 +559,7 @@
     }
 
     .sec-title {
-      font-family: var(--serif);
+      font-family: var(--f-head);
       font-size: 18px;
       font-weight: 400;
       color: var(--text);
@@ -185,14 +567,12 @@
     }
 
     .sec-title span {
+      font-family: var(--f-serif);
       color: var(--brass);
       font-style: italic;
     }
 
-    .sec-note {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .sec-note { font-size: 12px; color: var(--muted); }
 
     /* Platforms Grid */
     .platforms {
@@ -204,17 +584,18 @@
     .p-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow-card);
       padding: 14px 15px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, background-color 0.3s ease;
     }
 
     .p-card.primary {
       border-left: 2px solid var(--brass);
-      background: linear-gradient(160deg, rgba(24, 27, 25, 0.92), rgba(15, 17, 16, 0.92));
+      background: var(--card-primary-bg);
     }
 
     .p-head {
@@ -250,10 +631,7 @@
       line-height: 1.15;
     }
 
-    .p-metric-sub {
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .p-metric-sub { font-size: 11px; color: var(--muted); }
 
     .badge {
       display: inline-flex;
@@ -263,31 +641,29 @@
       font-weight: 600;
       letter-spacing: 0.04em;
       padding: 3px 8px;
-      border-radius: 999px;
+      border-radius: var(--r-pill);
       white-space: nowrap;
     }
 
-    .b-live { background: rgba(125, 156, 138, 0.10); color: #B4C8BC; border: 1px solid rgba(125, 156, 138, 0.24); }
-    .b-amber { background: rgba(201, 140, 94, 0.10); color: #D9B08E; border: 1px solid rgba(201, 140, 94, 0.24); }
-    .b-dim { background: rgba(255, 255, 255, 0.04); color: rgba(236, 231, 220, 0.62); border: 1px solid rgba(255, 255, 255, 0.10); }
-    .b-brass { background: var(--brass-soft); color: #E2C692; border: 1px solid var(--border-strong); }
+    .b-live { background: var(--b-live-bg); color: var(--b-live-ink); border: 1px solid var(--b-live-bd); }
+    .b-amber { background: var(--b-amber-bg); color: var(--b-amber-ink); border: 1px solid var(--b-amber-bd); }
+    .b-dim { background: var(--b-dim-bg); color: var(--b-dim-ink); border: 1px solid var(--b-dim-bd); }
+    .b-brass { background: var(--b-accent-bg); color: var(--b-accent-ink); border: 1px solid var(--b-accent-bd); }
 
-    .prog-wrap {
-      margin-top: 2px;
-    }
+    .prog-wrap { margin-top: 2px; }
 
     .prog-bar {
       width: 100%;
       height: 5px;
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 999px;
+      background: var(--track-bg);
+      border-radius: var(--r-pill);
       overflow: hidden;
     }
 
     .prog-fill {
       height: 100%;
-      background: linear-gradient(90deg, rgba(213, 180, 124, 0.72), #E6C994);
-      border-radius: 999px;
+      background: var(--prog-fill);
+      border-radius: var(--r-pill);
       min-width: 4px;
     }
 
@@ -300,18 +676,439 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .cooldowns {
+    .cooldowns { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+
+    /* =====================================================================
+       MEDITATIONS STUDIO PLAYER (28 FULL TRACKS · 7 FREQ x 4 MODES)
+       ===================================================================== */
+    .med-controls-top {
       display: flex;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 2px;
+    }
+
+    .med-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow-card);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .med-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .med-deck {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--r-inner);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .med-deck-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .med-hz-eye {
+      font-family: var(--f-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .med-now-title {
+      font-family: var(--f-head);
+      font-size: 21px;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .med-now-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .med-wave-box {
+      width: 100%;
+      height: 76px;
+      border-radius: var(--r-btn);
+      background: var(--surface-subtle);
+      border: 1px solid var(--line-soft);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .med-wave-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Scrub bar (44px HIG touch zone) */
+    .med-scrub-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .med-scrub-hit {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      touch-action: none;
+      position: relative;
+    }
+
+    .med-scrub-track {
+      width: 100%;
+      height: 4px;
+      background: var(--track-bg);
+      border-radius: var(--r-pill);
+      position: relative;
+      transition: height 0.15s ease;
+    }
+
+    .med-scrub-hit:hover .med-scrub-track,
+    .med-scrub-hit.dragging .med-scrub-track { height: 6px; }
+
+    .med-scrub-buf {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      background: var(--border);
+      border-radius: var(--r-pill);
+      width: 0%;
+    }
+
+    .med-scrub-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      background: var(--prog-fill);
+      border-radius: var(--r-pill);
+      width: 0%;
+    }
+
+    .med-scrub-thumb {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--brass);
+      border: 2px solid var(--bg-deep);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 1px var(--border-strong);
+      pointer-events: none;
+    }
+
+    .med-time-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .med-time-btn {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .med-transport {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .med-transport-center {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .med-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .med-icon-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .med-icon-btn.active { border-color: var(--brass); color: var(--brass); background: var(--brass-soft); }
+
+    .med-nav-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: var(--row-bg);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .med-nav-btn:hover { border-color: var(--border-strong); background: var(--row-hover-bg); }
+
+    .med-play-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1.5px solid var(--brass);
+      background: var(--brass);
+      color: #0E0E0D;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+      position: relative;
+    }
+
+    html[data-house="cashmere"] .med-play-btn {
+      background: #1E1A17;
+      border-color: #1E1A17;
+      color: #FAF7F1;
+    }
+
+    .med-play-btn:hover { transform: scale(1.04); }
+    .med-play-btn:active { transform: scale(0.97); }
+
+    .med-status-msg {
+      font-size: 11.5px;
+      color: var(--amber);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: var(--r-btn);
+      background: var(--b-amber-bg);
+      border: 1px solid var(--b-amber-bd);
+    }
+
+    .med-status-msg.show { display: flex; }
+    .med-retry-btn {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .med-list-toggle-row {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .med-list-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .med-row {
+      display: grid;
+      grid-template-columns: 26px 64px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      min-height: 50px;
+      padding: 8px 11px;
+      background: var(--row-bg);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--r-inner);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .med-row:hover {
+      border-color: var(--border-strong);
+      background: var(--row-hover-bg);
+    }
+
+    .med-row.active {
+      border-color: var(--border-strong);
+      border-left: 2.5px solid var(--brass);
+      background: var(--brass-soft);
+    }
+
+    .med-rom {
+      font-family: var(--f-serif);
+      font-size: 13px;
+      color: var(--brass);
+      text-align: center;
+    }
+
+    .med-row-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .med-row-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .med-row-right {
+      font-family: var(--f-mono);
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .eq-bars i {
+      display: block;
+      width: 2px;
+      background: var(--brass);
+      border-radius: 1px;
+      animation: eqBounce 0.9s ease-in-out infinite;
+    }
+
+    .eq-bars i:nth-child(1) { height: 5px; animation-delay: 0s; }
+    .eq-bars i:nth-child(2) { height: 11px; animation-delay: 0.2s; }
+    .eq-bars i:nth-child(3) { height: 7px; animation-delay: 0.4s; }
+
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .eq-bars i, .med-jump-pill.playing .med-jump-dot { animation: none; }
+    }
+
+    /* Floating Mini-Bar when scrolling */
+    .med-minibar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      max-width: 680px;
+      margin: 0 auto;
+      z-index: 80;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow-top);
+      overflow: hidden;
+      transform: translateY(130%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.26s ease, opacity 0.22s ease;
+    }
+
+    .med-minibar.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .med-mini-prog {
+      height: 2px;
+      width: 0%;
+      background: var(--prog-fill);
+    }
+
+    .med-mini-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      min-height: 52px;
+    }
+
+    .med-mini-info {
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .med-mini-title {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .med-mini-sub {
+      font-family: var(--f-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
     }
 
     /* Analytics & Views */
     .analytics-panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow-card);
       padding: 16px 18px;
       margin-bottom: 16px;
     }
@@ -326,13 +1123,11 @@
     .kpi-card {
       background: var(--bg-deep);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--r-inner);
       padding: 12px 14px;
     }
 
-    .kpi-card.accent {
-      border-left: 3px solid var(--brass);
-    }
+    .kpi-card.accent { border-left: 3px solid var(--brass); }
 
     .kpi-lbl {
       font-size: 11px;
@@ -357,11 +1152,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .reels-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .reels-list { display: flex; flex-direction: column; gap: 8px; }
 
     .r-row {
       display: grid;
@@ -369,9 +1160,9 @@
       gap: 12px;
       align-items: center;
       padding: 10px 12px;
-      background: rgba(22, 24, 23, 0.62);
-      border: 1px solid rgba(213, 180, 124, 0.10);
-      border-radius: 11px;
+      background: var(--row-bg);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--r-inner);
     }
 
     .r-date {
@@ -381,7 +1172,7 @@
       color: var(--brass);
       background: var(--bg-deep);
       border: 1px solid var(--border);
-      border-radius: 7px;
+      border-radius: var(--r-btn);
       padding: 5px 4px;
       font-variant-numeric: tabular-nums;
     }
@@ -406,24 +1197,20 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .r-bar-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .r-bar-wrap { display: flex; align-items: center; gap: 8px; }
 
     .r-bar {
       flex: 1;
       height: 6px;
-      background: rgba(255, 255, 255, 0.07);
-      border-radius: 999px;
+      background: var(--track-bg);
+      border-radius: var(--r-pill);
       overflow: hidden;
     }
 
     .r-bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, rgba(213, 180, 124, 0.65), #E5C891);
-      border-radius: 999px;
+      background: var(--prog-fill);
+      border-radius: var(--r-pill);
     }
 
     .r-views {
@@ -446,22 +1233,43 @@
 
     .r-row.clickable {
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .r-row.clickable:hover {
       border-color: var(--border-strong);
-      background: rgba(30, 42, 37, 0.72);
+      background: var(--row-hover-bg);
     }
 
-    .an-tabs {
-      display: flex;
+    .an-tabs, .tabs {
+      display: inline-flex;
       flex-wrap: wrap;
       background: var(--bg-deep);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--r-inner);
       padding: 3px;
       gap: 3px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: var(--f-body);
+      font-size: 12px;
+      padding: 6px 11px;
+      border-radius: var(--r-btn);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+
+    .tab-btn.active {
+      background: var(--brass-soft);
+      color: var(--brass);
+      font-weight: 600;
     }
 
     .r-empty {
@@ -470,8 +1278,18 @@
       padding: 12px;
       text-align: center;
       background: var(--bg-deep);
-      border-radius: 10px;
+      border-radius: var(--r-inner);
       border: 1px dashed var(--border);
+    }
+
+    .r-empty code {
+      font-family: var(--f-mono);
+      font-size: 11.5px;
+      padding: 1px 5px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--r-btn);
+      color: var(--text);
     }
 
     /* Main 2-column grid */
@@ -486,37 +1304,10 @@
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow-card);
       padding: 16px 18px;
       min-width: 0;
-    }
-
-    /* Tabs */
-    .tabs {
-      display: inline-flex;
-      background: var(--bg-deep);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .tab-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-family: var(--sans);
-      font-size: 12px;
-      padding: 6px 12px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn.active {
-      background: var(--brass-soft);
-      color: var(--brass);
-      font-weight: 600;
     }
 
     /* Ratio 8:2 strip */
@@ -526,26 +1317,18 @@
       justify-content: space-between;
       gap: 12px;
       padding: 10px 12px;
-      background: rgba(18, 20, 19, 0.82);
+      background: var(--bg-deep);
       border: 1px solid var(--border);
-      border-radius: 11px;
+      border-radius: var(--r-inner);
       margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
-    .ratio-label {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
+    .ratio-label { font-size: 12px; color: var(--muted); }
     .ratio-label strong { color: var(--brass); }
 
     /* Queue list */
-    .queue-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
+    .queue-list { display: flex; flex-direction: column; gap: 9px; }
 
     .q-item {
       display: grid;
@@ -553,43 +1336,28 @@
       gap: 12px;
       align-items: center;
       padding: 11px 12px;
-      background: rgba(22, 24, 23, 0.58);
-      border: 1px solid rgba(213, 180, 124, 0.10);
-      border-radius: 12px;
+      background: var(--row-bg);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--r-inner);
     }
 
     .q-item.published {
       border-left: 2px solid var(--brass);
-      background: rgba(28, 27, 23, 0.72);
+      background: var(--row-pub-bg);
     }
 
     .q-day {
       text-align: center;
       padding: 6px 4px;
-      border-radius: 8px;
+      border-radius: var(--r-btn);
       background: var(--bg-deep);
       border: 1px solid var(--border);
     }
 
-    .q-day-w {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--brass);
-      letter-spacing: 0.05em;
-    }
+    .q-day-w { font-size: 11px; font-weight: 700; color: var(--brass); letter-spacing: 0.05em; }
+    .q-day-d { font-size: 10px; color: var(--dim); font-variant-numeric: tabular-nums; }
 
-    .q-day-d {
-      font-size: 10px;
-      color: var(--dim);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .q-title {
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
+    .q-title { font-size: 13.5px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
 
     .q-meta {
       display: flex;
@@ -609,18 +1377,21 @@
       margin-right: 3px;
     }
 
-    .tone-emerald { background: var(--brass); box-shadow: 0 0 6px rgba(223, 184, 107, 0.5); }
-    .tone-amber { background: var(--amber); box-shadow: 0 0 6px rgba(223, 139, 84, 0.5); }
+    .tone-emerald { background: var(--brass); box-shadow: var(--tone-glow-1); }
+    .tone-amber { background: var(--amber); box-shadow: var(--tone-glow-2); }
     .tone-platinum { background: var(--platinum); }
 
     .hz-pill {
+      font-family: var(--f-mono);
       font-size: 10.5px;
       color: var(--brass);
-      background: rgba(223, 184, 107, 0.09);
-      border: 1px solid rgba(223, 184, 107, 0.22);
-      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--r-btn);
       padding: 1px 6px;
       font-variant-numeric: tabular-nums;
+      text-align: center;
+      white-space: nowrap;
     }
 
     .q-status {
@@ -642,7 +1413,7 @@
     .d-card {
       background: var(--bg-deep);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--r-inner);
       padding: 11px 10px;
       text-align: center;
     }
@@ -651,26 +1422,22 @@
     .d-num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
     .d-lbl { font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.25; }
 
-    .gates-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .gates-list { display: flex; flex-direction: column; gap: 8px; }
 
     .gate-row {
       display: flex;
       align-items: flex-start;
       gap: 10px;
       padding: 9px 11px;
-      border-radius: 10px;
-      background: rgba(20, 22, 21, 0.72);
-      border: 1px solid rgba(213, 180, 124, 0.10);
+      border-radius: var(--r-inner);
+      background: var(--row-bg);
+      border: 1px solid var(--line-soft);
     }
 
     .gate-check {
       width: 18px;
       height: 18px;
-      border-radius: 5px;
+      border-radius: var(--r-btn);
       border: 1.5px solid var(--border-strong);
       display: flex;
       align-items: center;
@@ -704,24 +1471,102 @@
 
     .hidden { display: none !important; }
 
+    /* =====================================================================
+       HOUSE-SPECIFIC ARCHITECTURAL SIGNATURES
+       ===================================================================== */
+    /* 01 · STRUER */
+    html[data-house="titanium"] .dot-live { box-shadow: 0 0 8px rgba(125, 156, 138, 0.85); }
+    html[data-house="titanium"] .p-card.primary,
+    html[data-house="titanium"] .kpi-card.accent { box-shadow: inset 0 1px 0 rgba(223, 200, 162, 0.16); }
+    html[data-house="titanium"] .tab-btn.active { background: #23211D; border: 1px solid var(--brass); color: var(--brass); }
+
+    /* 02 · COMO */
+    html[data-house="cashmere"] .sw-btn.on { background: #1E1A17; color: #FAF7F1; }
+    html[data-house="cashmere"] .tab-btn.active { background: #1E1A17; color: #FAF7F1; font-weight: 500; }
+    html[data-house="cashmere"] .p-card.primary { border: 1px solid rgba(63, 107, 84, 0.24); border-left: 1px solid rgba(63, 107, 84, 0.24); }
+    html[data-house="cashmere"] .kpi-card { background: #F5F0E6; }
+    html[data-house="cashmere"] .kpi-card.accent { background: #E6EDE4; border-left: 3px solid var(--accent); }
+    html[data-house="cashmere"] .wordmark { letter-spacing: 0.30em; color: #1E1A17; }
+    html[data-house="cashmere"] .p-metric,
+    html[data-house="cashmere"] .kpi-val,
+    html[data-house="cashmere"] .d-num { font-family: var(--f-head); font-weight: 400; }
+
+    /* 03 · GENÈVE */
+    html[data-house="slate"] .topbar,
+    html[data-house="slate"] .med-panel,
+    html[data-house="slate"] .analytics-panel {
+      border-top: 3px double rgba(201, 142, 110, 0.45);
+      border-bottom: 3px double rgba(201, 142, 110, 0.30);
+    }
+    html[data-house="slate"] .kicker::before,
+    html[data-house="slate"] .kicker::after { content: " ◆ "; color: var(--brass); font-size: 7px; vertical-align: 1px; }
+    html[data-house="slate"] .p-card.primary { outline: 1px solid rgba(201, 142, 110, 0.16); outline-offset: 4px; }
+    html[data-house="slate"] .p-metric,
+    html[data-house="slate"] .kpi-val,
+    html[data-house="slate"] .d-num { font-family: var(--f-head); font-weight: 400; letter-spacing: 0.01em; }
+    html[data-house="slate"] .tab-btn.active { background: rgba(201, 142, 110, 0.18); color: var(--brass); border-bottom: 1.5px solid var(--accent); }
+
+    /* 04 · KYOTO */
+    html[data-house="kyoto"] .topbar,
+    html[data-house="kyoto"] .med-panel,
+    html[data-house="kyoto"] .analytics-panel,
+    html[data-house="kyoto"] .panel {
+      border: none;
+      border-top: 1px solid var(--border);
+      border-left: 2px solid var(--accent);
+    }
+    html[data-house="kyoto"] .p-card { border: none; border-top: 1px solid var(--border); border-bottom: 1px solid var(--line-soft); }
+    html[data-house="kyoto"] .p-card.primary { border-left: 2px solid var(--accent); border-top: 1px solid var(--accent); }
+    html[data-house="kyoto"] .r-row,
+    html[data-house="kyoto"] .q-item,
+    html[data-house="kyoto"] .gate-row,
+    html[data-house="kyoto"] .med-row { border: none; border-bottom: 1px solid var(--line-soft); }
+    html[data-house="kyoto"] .q-item.published,
+    html[data-house="kyoto"] .med-row.active { border-left: 2px solid var(--accent); }
+    html[data-house="kyoto"] .sw-btn.on { background: var(--accent); color: #151412; }
+    html[data-house="kyoto"] .tab-btn.active { background: transparent; color: var(--brass); border-bottom: 2px solid var(--accent); }
+
+    /* Responsive */
     @media (max-width: 980px) {
       .platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .med-grid { grid-template-columns: 1fr; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .r-row { grid-template-columns: 46px minmax(0, 1fr); }
       .r-bar-wrap, .r-metrics { grid-column: 1 / -1; }
       .main-grid { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 560px) {
-      body { padding: calc(12px + env(safe-area-inset-top)) 12px calc(28px + env(safe-area-inset-bottom)); }
-      .topbar { flex-direction: column; align-items: flex-start; padding: 14px 15px; }
+    @media (max-width: 760px) {
+      .topbar { flex-direction: column; align-items: stretch; }
+      .topbar-right { align-items: stretch; width: 100%; }
+      .topbar-pills { justify-content: space-between; }
       .sync-box { text-align: left; }
+    }
+
+    @media (max-width: 560px) {
+      body { padding: calc(12px + env(safe-area-inset-top)) 12px calc(86px + env(safe-area-inset-bottom)); }
+      .topbar { padding: 14px 15px; }
       .wordmark { font-size: 22px; }
+      .style-sw {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        width: 100%;
+        gap: 3px;
+        padding: 3px;
+      }
+      .sw-lbl { display: none; }
+      .sw-btn { padding: 7px 4px; font-size: 10px; letter-spacing: 0.04em; gap: 4px; }
+      .sw-dot { width: 6px; height: 6px; }
       .platforms { grid-template-columns: 1fr; gap: 10px; }
       .p-card { padding: 13px 14px; }
       .p-metric { font-size: 22px; }
+      .med-panel { padding: 14px; }
+      .med-deck { padding: 13px 14px; }
+      .med-wave-box { height: 62px; }
+      .med-list-toggle-row { display: flex; }
+      .med-list-wrap.mobile-collapsed { display: none; }
       .q-item { grid-template-columns: 40px minmax(0, 1fr); }
-      .q-status { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.05); }
+      .q-status { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; padding-top: 4px; border-top: 1px solid var(--line-soft); }
     }
   </style>
 </head>
@@ -736,9 +1581,24 @@
           <div class="tagline">О душе, энергии, циклах и твоём выборе</div>
         </div>
       </div>
-      <div class="sync-box">
-        <div class="sync-pill"><span class="dot-live"></span><span id="updatedAt">Обновлено: ...</span></div>
-        <div class="sync-sub">Автообновление: 09:35 · 15:05 · 21:05 МСК · 0 ₽</div>
+      <div class="topbar-right">
+        <div class="style-sw" role="radiogroup" aria-label="Выбор стиля Хаба">
+          <span class="sw-lbl">TONE</span>
+          <button type="button" class="sw-btn on" data-set-house="titanium" aria-checked="true" role="radio" title="Struer · датский звук и титан"><span class="sw-dot" style="background:#0E0E0D"></span>STRUER</button>
+          <button type="button" class="sw-btn" data-set-house="cashmere" aria-checked="false" role="radio" title="Como · итальянский шёлк и кашемир"><span class="sw-dot" style="background:#F2ECE1"></span>COMO</button>
+          <button type="button" class="sw-btn" data-set-house="slate" aria-checked="false" role="radio" title="Genève · швейцарское часовое искусство"><span class="sw-dot" style="background:#0D1117"></span>GENÈVE</button>
+          <button type="button" class="sw-btn" data-set-house="kyoto" aria-checked="false" role="radio" title="Kyoto · тишина и обожжённый кедр"><span class="sw-dot" style="background:#151412"></span>KYOTO</button>
+        </div>
+        <div class="topbar-pills">
+          <button type="button" class="med-jump-pill" id="medJumpBtn" onclick="jumpToMeditations()">
+            <span class="med-jump-dot"></span>
+            <span>♪ Медитации · 28</span>
+          </button>
+          <div class="sync-pill"><span class="dot-live"></span><span id="updatedAt">Обновлено: ...</span></div>
+        </div>
+        <div class="sync-box">
+          <div class="sync-sub">Автообновление: 09:35 · 15:05 · 21:05 МСК · 0 ₽</div>
+        </div>
       </div>
     </header>
 
@@ -748,6 +1608,87 @@
         <div class="sec-note">Только живые факты, 72-ФЗ и 152-ФЗ чисто</div>
       </div>
       <div class="platforms" id="platformsGrid"></div>
+    </section>
+
+    <section id="meditations">
+      <div class="sec-head">
+        <h2 class="sec-title">Медитации T O K · <span>28 полных записей</span></h2>
+        <div class="med-controls-top">
+          <div class="tabs" role="group" aria-label="Длительность">
+            <button type="button" class="tab-btn active" id="durBtn5" onclick="setMedDur('5m')">5 мин</button>
+            <button type="button" class="tab-btn" id="durBtn15" onclick="setMedDur('15m')">15 мин</button>
+          </div>
+          <div class="tabs" role="group" aria-label="Формат">
+            <button type="button" class="tab-btn active" id="modeBtnVoice" onclick="setMedMode('voice')">С голосом</button>
+            <button type="button" class="tab-btn" id="modeBtnInst" onclick="setMedMode('inst')">Инструментал</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="med-panel">
+        <div class="med-grid">
+          <div class="med-deck">
+            <div class="med-deck-head">
+              <div>
+                <div class="med-hz-eye" id="medNowHz">III · 528 ГЦ</div>
+                <div class="med-now-title" id="medNowTitle">Возвращение в тело</div>
+                <div class="med-now-sub" id="medNowSub">Ясность · янтарный пэд, Шуман 7.83 Гц</div>
+              </div>
+              <span class="badge b-brass" id="medNowBadge">5 мин · С голосом</span>
+            </div>
+
+            <div class="med-wave-box">
+              <canvas id="medWaveCanvas"></canvas>
+            </div>
+
+            <div class="med-scrub-wrap">
+              <div class="med-scrub-hit" id="medScrubHit" role="slider" tabindex="0" aria-label="Позиция воспроизведения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="med-scrub-track">
+                  <div class="med-scrub-buf" id="medScrubBuf"></div>
+                  <div class="med-scrub-fill" id="medScrubFill"></div>
+                  <div class="med-scrub-thumb" id="medScrubThumb"></div>
+                </div>
+              </div>
+              <div class="med-time-row">
+                <span id="medTimeCur">00:00</span>
+                <button type="button" class="med-time-btn" id="medTimeDur" onclick="toggleMedRemaining()" title="Переключить оставшееся время">05:00</button>
+              </div>
+            </div>
+
+            <div class="med-status-msg" id="medStatusMsg">
+              <span id="medStatusText">Связь прервалась</span>
+              <button type="button" class="med-retry-btn" onclick="retryMedAudio()">Повторить</button>
+            </div>
+
+            <div class="med-transport">
+              <button type="button" class="med-icon-btn active" id="medRepeatBtn" onclick="cycleMedRepeat()" title="Автопереход по 7 частотам">∞</button>
+              <div class="med-transport-center">
+                <button type="button" class="med-nav-btn" onclick="stepMedTrack(-1)" aria-label="Предыдущая частота">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+                </button>
+                <button type="button" class="med-play-btn" id="medPlayBtn" onclick="toggleMedPlay()" aria-label="Воспроизвести или пауза">
+                  <svg id="medPlayIco" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <button type="button" class="med-nav-btn" onclick="stepMedTrack(1)" aria-label="Следующая частота">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                </button>
+              </div>
+              <a class="med-icon-btn" id="medDownloadBtn" href="./audio/5m_voice_528.mp3" download title="Скачать или поделиться" onclick="return handleMedShare(event)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </a>
+            </div>
+
+            <div class="med-list-toggle-row">
+              <span class="sec-note">Библиотека: 7 частот</span>
+              <button type="button" class="tab-btn active" id="medListToggleBtn" onclick="toggleMedListMobile()">7 частот ▾</button>
+            </div>
+          </div>
+
+          <div class="med-list-wrap" id="medListWrap"></div>
+        </div>
+      </div>
+
+      <audio id="tokAudio" preload="none" playsinline webkit-playsinline x-webkit-airplay="allow"></audio>
     </section>
 
     <section>
@@ -804,9 +1745,614 @@
     </footer>
   </div>
 
-  <script>
-    const HUB_DATA = {"updated_msk": "30.12.2026 · 15:05 МСК", "platforms": [{"name": "Telegram", "handle": "@tok_vnutri", "url": "https://t.me/tok_vnutri", "status": "LIVE · База", "status_kind": "live", "primary": true, "metric": "3", "metric_sub": "подписчиков · закреп #6", "progress": {"pct": 1, "left": "Порог 300–500", "right": "3 / 300"}}, {"name": "Instagram", "handle": "@okean.kitovi", "url": "https://www.instagram.com/okean.kitovi/", "status": "LIVE · 19:00 МСК", "status_kind": "live", "primary": true, "metric": "11 просм.", "metric_sub": "Автопост 19:00 · готово в очереди: 7"}, {"name": "ВКонтакте", "handle": "vk.ru/tok_vnutri", "url": "https://vk.ru/tok_vnutri", "status": "Отложка VK", "status_kind": "live", "primary": false, "metric": "8 слотов", "metric_sub": "Ручная отложка · 0 ссылок t.me/"}, {"name": "TikTok", "handle": "@denisio_ai", "url": "https://www.tiktok.com/@denisio_ai", "status": "Очередь 8/8", "status_kind": "amber", "primary": false, "metric": "8 уник. MP4", "metric_sub": "AI-метка ON · 0 «Директ» · Студия", "cooldowns": ["Имя -> 03.01.2027", "Логин -> 26.01.2027"]}, {"name": "YouTube", "handle": "ТОК | Shorts", "url": "https://www.youtube.com/", "status": "К запуску", "status_kind": "dim", "primary": false, "metric": "Баннер OK", "metric_sub": "Описание и 4 плейлиста готовы"}], "analytics": {"source_live": true, "all_views": 20, "all_posts": 4, "tg_members": 3, "reels_count": 1, "total_views": 11, "total_reach": 10, "avg_watch_sec": 20.2, "total_watch_min": 4.0, "likes": 0, "comments": 1, "saves": 0, "shares": 0, "profile_views": 0, "link_taps": 0, "reels": [{"title": "Ты уже замечал, что жизнь часто говорит с тобой тише, чем шум вокруг…", "date": "28.12", "url": "https://www.instagram.com/reel/Dhfo0HZhv7I/", "views": 11, "reach": 10, "likes": 0, "comments": 1, "saves": 0, "shares": 0, "avg_watch_sec": 20.2, "bar_pct": 100}], "overview_rows": [{"key": "ig", "name": "Instagram", "handle": "@okean.kitovi", "source": "LIVE · ChatPlace", "source_kind": "live", "posts": 1, "views": 11, "sub": "Охват 10 · удержание 20.2с", "bar_pct": 100}, {"key": "tg", "name": "Telegram", "handle": "@tok_vnutri", "source": "LIVE · Канал", "source_kind": "live", "posts": 3, "views": 9, "sub": "3 подп. · ср. 3.0 просм./пост", "bar_pct": 82}, {"key": "vk", "name": "ВКонтакте", "handle": "vk.ru/tok_vnutri", "source": "Ждёт vk_token", "source_kind": "amber", "posts": 1, "views": 0, "sub": "В очереди 8 клипов · 19:15 МСК", "bar_pct": 0}, {"key": "tt", "name": "TikTok", "handle": "@denisio_ai", "source": "Очередь 8/8", "source_kind": "amber", "posts": 0, "views": 0, "sub": "Готово 8 уник. MP4 · Студия", "bar_pct": 0}, {"key": "yt", "name": "YouTube", "handle": "ТОК | Shorts", "source": "К запуску", "source_kind": "dim", "posts": 0, "views": 0, "sub": "Баннер, описание и 4 плейлиста готовы", "bar_pct": 0}], "tg": {"live": true, "members": 3, "views": 9, "posts": 3, "avg_views": 3.0, "items": [{"title": "🎧 528 Гц · Возвращение в тело · 5 минут Лучше слушать в наушниках · …", "date": "28.12", "url": "https://t.me/tok_vnutri/10", "views": 3, "sub": "Пост #10 · @tok_vnutri", "bar_pct": 100}, {"title": "528 Гц · Возвращение в тело Бывает день, когда внешне всё спокойно, …", "date": "28.12", "url": "https://t.me/tok_vnutri/9", "views": 3, "sub": "Пост #9 · @tok_vnutri", "bar_pct": 100}, {"title": "Привет. Я Денис, и ты внутри «ТОК». Ты уже замечал, что самые точные…", "date": "27.12", "url": "https://t.me/tok_vnutri/6", "views": 3, "sub": "Пост #6 · @tok_vnutri", "bar_pct": 100}]}, "vk": {"live": false, "members": null, "views": 0, "posts": 1, "queued": 8, "items": []}, "tt": {"views": 0, "posts": 0, "queued": 8, "items": []}, "yt": {"views": 0, "posts": 0, "items": []}}, "ratio_8_2": {"core_count": 7, "branch1_count": 2, "total": 9, "branch1_pct": 22, "status": "8 к 2 в норме"}, "week1": [{"day": "ПН", "date": "28.12", "title": "Закреп 1 · Когда внутри тихо, слышно главное (Манифест)", "format": "Кабинет карт · HeyGen", "tone": "emerald", "hz": "1111 Гц", "announce": "1 + 3 (на TG)", "status_kind": "published", "status_label": "Опубликовано"}, {"day": "ЧТ", "date": "31.12", "title": "Пилот Б · Второй слой №01: Согласие из вежливости", "format": "Нуар + Рентген · magi_2", "tone": "emerald", "hz": "528 Гц", "announce": "Чистый финал", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "ПТ", "date": "01.01", "title": "Ты не ленивый. Тело нажало на тормоз", "format": "Каминная · Дышащий дизайн", "tone": "amber", "hz": "528 Гц", "announce": "Чистый финал", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "СБ", "date": "02.01", "title": "Диспетчерская совпадений · Дело №01: Сорванная сделка", "format": "Stop-Motion Диорама · Flow", "tone": "emerald", "hz": "417 Гц", "announce": "1 (коммент на TG)", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "ВС", "date": "03.01", "title": "Почему один и тот же сценарий возвращается снова?", "format": "Тихая гостиная · HeyGen", "tone": "emerald", "hz": "639 Гц", "announce": "Чистый финал + Погода в TG", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "ПН", "date": "04.01", "title": "Пилот А · Система Е: 4 уровня человека (v2)", "format": "Кино + Расшифровка · Flow", "tone": "emerald", "hz": "1111 Гц", "announce": "1 (коммент на TG)", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "ВТ", "date": "05.01", "title": "Точка развилки · №01: Сообщение в 23:00", "format": "2D Графический роман · Flow", "tone": "platinum", "hz": "417 Гц", "announce": "1 (коммент на TG)", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "СР", "date": "06.01", "title": "Старт Недели 2 · Что выбираешь именно ты? (Ч/Б Leica)", "format": "Ч/Б Leica V10 · HeyGen", "tone": "platinum", "hz": "417 Гц", "announce": "Чистый финал", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}], "first9": [{"num": 1, "block": 1, "title": "Закреп 1 · Когда внутри тихо, слышно главное", "role": "Лицо канала · Вход", "tone": "emerald", "announce": "1 + 3", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 2, "block": 2, "title": "Ты не ленивый. Тело нажало на тормоз", "role": "Тело как приёмник", "tone": "amber", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 3, "block": 2, "title": "Второй слой · Почему аффирмации не работают", "role": "Шоу · Разрыв шаблона", "tone": "emerald", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 4, "block": 2, "title": "Вечерний выдох · Медитация не работает", "role": "Мост к Ветке 2", "tone": "amber", "announce": "1", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 5, "block": 3, "title": "Что выбираешь именно ты?", "role": "V10 Ч/Б · Стержень", "tone": "platinum", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 6, "block": 3, "title": "Почему приходят одни и те же люди?", "role": "6 оптик · Карма", "tone": "emerald", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 7, "block": 3, "title": "Не строй в год паузы", "role": "Циклы жизни", "tone": "emerald", "announce": "1", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 8, "block": 4, "title": "Закреп 2 · Почему город тянет силы", "role": "Навигация · География", "tone": "emerald", "announce": "1 + 3", "is_branch1": true, "branch_tag": "Ветка 1 (1/2)"}, {"num": 9, "block": 4, "title": "Закреп 3 · Ошибка в 15 минут", "role": "Точность времени", "tone": "emerald", "announce": "1 + 4", "is_branch1": true, "branch_tag": "Ветка 1 (2/2)"}], "demand": {"branch_1_compass": 0, "branch_2_wind": 0, "channel_heart": 0}, "gates": [{"title": "Порог 300–500 тёплых подписчиков в @tok_vnutri", "sub": "Сейчас 3 из 300 (1%)", "done": false}, {"title": "Минимум 2 «Тихих анонса №4» с замером реакций", "sub": "Проведено 0 из 2 (первый запланирован на День 14)", "done": false}, {"title": "Отдельная веб-витрина вне Instagram (54-ФЗ, 152-ФЗ, оферта)", "sub": "Открывается после Гейта 1 и 2", "done": false}, {"title": "Приёмка качества и воспроизводимости продукта", "sub": "До старта первых продаж", "done": false}]};
+  <!-- Floating Mini-Bar when scrolling -->
+  <div class="med-minibar" id="medMiniBar">
+    <div class="med-mini-prog" id="medMiniProg"></div>
+    <div class="med-mini-inner">
+      <button type="button" class="med-icon-btn active" id="medMiniPlayBtn" onclick="toggleMedPlay()" aria-label="Пауза или воспроизведение">
+        <svg id="medMiniPlayIco" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div class="med-mini-info" onclick="jumpToMeditations()">
+        <div class="med-mini-title" id="medMiniTitle">III · 528 Гц · Возвращение в тело</div>
+        <div class="med-mini-sub" id="medMiniTime">00:00 / 05:00 · С голосом</div>
+      </div>
+      <button type="button" class="med-icon-btn" onclick="jumpToMeditations()" aria-label="К плееру" title="К плееру">↑</button>
+    </div>
+  </div>
 
+  <script>
+    const HUB_DATA = {"updated_msk": "30.12.2026 · 19:20 МСК", "platforms": [{"name": "Telegram", "handle": "@tok_vnutri", "url": "https://t.me/tok_vnutri", "status": "LIVE · База", "status_kind": "live", "primary": true, "metric": "3", "metric_sub": "подписчиков · закреп #6", "progress": {"pct": 1, "left": "Порог 300–500", "right": "3 / 300"}}, {"name": "Instagram", "handle": "@okean.kitovi", "url": "https://www.instagram.com/okean.kitovi/", "status": "LIVE · 19:00 МСК", "status_kind": "live", "primary": true, "metric": "11 просм.", "metric_sub": "Автопост 19:00 · готово в очереди: 7"}, {"name": "ВКонтакте", "handle": "vk.ru/tok_vnutri", "url": "https://vk.ru/tok_vnutri", "status": "Отложка VK", "status_kind": "live", "primary": false, "metric": "8 слотов", "metric_sub": "Ручная отложка · 0 ссылок t.me/"}, {"name": "TikTok", "handle": "@denisio_ai", "url": "https://www.tiktok.com/@denisio_ai", "status": "Очередь 8/8", "status_kind": "amber", "primary": false, "metric": "8 уник. MP4", "metric_sub": "AI-метка ON · 0 «Директ» · Студия", "cooldowns": ["Имя -> 03.01.2027", "Логин -> 26.01.2027"]}, {"name": "YouTube", "handle": "ТОК | Shorts", "url": "https://www.youtube.com/", "status": "К запуску", "status_kind": "dim", "primary": false, "metric": "Баннер OK", "metric_sub": "Описание и 4 плейлиста готовы"}], "analytics": {"source_live": true, "all_views": 20, "all_posts": 4, "tg_members": 3, "reels_count": 1, "total_views": 11, "total_reach": 10, "avg_watch_sec": 20.2, "total_watch_min": 4.0, "likes": 0, "comments": 1, "saves": 0, "shares": 0, "profile_views": 0, "link_taps": 0, "reels": [{"title": "Ты уже замечал, что жизнь часто говорит с тобой тише, чем шум вокруг…", "date": "28.12", "url": "https://www.instagram.com/reel/Dhfo0HZhv7I/", "views": 11, "reach": 10, "likes": 0, "comments": 1, "saves": 0, "shares": 0, "avg_watch_sec": 20.2, "bar_pct": 100}], "overview_rows": [{"key": "ig", "name": "Instagram", "handle": "@okean.kitovi", "source": "LIVE · ChatPlace", "source_kind": "live", "posts": 1, "views": 11, "sub": "Охват 10 · удержание 20.2с", "bar_pct": 100}, {"key": "tg", "name": "Telegram", "handle": "@tok_vnutri", "source": "LIVE · Канал", "source_kind": "live", "posts": 3, "views": 9, "sub": "3 подп. · ср. 3.0 просм./пост", "bar_pct": 82}, {"key": "vk", "name": "ВКонтакте", "handle": "vk.ru/tok_vnutri", "source": "Ждёт vk_token", "source_kind": "amber", "posts": 1, "views": 0, "sub": "В очереди 8 клипов · 19:15 МСК", "bar_pct": 0}, {"key": "tt", "name": "TikTok", "handle": "@denisio_ai", "source": "Очередь 8/8", "source_kind": "amber", "posts": 0, "views": 0, "sub": "Готово 8 уник. MP4 · Студия", "bar_pct": 0}, {"key": "yt", "name": "YouTube", "handle": "ТОК | Shorts", "source": "К запуску", "source_kind": "dim", "posts": 0, "views": 0, "sub": "Баннер, описание и 4 плейлиста готовы", "bar_pct": 0}], "tg": {"live": true, "members": 3, "views": 9, "posts": 3, "avg_views": 3.0, "items": [{"title": "🎧 528 Гц · Возвращение в тело · 5 минут Лучше слушать в наушниках · …", "date": "28.12", "url": "https://t.me/tok_vnutri/10", "views": 3, "sub": "Пост #10 · @tok_vnutri", "bar_pct": 100}, {"title": "528 Гц · Возвращение в тело Бывает день, когда внешне всё спокойно, …", "date": "28.12", "url": "https://t.me/tok_vnutri/9", "views": 3, "sub": "Пост #9 · @tok_vnutri", "bar_pct": 100}, {"title": "Привет. Я Денис, и ты внутри «ТОК». Ты уже замечал, что самые точные…", "date": "27.12", "url": "https://t.me/tok_vnutri/6", "views": 3, "sub": "Пост #6 · @tok_vnutri", "bar_pct": 100}]}, "vk": {"live": false, "members": null, "views": 0, "posts": 1, "queued": 8, "items": []}, "tt": {"views": 0, "posts": 0, "queued": 8, "items": []}, "yt": {"views": 0, "posts": 0, "items": []}}, "ratio_8_2": {"core_count": 7, "branch1_count": 2, "total": 9, "branch1_pct": 22, "status": "8 к 2 в норме"}, "week1": [{"day": "ПН", "date": "28.12", "title": "Закреп 1 · Когда внутри тихо, слышно главное (Манифест)", "format": "Кабинет карт · HeyGen", "tone": "emerald", "hz": "1111 Гц", "announce": "1 + 3 (на TG)", "status_kind": "published", "status_label": "Опубликовано"}, {"day": "ЧТ", "date": "31.12", "title": "Пилот Б · Второй слой №01: Согласие из вежливости", "format": "Нуар + Рентген · magi_2", "tone": "emerald", "hz": "528 Гц", "announce": "Чистый финал", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "ПТ", "date": "01.01", "title": "Ты не ленивый. Тело нажало на тормоз", "format": "Каминная · Дышащий дизайн", "tone": "amber", "hz": "528 Гц", "announce": "Чистый финал", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "СБ", "date": "02.01", "title": "Диспетчерская совпадений · Дело №01: Сорванная сделка", "format": "Stop-Motion Диорама · Flow", "tone": "emerald", "hz": "417 Гц", "announce": "1 (коммент на TG)", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "ВС", "date": "03.01", "title": "Почему один и тот же сценарий возвращается снова?", "format": "Тихая гостиная · HeyGen", "tone": "emerald", "hz": "639 Гц", "announce": "Чистый финал + Погода в TG", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "ПН", "date": "04.01", "title": "Пилот А · Система Е: 4 уровня человека (v2)", "format": "Кино + Расшифровка · Flow", "tone": "emerald", "hz": "1111 Гц", "announce": "1 (коммент на TG)", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "ВТ", "date": "05.01", "title": "Точка развилки · №01: Сообщение в 23:00", "format": "2D Графический роман · Flow", "tone": "platinum", "hz": "417 Гц", "announce": "1 (коммент на TG)", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}, {"day": "СР", "date": "06.01", "title": "Старт Недели 2 · Что выбираешь именно ты? (Ч/Б Leica)", "format": "Ч/Б Leica V10 · HeyGen", "tone": "platinum", "hz": "417 Гц", "announce": "Чистый финал", "status_kind": "scheduled", "status_label": "В очереди · 19:00 МСК"}], "first9": [{"num": 1, "block": 1, "title": "Закреп 1 · Когда внутри тихо, слышно главное", "role": "Лицо канала · Вход", "tone": "emerald", "announce": "1 + 3", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 2, "block": 2, "title": "Ты не ленивый. Тело нажало на тормоз", "role": "Тело как приёмник", "tone": "amber", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 3, "block": 2, "title": "Второй слой · Почему аффирмации не работают", "role": "Шоу · Разрыв шаблона", "tone": "emerald", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 4, "block": 2, "title": "Вечерний выдох · Медитация не работает", "role": "Мост к Ветке 2", "tone": "amber", "announce": "1", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 5, "block": 3, "title": "Что выбираешь именно ты?", "role": "V10 Ч/Б · Стержень", "tone": "platinum", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 6, "block": 3, "title": "Почему приходят одни и те же люди?", "role": "6 оптик · Карма", "tone": "emerald", "announce": "Чистый", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 7, "block": 3, "title": "Не строй в год паузы", "role": "Циклы жизни", "tone": "emerald", "announce": "1", "is_branch1": false, "branch_tag": "Суть ТОК"}, {"num": 8, "block": 4, "title": "Закреп 2 · Почему город тянет силы", "role": "Навигация · География", "tone": "emerald", "announce": "1 + 3", "is_branch1": true, "branch_tag": "Ветка 1 (1/2)"}, {"num": 9, "block": 4, "title": "Закреп 3 · Ошибка в 15 минут", "role": "Точность времени", "tone": "emerald", "announce": "1 + 4", "is_branch1": true, "branch_tag": "Ветка 1 (2/2)"}], "demand": {"branch_1_compass": 0, "branch_2_wind": 0, "channel_heart": 0}, "gates": [{"title": "Порог 300–500 тёплых подписчиков в @tok_vnutri", "sub": "Сейчас 3 из 300 (1%)", "done": false}, {"title": "Минимум 2 «Тихих анонса №4» с замером реакций", "sub": "Проведено 0 из 2 (первый запланирован на День 14)", "done": false}, {"title": "Отдельная веб-витрина вне Instagram (54-ФЗ, 152-ФЗ, оферта)", "sub": "Открывается после Гейта 1 и 2", "done": false}, {"title": "Приёмка качества и воспроизводимости продукта", "sub": "До старта первых продаж", "done": false}]};
+
+    /* =====================================================================
+       1. 4-HOUSE STYLE SWITCHER (STRUER / COMO / GENÈVE / KYOTO)
+       ===================================================================== */
+    (function initHouseSwitcher() {
+      const STORAGE_KEY = 'tok_hub_house';
+      const VALID = ['titanium', 'cashmere', 'slate', 'kyoto'];
+      const THEME_COLOR = {
+        titanium: '#0E0E0D',
+        cashmere: '#F2ECE1',
+        slate: '#0D1117',
+        kyoto: '#151412'
+      };
+
+      const btns = Array.from(document.querySelectorAll('[data-set-house]'));
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      const metaApple = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+
+      function applyHouse(house) {
+        const h = VALID.includes(house) ? house : 'titanium';
+        document.documentElement.setAttribute('data-house', h);
+        try { localStorage.setItem(STORAGE_KEY, h); } catch (e) {}
+        if (metaTheme) metaTheme.setAttribute('content', THEME_COLOR[h]);
+        if (metaApple) metaApple.setAttribute('content', h === 'cashmere' ? 'default' : 'black-translucent');
+        btns.forEach((b) => {
+          const on = b.dataset.setHouse === h;
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-checked', on ? 'true' : 'false');
+        });
+      }
+
+      applyHouse(document.documentElement.getAttribute('data-house') || 'titanium');
+      btns.forEach((b) => b.addEventListener('click', () => applyHouse(b.dataset.setHouse)));
+    })();
+
+    /* =====================================================================
+       2. MEDITATIONS STUDIO PLAYER (28 FULL TRACKS + LIVE WAVE + iOS MEDIA SESSION)
+       ===================================================================== */
+    const MEDITATIONS = [
+      { hz: 396,  roman: 'I',   title: 'Земля под ногами',   sub: 'Опора · виолончель и тёплый бас',      speed: 0.72 },
+      { hz: 417,  roman: 'II',  title: 'Точка поворота',     sub: 'Порог · фетровое пианино',              speed: 0.86 },
+      { hz: 528,  roman: 'III', title: 'Возвращение в тело', sub: 'Ясность · янтарный пэд, Шуман 7.83 Гц', speed: 1.02 },
+      { hz: 639,  roman: 'IV',  title: 'Чистая дистанция',   sub: 'Связь · арфа и тёплый воздух',          speed: 1.16 },
+      { hz: 741,  roman: 'V',   title: 'После чужого шума',  sub: 'Фокус · кварцевые чаши',                speed: 1.30 },
+      { hz: 852,  roman: 'VI',  title: 'Внутренний сигнал',  sub: 'Тишина · флажолеты',                    speed: 1.44 },
+      { hz: 1111, roman: 'VII', title: 'Большой горизонт',   sub: 'Глубина · мягкий орган',                speed: 1.60 }
+    ];
+
+    const MED_STORAGE = 'tok_med_player_v1';
+    let medState = { freqIdx: 2, dur: '5m', mode: 'voice', repeat: 'all' };
+    try {
+      const saved = JSON.parse(localStorage.getItem(MED_STORAGE) || 'null');
+      if (saved && typeof saved.freqIdx === 'number' && saved.freqIdx >= 0 && saved.freqIdx < 7) {
+        medState.freqIdx = saved.freqIdx;
+      }
+      if (saved && (saved.dur === '5m' || saved.dur === '15m')) medState.dur = saved.dur;
+      if (saved && (saved.mode === 'voice' || saved.mode === 'inst')) medState.mode = saved.mode;
+      if (saved && ['all', 'one', 'off'].includes(saved.repeat)) medState.repeat = saved.repeat;
+    } catch (e) {}
+
+    const tokAudio = document.getElementById('tokAudio');
+    let medIsPlaying = false;
+    let medIsBuffering = false;
+    let medShowRemaining = false;
+    let medDragging = false;
+    let medDragPct = 0;
+    let medLastTime = 0;
+    let medLoadedKey = '';
+    let medSectionVisible = true;
+    let medMobileExpanded = false;
+
+    function saveMedState() {
+      try { localStorage.setItem(MED_STORAGE, JSON.stringify(medState)); } catch (e) {}
+    }
+
+    function medTrackUrl(idx, dur, mode) {
+      const t = MEDITATIONS[idx];
+      return `./audio/${dur}_${mode}_${t.hz}.mp3`;
+    }
+
+    function fmtTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '00:00';
+      const s = Math.floor(sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function updatePlayIcons() {
+      const playSvg = '<path d="M8 5v14l11-7z"/>';
+      const pauseSvg = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+      const spinSvg = '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="28" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.9s" repeatCount="indefinite"/></circle>';
+
+      const ico = medIsBuffering ? spinSvg : (medIsPlaying ? pauseSvg : playSvg);
+      document.getElementById('medPlayIco').innerHTML = ico;
+      document.getElementById('medMiniPlayIco').innerHTML = ico;
+      document.getElementById('medJumpBtn').classList.toggle('playing', medIsPlaying);
+      updateMiniBarVisibility();
+      renderMedList();
+    }
+
+    function updateMedDeckUI() {
+      const t = MEDITATIONS[medState.freqIdx];
+      const durLbl = medState.dur === '5m' ? '5 мин' : '15 мин';
+      const modeLbl = medState.mode === 'voice' ? 'С голосом' : 'Инструментал';
+      const url = medTrackUrl(medState.freqIdx, medState.dur, medState.mode);
+
+      document.getElementById('medNowHz').textContent = `${t.roman} · ${t.hz} ГЦ`;
+      document.getElementById('medNowTitle').textContent = t.title;
+      document.getElementById('medNowSub').textContent = t.sub;
+      document.getElementById('medNowBadge').textContent = `${durLbl} · ${modeLbl}`;
+      document.getElementById('medMiniTitle').textContent = `${t.roman} · ${t.hz} Гц · ${t.title}`;
+
+      document.getElementById('durBtn5').classList.toggle('active', medState.dur === '5m');
+      document.getElementById('durBtn15').classList.toggle('active', medState.dur === '15m');
+      document.getElementById('modeBtnVoice').classList.toggle('active', medState.mode === 'voice');
+      document.getElementById('modeBtnInst').classList.toggle('active', medState.mode === 'inst');
+
+      const repBtn = document.getElementById('medRepeatBtn');
+      if (medState.repeat === 'all') {
+        repBtn.textContent = '∞';
+        repBtn.classList.add('active');
+        repBtn.title = 'Автопереход по 7 частотам';
+      } else if (medState.repeat === 'one') {
+        repBtn.textContent = '1';
+        repBtn.classList.add('active');
+        repBtn.title = 'Повтор текущей композиции';
+      } else {
+        repBtn.textContent = '⏹';
+        repBtn.classList.remove('active');
+        repBtn.title = 'Остановить после трека';
+      }
+
+      const dl = document.getElementById('medDownloadBtn');
+      dl.href = url;
+      dl.setAttribute('download', `TOK_${t.hz}Hz_${medState.dur}_${medState.mode}.mp3`);
+
+      const defaultDur = medState.dur === '5m' ? 300 : 900;
+      const d = Number.isFinite(tokAudio.duration) && tokAudio.duration > 0 ? tokAudio.duration : defaultDur;
+      const cur = medDragging ? (medDragPct / 100) * d : (tokAudio.currentTime || 0);
+      document.getElementById('medTimeCur').textContent = fmtTime(cur);
+      document.getElementById('medTimeDur').textContent = medShowRemaining ? '-' + fmtTime(Math.max(0, d - cur)) : fmtTime(d);
+      document.getElementById('medMiniTime').textContent = `${fmtTime(cur)} / ${fmtTime(d)} · ${modeLbl}`;
+
+      renderMedList();
+    }
+
+    function renderMedList() {
+      const wrap = document.getElementById('medListWrap');
+      const durText = medState.dur === '5m' ? '05:00' : '15:00';
+      wrap.innerHTML = MEDITATIONS.map((t, i) => {
+        const active = i === medState.freqIdx;
+        const playing = active && medIsPlaying;
+        const rightHtml = playing
+          ? '<span class="eq-bars" aria-label="Играет"><i></i><i></i><i></i></span>'
+          : `<span>${durText}</span>`;
+        return `
+          <button type="button" class="med-row ${active ? 'active' : ''}" onclick="selectMedTrack(${i})">
+            <span class="med-rom">${t.roman}</span>
+            <span class="hz-pill">${t.hz} Гц</span>
+            <span style="min-width:0;">
+              <div class="med-row-title">${t.title}</div>
+              <div class="med-row-sub">${t.sub}</div>
+            </span>
+            <span class="med-row-right">${rightHtml}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function updateMediaSession() {
+      if (!('mediaSession' in navigator)) return;
+      const t = MEDITATIONS[medState.freqIdx];
+      const durLbl = medState.dur === '5m' ? '5 мин' : '15 мин';
+      const modeLbl = medState.mode === 'voice' ? 'С голосом' : 'Инструментал';
+      let coverUrl = '';
+      try { coverUrl = new URL('./meditation_cover.jpg', window.location.href).href; } catch (e) {}
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: `${t.roman} · ${t.hz} Гц · ${t.title}`,
+          artist: 'Денис Стребков · T O K',
+          album: `7 частот · ${durLbl} · ${modeLbl}`,
+          artwork: coverUrl ? [{ src: coverUrl, sizes: '512x512', type: 'image/jpeg' }] : []
+        });
+      } catch (e) {}
+    }
+
+    function updatePositionState() {
+      if (!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState) return;
+      if (Number.isFinite(tokAudio.duration) && tokAudio.duration > 0) {
+        try {
+          navigator.mediaSession.setPositionState({
+            duration: tokAudio.duration,
+            playbackRate: tokAudio.playbackRate || 1,
+            position: Math.min(tokAudio.currentTime || 0, tokAudio.duration)
+          });
+        } catch (e) {}
+      }
+    }
+
+    function loadMedTrack(autoplay, seekSec) {
+      const key = `${medState.dur}_${medState.mode}_${medState.freqIdx}`;
+      const url = medTrackUrl(medState.freqIdx, medState.dur, medState.mode);
+      document.getElementById('medStatusMsg').classList.remove('show');
+      if (medLoadedKey !== key) {
+        tokAudio.preload = 'metadata';
+        tokAudio.src = url;
+        medLoadedKey = key;
+        if (typeof seekSec === 'number' && seekSec > 0) {
+          const onMeta = () => {
+            tokAudio.removeEventListener('loadedmetadata', onMeta);
+            if (Number.isFinite(tokAudio.duration) && tokAudio.duration > 1) {
+              tokAudio.currentTime = Math.min(seekSec, tokAudio.duration - 0.5);
+            }
+          };
+          tokAudio.addEventListener('loadedmetadata', onMeta);
+        }
+      }
+      updateMedDeckUI();
+      updateMediaSession();
+      if (autoplay) {
+        medIsBuffering = true;
+        updatePlayIcons();
+        const p = tokAudio.play();
+        if (p && p.catch) {
+          p.catch((err) => {
+            medIsBuffering = false;
+            if (err && err.name === 'AbortError') return;
+            medIsPlaying = false;
+            updatePlayIcons();
+          });
+        }
+      }
+    }
+
+    function toggleMedPlay() {
+      if (!medLoadedKey) {
+        loadMedTrack(true, 0);
+        return;
+      }
+      if (tokAudio.paused) {
+        document.getElementById('medStatusMsg').classList.remove('show');
+        medIsBuffering = true;
+        updatePlayIcons();
+        const p = tokAudio.play();
+        if (p && p.catch) {
+          p.catch((err) => {
+            medIsBuffering = false;
+            if (err && err.name === 'AbortError') return;
+            medIsPlaying = false;
+            updatePlayIcons();
+          });
+        }
+      } else {
+        tokAudio.pause();
+      }
+    }
+
+    function selectMedTrack(idx) {
+      if (idx === medState.freqIdx && medLoadedKey) {
+        toggleMedPlay();
+        return;
+      }
+      medState.freqIdx = idx;
+      saveMedState();
+      loadMedTrack(true, 0);
+    }
+
+    function stepMedTrack(delta) {
+      medState.freqIdx = (medState.freqIdx + delta + MEDITATIONS.length) % MEDITATIONS.length;
+      saveMedState();
+      loadMedTrack(true, 0);
+    }
+
+    function setMedDur(dur) {
+      if (medState.dur === dur) return;
+      const wasPlaying = !tokAudio.paused;
+      medState.dur = dur;
+      saveMedState();
+      loadMedTrack(wasPlaying, 0);
+    }
+
+    function setMedMode(mode) {
+      if (medState.mode === mode) return;
+      const wasPlaying = !tokAudio.paused;
+      const prevTime = tokAudio.currentTime || 0;
+      medState.mode = mode;
+      saveMedState();
+      loadMedTrack(wasPlaying, prevTime);
+    }
+
+    function cycleMedRepeat() {
+      const order = ['all', 'one', 'off'];
+      medState.repeat = order[(order.indexOf(medState.repeat) + 1) % order.length];
+      saveMedState();
+      updateMedDeckUI();
+    }
+
+    function toggleMedRemaining() {
+      medShowRemaining = !medShowRemaining;
+      updateMedDeckUI();
+    }
+
+    function retryMedAudio() {
+      document.getElementById('medStatusMsg').classList.remove('show');
+      tokAudio.load();
+      if (medLastTime > 0) {
+        const onMeta = () => {
+          tokAudio.removeEventListener('loadedmetadata', onMeta);
+          tokAudio.currentTime = Math.min(medLastTime, (tokAudio.duration || medLastTime) - 0.5);
+        };
+        tokAudio.addEventListener('loadedmetadata', onMeta);
+      }
+      tokAudio.play().catch(() => {});
+    }
+
+    function handleMedShare(e) {
+      if (navigator.share && /iPhone|iPad|Android/i.test(navigator.userAgent)) {
+        e.preventDefault();
+        const t = MEDITATIONS[medState.freqIdx];
+        const url = new URL(medTrackUrl(medState.freqIdx, medState.dur, medState.mode), window.location.href).href;
+        navigator.share({
+          title: `T O K · ${t.hz} Гц · ${t.title}`,
+          text: `${t.title} (${medState.dur === '5m' ? '5 мин' : '15 мин'})`,
+          url
+        }).catch(() => {});
+        return false;
+      }
+      return true;
+    }
+
+    function jumpToMeditations() {
+      const el = document.getElementById('meditations');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.innerWidth <= 560 && !medMobileExpanded) toggleMedListMobile();
+    }
+
+    function toggleMedListMobile() {
+      medMobileExpanded = !medMobileExpanded;
+      document.getElementById('medListWrap').classList.toggle('mobile-collapsed', !medMobileExpanded);
+      document.getElementById('medListToggleBtn').textContent = medMobileExpanded ? 'Свернуть ▴' : '7 частот ▾';
+    }
+
+    function updateMiniBarVisibility() {
+      const show = medIsPlaying && !medSectionVisible;
+      document.getElementById('medMiniBar').classList.toggle('show', show);
+    }
+
+    // Audio element events
+    tokAudio.addEventListener('playing', () => {
+      medIsPlaying = true;
+      medIsBuffering = false;
+      document.getElementById('medStatusMsg').classList.remove('show');
+      updatePlayIcons();
+      updateMediaSession();
+      updatePositionState();
+      startWaveLoop();
+    });
+
+    tokAudio.addEventListener('pause', () => {
+      medIsPlaying = false;
+      medIsBuffering = false;
+      updatePlayIcons();
+      updatePositionState();
+    });
+
+    tokAudio.addEventListener('waiting', () => {
+      medIsBuffering = true;
+      updatePlayIcons();
+    });
+
+    tokAudio.addEventListener('canplay', () => {
+      medIsBuffering = false;
+      updatePlayIcons();
+    });
+
+    tokAudio.addEventListener('loadedmetadata', () => {
+      updateMedDeckUI();
+      updatePositionState();
+    });
+
+    tokAudio.addEventListener('timeupdate', () => {
+      if (medDragging) return;
+      const d = tokAudio.duration || (medState.dur === '5m' ? 300 : 900);
+      const cur = tokAudio.currentTime || 0;
+      medLastTime = cur;
+      const pct = d > 0 ? Math.min(100, (cur / d) * 100) : 0;
+      document.getElementById('medScrubFill').style.width = pct + '%';
+      document.getElementById('medScrubThumb').style.left = pct + '%';
+      document.getElementById('medMiniProg').style.width = pct + '%';
+      document.getElementById('medScrubHit').setAttribute('aria-valuenow', String(Math.round(pct)));
+      document.getElementById('medTimeCur').textContent = fmtTime(cur);
+      document.getElementById('medTimeDur').textContent = medShowRemaining ? '-' + fmtTime(Math.max(0, d - cur)) : fmtTime(d);
+      const modeLbl = medState.mode === 'voice' ? 'С голосом' : 'Инструментал';
+      document.getElementById('medMiniTime').textContent = `${fmtTime(cur)} / ${fmtTime(d)} · ${modeLbl}`;
+    });
+
+    tokAudio.addEventListener('progress', () => {
+      if (!tokAudio.duration || !tokAudio.buffered.length) return;
+      const end = tokAudio.buffered.end(tokAudio.buffered.length - 1);
+      document.getElementById('medScrubBuf').style.width = Math.min(100, (end / tokAudio.duration) * 100) + '%';
+    });
+
+    tokAudio.addEventListener('ended', () => {
+      if (medState.repeat === 'one') {
+        tokAudio.currentTime = 0;
+        tokAudio.play().catch(() => {});
+      } else if (medState.repeat === 'all') {
+        stepMedTrack(1);
+      } else {
+        medIsPlaying = false;
+        updatePlayIcons();
+      }
+    });
+
+    tokAudio.addEventListener('error', () => {
+      medIsBuffering = false;
+      medIsPlaying = false;
+      updatePlayIcons();
+      document.getElementById('medStatusText').textContent = 'Связь прервалась или файл недоступен';
+      document.getElementById('medStatusMsg').classList.add('show');
+    });
+
+    // Pointer Events Scrub Bar
+    (function initScrub() {
+      const hit = document.getElementById('medScrubHit');
+      function pctFromEvent(e) {
+        const r = hit.getBoundingClientRect();
+        return Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+      }
+      function paintScrub(pct) {
+        document.getElementById('medScrubFill').style.width = pct + '%';
+        document.getElementById('medScrubThumb').style.left = pct + '%';
+        const d = Number.isFinite(tokAudio.duration) && tokAudio.duration > 0 ? tokAudio.duration : (medState.dur === '5m' ? 300 : 900);
+        const target = (pct / 100) * d;
+        document.getElementById('medTimeCur').textContent = fmtTime(target);
+        document.getElementById('medTimeDur').textContent = medShowRemaining ? '-' + fmtTime(Math.max(0, d - target)) : fmtTime(d);
+      }
+      hit.addEventListener('pointerdown', (e) => {
+        medDragging = true;
+        hit.classList.add('dragging');
+        if (hit.setPointerCapture) hit.setPointerCapture(e.pointerId);
+        medDragPct = pctFromEvent(e);
+        paintScrub(medDragPct);
+      });
+      hit.addEventListener('pointermove', (e) => {
+        if (!medDragging) return;
+        medDragPct = pctFromEvent(e);
+        paintScrub(medDragPct);
+      });
+      function finishDrag() {
+        if (!medDragging) return;
+        medDragging = false;
+        hit.classList.remove('dragging');
+        if (!medLoadedKey) loadMedTrack(false, 0);
+        if (Number.isFinite(tokAudio.duration) && tokAudio.duration > 0) {
+          tokAudio.currentTime = (medDragPct / 100) * tokAudio.duration;
+          updatePositionState();
+        }
+      }
+      hit.addEventListener('pointerup', finishDrag);
+      hit.addEventListener('pointercancel', finishDrag);
+      hit.addEventListener('keydown', (e) => {
+        if (!Number.isFinite(tokAudio.duration)) return;
+        if (e.key === 'ArrowRight') { tokAudio.currentTime = Math.min(tokAudio.duration, tokAudio.currentTime + 5); }
+        if (e.key === 'ArrowLeft') { tokAudio.currentTime = Math.max(0, tokAudio.currentTime - 5); }
+      });
+    })();
+
+    // Media Session Handlers (Lock Screen + AirPods)
+    if ('mediaSession' in navigator) {
+      const bindMS = (action, fn) => { try { navigator.mediaSession.setActionHandler(action, fn); } catch (e) {} };
+      bindMS('play', () => { if (!medLoadedKey) loadMedTrack(true, 0); else tokAudio.play().catch(() => {}); });
+      bindMS('pause', () => tokAudio.pause());
+      bindMS('previoustrack', () => stepMedTrack(-1));
+      bindMS('nexttrack', () => stepMedTrack(1));
+      bindMS('seekbackward', (d) => { tokAudio.currentTime = Math.max(0, tokAudio.currentTime - (d.seekOffset || 15)); updatePositionState(); });
+      bindMS('seekforward', (d) => { tokAudio.currentTime = Math.min(tokAudio.duration || 900, tokAudio.currentTime + (d.seekOffset || 15)); updatePositionState(); });
+      bindMS('seekto', (d) => { if (typeof d.seekTime === 'number') { tokAudio.currentTime = d.seekTime; updatePositionState(); } });
+    }
+
+    // IntersectionObserver for Mini-Bar
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        medSectionVisible = entries[0].isIntersecting;
+        updateMiniBarVisibility();
+      }, { threshold: 0.08 });
+      io.observe(document.getElementById('meditations'));
+    }
+
+    // Deterministic 3-Harmonic String Canvas Visualizer (Safe for iOS Background Audio!)
+    const waveCanvas = document.getElementById('medWaveCanvas');
+    const waveCtx = waveCanvas.getContext('2d');
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let waveRaf = null;
+    let waveAmp = 0.14;
+    let wavePhase = 0;
+
+    function readWaveColors() {
+      const cs = getComputedStyle(document.documentElement);
+      return {
+        brass: cs.getPropertyValue('--brass').trim() || '#DFC8A2',
+        amber: cs.getPropertyValue('--amber').trim() || '#C98C5E',
+        line: cs.getPropertyValue('--border').trim() || 'rgba(223,200,162,0.22)'
+      };
+    }
+
+    function drawWaveFrame(dt) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = waveCanvas.clientWidth || 320;
+      const h = waveCanvas.clientHeight || 72;
+      if (waveCanvas.width !== Math.round(w * dpr) || waveCanvas.height !== Math.round(h * dpr)) {
+        waveCanvas.width = Math.round(w * dpr);
+        waveCanvas.height = Math.round(h * dpr);
+      }
+      waveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      waveCtx.clearRect(0, 0, w, h);
+
+      const cols = readWaveColors();
+      const t = MEDITATIONS[medState.freqIdx];
+      const targetAmp = medIsPlaying ? 1 : 0.14;
+      waveAmp += (targetAmp - waveAmp) * Math.min(1, dt * 4.5);
+      wavePhase += dt * t.speed * (medIsPlaying ? 2.1 : 0.35);
+
+      const mid = h / 2;
+      const breath = 0.82 + 0.18 * Math.sin(wavePhase * 0.35);
+      const layers = [
+        { freq: 1.0 * t.speed, amp: h * 0.24 * waveAmp * breath, alpha: 0.92, width: 1.6, color: cols.brass, off: 0 },
+        { freq: 1.8 * t.speed, amp: h * 0.14 * waveAmp * breath, alpha: 0.48, width: 1.1, color: cols.amber, off: 1.4 },
+        { freq: 2.7 * t.speed, amp: h * 0.08 * waveAmp * breath, alpha: 0.28, width: 0.9, color: cols.brass, off: 2.8 }
+      ];
+
+      // Center hairline
+      waveCtx.strokeStyle = cols.line;
+      waveCtx.lineWidth = 0.75;
+      waveCtx.beginPath();
+      waveCtx.moveTo(0, mid);
+      waveCtx.lineTo(w, mid);
+      waveCtx.stroke();
+
+      layers.forEach((L) => {
+        waveCtx.save();
+        waveCtx.globalAlpha = L.alpha;
+        waveCtx.strokeStyle = L.color;
+        waveCtx.lineWidth = L.width;
+        waveCtx.beginPath();
+        const steps = 84;
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const env = Math.sin(u * Math.PI);
+          const y = mid + Math.sin(u * Math.PI * 2 * (1.2 + L.freq) + wavePhase + L.off) * L.amp * env;
+          if (i === 0) waveCtx.moveTo(u * w, y);
+          else waveCtx.lineTo(u * w, y);
+        }
+        waveCtx.stroke();
+        waveCtx.restore();
+      });
+    }
+
+    let lastWaveTs = performance.now();
+    function waveTick(ts) {
+      const dt = Math.min(0.05, (ts - lastWaveTs) / 1000);
+      lastWaveTs = ts;
+      drawWaveFrame(dt);
+      if ((medIsPlaying || Math.abs(waveAmp - 0.14) > 0.01) && !reducedMotion && document.visibilityState !== 'hidden') {
+        waveRaf = requestAnimationFrame(waveTick);
+      } else {
+        waveRaf = null;
+      }
+    }
+
+    function startWaveLoop() {
+      if (reducedMotion) { drawWaveFrame(0); return; }
+      if (!waveRaf) {
+        lastWaveTs = performance.now();
+        waveRaf = requestAnimationFrame(waveTick);
+      }
+    }
+
+    // Re-tint wave instantly when house style switches
+    new MutationObserver(() => drawWaveFrame(0)).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-house']
+    });
+    window.addEventListener('resize', () => drawWaveFrame(0));
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && medIsPlaying) startWaveLoop();
+    });
+
+    /* =====================================================================
+       3. EXISTING HUB ANALYTICS, QUEUE & GATES RENDERER
+       ===================================================================== */
     function switchTab(name) {
       document.getElementById('tabW1').classList.toggle('active', name === 'w1');
       document.getElementById('tabF9').classList.toggle('active', name === 'f9');
@@ -1007,7 +2553,7 @@
                 </div>
                 <div class="r-metrics"><span>♡ ${i.likes || 0}</span><span>💬 ${i.comments || 0}</span><span>↗ ${i.shares || 0}</span></div>
               </div>`).join('')
-          : '<div class="r-empty">Чтобы Хаб сам тянул просмотры клипов и постов ВКонтакте 3 раза в день, положи 1 токен пользователя VK в <code>~/.config/tok_bot/vk_token</code> — сбор включится автоматически.</div>';
+          : '<div class="r-empty">Чтобы Хаб сам тянул просмотры клипов и постов ВКонтакте 3 раза в день, положи 1 токен пользователя VK в <code>~/.config/tok_bot/vk_token</code>: сбор включится автоматически.</div>';
         return;
       }
 
@@ -1067,7 +2613,6 @@
       const d = HUB_DATA;
       document.getElementById('updatedAt').textContent = 'Обновлено: ' + d.updated_msk;
 
-      // 1. Platforms
       const pGrid = document.getElementById('platformsGrid');
       pGrid.innerHTML = d.platforms.map(p => {
         const badgeCls = p.status_kind === 'live' ? 'b-live' : (p.status_kind === 'amber' ? 'b-amber' : 'b-dim');
@@ -1094,16 +2639,13 @@
           </div>`;
       }).join('');
 
-      // 1.5 Analytics & Views (All 5 platforms)
       renderAnalytics('all');
 
-      // 2. Ratio 8:2 strip
       const r = d.ratio_8_2;
       document.getElementById('ratioStrip').innerHTML = `
         <div class="ratio-label">Правило <strong>8 к 2</strong>: чистая суть <strong>${r.core_count}</strong> · Ветка 1 (навигация) <strong>${r.branch1_count}</strong> из ${r.total} (${r.branch1_pct}%)</div>
         <span class="badge b-live">${r.status}</span>`;
 
-      // 3. Week 1 Queue
       document.getElementById('queueW1').innerHTML = d.week1.map(item => {
         const toneCls = item.tone === 'amber' ? 'tone-amber' : (item.tone === 'platinum' ? 'tone-platinum' : 'tone-emerald');
         const stCls = item.status_kind === 'published' ? 'b-brass' : (item.status_kind === 'scheduled' ? 'b-dim' : 'b-amber');
@@ -1127,7 +2669,6 @@
           </div>`;
       }).join('');
 
-      // 4. First 9 Reels
       document.getElementById('queueF9').innerHTML = d.first9.map(item => {
         const toneCls = item.tone === 'amber' ? 'tone-amber' : (item.tone === 'platinum' ? 'tone-platinum' : 'tone-emerald');
         const bCls = item.is_branch1 ? 'b-amber' : 'b-dim';
@@ -1150,7 +2691,6 @@
           </div>`;
       }).join('');
 
-      // 5. Demand Pulse
       const dp = d.demand;
       document.getElementById('demandGrid').innerHTML = `
         <div class="d-card">
@@ -1169,7 +2709,6 @@
           <div class="d-lbl">Слушаю @tok_vnutri</div>
         </div>`;
 
-      // 6. 4 Gates
       document.getElementById('gatesList').innerHTML = d.gates.map(g => `
         <div class="gate-row">
           <div class="gate-check ${g.done ? 'done' : ''}">${g.done ? '✓' : ''}</div>
@@ -1178,6 +2717,13 @@
             <div class="gate-sub">${g.sub}</div>
           </div>
         </div>`).join('');
+
+      // Init meditations player UI
+      if (window.innerWidth <= 560) {
+        document.getElementById('medListWrap').classList.add('mobile-collapsed');
+      }
+      updateMedDeckUI();
+      drawWaveFrame(0);
     }
 
     render();
