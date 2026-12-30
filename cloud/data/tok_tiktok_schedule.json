@@ -1,0 +1,115 @@
+{
+  "account": "@denisio_ai (переименование -> @tok_vnutri после 26.01.2027)",
+  "publish_mode": "READY_FOR_STUDIO_UPLOAD",
+  "reason": "TikTok не подключён к слоту ChatPlace (1 из 1 занят @okean.kitovi); готовая очередь уникализированных MP4 + подписи + сид-комменты для загрузки в TikTok Studio с тумблером AI-generated content = ON",
+  "rules": {
+    "no_word_direct": true,
+    "ai_generated_toggle_on": true,
+    "no_em_dashes": true
+  },
+  "unique_dir": "/Users/denisstrebkov/Documents/TOK_Esoteric_Blog/05_Pilot_Demos/TIKTOK_UNIQUE_QUEUE",
+  "slots": [
+    {
+      "id": "tok_tt_w01_mon_manifest",
+      "day": "ПН",
+      "date": "2026-12-28",
+      "title": "Закреп 1 · Когда внутри тихо, слышно главное",
+      "source_master": "W01_MON_MANIFEST_FINAL.mp4",
+      "caption": "Ты не заканчиваешься там, где заканчивается кожа: зачем я создал канал ТОК и как возвращать слышимость души, энергии и своего выбора.\nЧто сейчас ближе: тело, второй слой или город?\n#бытоваяэзотерика #осознанность #состояние #тело #энергия",
+      "seed_comment": "Живые голосовые на 2 минуты и разборы между роликами ждут в бесплатном Telegram: @tok_vnutri. Заходи, если хочется глубже.",
+      "ai_label": true,
+      "status": "PUBLISHED",
+      "tiktok_url": "https://www.tiktok.com/@denisio_ai/video/7724826635182050562"
+    },
+    {
+      "id": "tok_tt_w01_tue_second_layer",
+      "day": "ВТ",
+      "date": "2026-12-29",
+      "title": "Пилот Б · Второй слой №01: Согласие из вежливости",
+      "source_master": "PILOT_B_SECOND_LAYER_DENIS_VOICE_FINAL.mp4",
+      "caption": "Ты уже чувствовал этот узел в груди, когда соглашаешься из вежливости. Просто раньше называл его усталостью.\nБыло такое на этой неделе?\n#бытоваяэзотерика #второйслой #энергиячеловека #телоидуша #осознанность",
+      "seed_comment": "Спокойные голосовые на 1-2 минуты и разборы состояния выкладываю в бесплатном Telegram: @tok_vnutri.",
+      "ai_label": true,
+      "status": "PUBLISHED",
+      "tiktok_url": "https://www.tiktok.com/@denisio_ai/video/7724826865722035478"
+    },
+    {
+      "id": "tok_tt_w01_wed_body",
+      "day": "СР",
+      "date": "2026-12-30",
+      "title": "Ты не ленивый. Тело нажало на тормоз",
+      "source_master": "W01_WED_BODY_FINAL.mp4",
+      "caption": "Ты не ленивый: тело как приёмник энергии просто нажало на тормоз. Один тихий выдох возвращает проводимость.\nСохрани на вечер, когда пропадает сигнал.\n#телоидуша #энергиячеловека #состояние #дыхание #бытоваяэзотерика",
+      "seed_comment": "Вечерние голосовые на выдох и «Погода состояния» ждут в бесплатном Telegram: @tok_vnutri.",
+      "ai_label": true,
+      "status": "SCHEDULED",
+      "time_msk": "19:30",
+      "tiktok_url": "https://www.tiktok.com/@denisio_ai/video/7725079030612921622"
+    },
+    {
+      "id": "tok_tt_w01_thu_dispatch",
+      "day": "ЧТ",
+      "date": "2026-12-31",
+      "title": "Диспетчерская совпадений · Дело №01",
+      "source_master": "W01_THU_DISPATCH_FINAL.mp4",
+      "caption": "Сорвалась встреча в последний момент? Иногда мир закрывает дверь, потому что за ней пожар.\nОт чего тебя так освобождали?\n#совпадения #циклыжизни #бытоваяэзотерика #выбор #осознанность",
+      "seed_comment": "Живые разборы совпадений и сорванных планов выкладываю в бесплатном Telegram: @tok_vnutri.",
+      "ai_label": true,
+      "status": "SCHEDULED",
+      "time_msk": "19:30",
+      "tiktok_url": "https://www.tiktok.com/@denisio_ai/video/7725079381181287702"
+    },
+    {
+      "id": "tok_tt_w01_fri_karma",
+      "day": "ПТ",
+      "date": "2027-01-01",
+      "title": "Почему один и тот же сценарий возвращается снова?",
+      "source_master": "W01_FRI_KARMA_FINAL.mp4",
+      "caption": "Карма, это не наказание сверху, а незакрытый урок души. Сцена повторяется, пока ты не пройдёшь выбор по-другому.\nУзнал свой цикл?\n#карма #душа #циклыжизни #выбор #бытоваяэзотерика",
+      "seed_comment": "Тихий разговор о циклах, душе и выборе между роликами: бесплатный Telegram @tok_vnutri.",
+      "ai_label": true,
+      "status": "SCHEDULED",
+      "time_msk": "19:30",
+      "tiktok_url": "https://www.tiktok.com/@denisio_ai/video/7725079608290249986"
+    },
+    {
+      "id": "tok_tt_w01_sat_cosmology",
+      "day": "СБ",
+      "date": "2027-01-02",
+      "title": "Пилот А · Система Е: 4 уровня человека",
+      "source_master": "PILOT_A_SYSTEM_E_DENIS_VOICE_FINAL.mp4",
+      "caption": "Четыре слоя человека за 20 секунд: физика, энергия, душа и твой выбор. Ты не заканчиваешься на коже.\nНа каком слое сейчас больше всего внимания?\n#мироздание #энергиячеловека #душа #осознанность #бытоваяэзотерика",
+      "seed_comment": "Голосовые заметки на 2 минуты и «Погода состояния» ждут в бесплатном Telegram: @tok_vnutri.",
+      "ai_label": true,
+      "status": "SCHEDULED",
+      "time_msk": "19:30",
+      "tiktok_url": "https://www.tiktok.com/@denisio_ai/video/7724831532069702934"
+    },
+    {
+      "id": "tok_tt_w01_sun_fork",
+      "day": "ВС",
+      "date": "2027-01-03",
+      "title": "Точка развилки · №01: Сообщение в 23:00",
+      "source_master": "W01_SUN_FORK_FINAL.mp4",
+      "caption": "Десять секунд паузы перед ответом в 23:00 меняют всю ветку завтрашнего дня.\nУмеешь ловить эту паузу?\n#точкаразвилки #выбор #осознанность #энергиячеловека #бытоваяэзотерика",
+      "seed_comment": "Спокойные голосовые и заметки без спешки в бесплатном Telegram: @tok_vnutri.",
+      "ai_label": true,
+      "status": "SCHEDULED",
+      "time_msk": "19:30",
+      "tiktok_url": "https://www.tiktok.com/@denisio_ai/video/7725079751886441750"
+    },
+    {
+      "id": "tok_tt_w02_mon_bw_choice",
+      "day": "ПН",
+      "date": "2027-01-04",
+      "title": "Что выбираешь именно ты? (Ч/Б Leica)",
+      "source_master": "W01_BW_CHOICE_FINAL.mp4",
+      "caption": "Если у души есть замысел, что выбираешь именно ты? Разговор о личном выборе и циклах.\nНапиши, что отзывается.\n#душа #выбор #циклыжизни #осознанность #бытоваяэзотерика",
+      "seed_comment": "Живые голосовые на 1-2 минуты ждут в бесплатном Telegram: @tok_vnutri.",
+      "ai_label": true,
+      "status": "SCHEDULED",
+      "time_msk": "19:30",
+      "tiktok_url": "https://www.tiktok.com/@denisio_ai/video/7725079856475770135"
+    }
+  ]
+}

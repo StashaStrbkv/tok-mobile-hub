@@ -1,0 +1,25 @@
+{
+  "updated_at": "2026-12-28",
+  "announcements_4_conducted": 0,
+  "announcements_4_target": 2,
+  "reactions": {
+    "branch_1_compass": 0,
+    "branch_2_wind": 0,
+    "channel_heart": 0
+  },
+  "gates": {
+    "tg_threshold_min": 300,
+    "tg_threshold_target": 500,
+    "web_store_ready": false,
+    "product_qa_passed": false
+  },
+  "manual_overrides": {
+    "ig_followers": null,
+    "ig_posts": 0,
+    "ig_views_7d": null,
+    "vk_members": null,
+    "vk_posts": 1,
+    "tt_followers": null,
+    "tt_videos": 0
+  }
+}
