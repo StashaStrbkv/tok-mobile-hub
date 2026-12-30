@@ -50,6 +50,28 @@
       "published_at_msk": null
     },
     {
+      "id": "tok_loco_01_1jan",
+      "idempotency_key": "tok_loco_01_1jan_20270101",
+      "day": "ПТ",
+      "date": "2027-01-01",
+      "time_msk": "14:00",
+      "title": "Локомотив №01 · Карта желаний и списки 1 января не сбудутся",
+      "format": "Ч/Б Leica × Киото · Кинетика + Живая сякухати",
+      "tone": "kyoto",
+      "hz": "741 Гц",
+      "announce": "Коммент 1 слово + 741 Гц в TG в закрепе",
+      "status": "APPROVED_FOR_PUBLISH",
+      "video_path": "/Users/denisstrebkov/Documents/TOK_Esoteric_Blog/05_Pilot_Demos/HOLIDAY_LOCOMOTIVES_MASTERS/LOCO_01_1JAN_KYOTO_FINAL.mp4",
+      "cover_path": null,
+      "caption": "1 января все дописывают новые цели поверх старой усталости.\n\nНапишите в комментариях одним словом: что одно вы точно не понесёте в новый год?\n\nЕсли внутри сейчас слишком много шума: бесплатная 5-минутная практика тишины «741 Гц · После чужого шума» открыта в Telegram T O K (ссылка в шапке профиля). Сохраните на праздники.\n\n#бытоваяэзотерика #1января #осознанность #состояние #энергиячеловека",
+      "pinned_comment": "Начну первым: спешку. А что одно ты точно не понесёшь в новый год? Напиши 1 слово. А если хочется 5 минут тишины после праздничного шума, бесплатная аудиопрактика «741 Гц» лежит в Telegram T O K (ссылка в шапке профиля).",
+      "is_ai_generated": true,
+      "trial_mode": "off",
+      "publication_id": null,
+      "instagram_url": null,
+      "published_at_msk": null
+    },
+    {
       "id": "tok_w01_wed_body",
       "idempotency_key": "tok_w01_wed_body_20270101",
       "day": "ПТ",

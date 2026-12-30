@@ -335,6 +335,9 @@ def build_payload() -> dict:
 
     ov = pulse.get("manual_overrides", {})
     sched = read_json_cached(HUB_DIR / "tok_publish_schedule.json", "tok_publish_schedule.json", {"slots": []})
+    audit_db = read_json_cached(HUB_DIR / "tok_reels_audit.json", "tok_reels_audit.json", {"summary": {}, "lessons": {}, "postmortem_by_code": {}, "items": {}})
+    audit_items = audit_db.get("items") or {}
+    pm_by_code = audit_db.get("postmortem_by_code") or {}
     slots_raw = sched.get("slots", [])
     published_count = sum(1 for s in slots_raw if s.get("status") == "PUBLISHED")
     approved_count = sum(1 for s in slots_raw if s.get("status") == "APPROVED_FOR_PUBLISH")
@@ -387,6 +390,8 @@ def build_payload() -> dict:
     if today_slot:
         dp_t = str(today_slot.get("date", "")).split("-")
         r_key, r_lbl = classify_role(today_slot)
+        t_idx = next((i for i, x in enumerate(slots_raw) if x.get("id") == today_slot.get("id")), 0)
+        t_aud = audit_items.get(today_slot.get("id") or "")
         today_focus = {
             "is_today": str(today_slot.get("date", "")) == today_iso,
             "date_short": f"{dp_t[2]}.{dp_t[1]}" if len(dp_t) == 3 else str(today_slot.get("date", "")),
@@ -400,6 +405,12 @@ def build_payload() -> dict:
             "role_key": r_key,
             "role_label": r_lbl,
             "cover_missing": not bool(today_slot.get("cover_path")),
+            "slot_idx": t_idx,
+            "audit": {
+                "score": t_aud.get("score"),
+                "verdict": t_aud.get("verdict"),
+                "fixes_count": len(t_aud.get("fixes") or []),
+            } if t_aud else None,
         }
 
     reels_stats = []
@@ -441,6 +452,8 @@ def build_payload() -> dict:
         pub_raw = str(it.get("publishedAt") or "")[:10]
         p_parts = pub_raw.split("-")
         pub_short = f"{p_parts[2]}.{p_parts[1]}" if len(p_parts) == 3 else pub_raw
+        mc = re.search(r"/reel/([A-Za-z0-9_-]+)", it.get("url") or "")
+        pm = pm_by_code.get(mc.group(1)) if mc else None
         reels_stats.append({
             "title": title,
             "date": pub_short,
@@ -452,6 +465,7 @@ def build_payload() -> dict:
             "saves": sv,
             "shares": sh,
             "avg_watch_sec": round(aw, 1),
+            "postmortem": pm,
         })
 
     total_views = max(sum_views, int(ig_summary.get("views") or 0))
@@ -635,7 +649,9 @@ def build_payload() -> dict:
         r_key, r_lbl = classify_role(s)
         cap = s.get("caption") or ""
         hook = cap.strip().splitlines()[0] if cap.strip() else ""
+        s_aud = audit_items.get(s.get("id") or "")
         week1.append({
+            "id": s.get("id", ""),
             "day": s.get("day", ""),
             "date": short_date,
             "title": s.get("title", ""),
@@ -651,6 +667,7 @@ def build_payload() -> dict:
             "caption": cap,
             "pinned_comment": s.get("pinned_comment") or "",
             "cover_missing": not bool(s.get("cover_path")),
+            "audit": s_aud,
         })
 
     first9 = [
@@ -719,6 +736,8 @@ def build_payload() -> dict:
             "gate1_eta_days": gate1_eta_days,
             "funnel_cr": funnel_cr,
             "diagnosis": diag,
+            "lessons": audit_db.get("lessons") or {},
+            "audit_summary": audit_db.get("summary") or {},
             "profile_views": profile_views,
             "link_taps": link_taps,
             "reels": reels_stats,
@@ -855,7 +874,7 @@ def render_and_publish(push: bool = True) -> None:
     cloud_data.mkdir(parents=True, exist_ok=True)
     (cloud_dir / "tok_hub_template.html").write_text(tpl, encoding="utf-8")
     shutil.copy2(pathlib.Path(__file__).resolve(), cloud_dir / "update_tok_hub.py")
-    for jf in ["tok_publish_schedule.json", "tok_vk_schedule.json", "tok_tiktok_schedule.json", "tok_demand_pulse.json", "tok_metrics_history.json"]:
+    for jf in ["tok_publish_schedule.json", "tok_vk_schedule.json", "tok_tiktok_schedule.json", "tok_demand_pulse.json", "tok_metrics_history.json", "tok_reels_audit.json"]:
         src_j = HUB_DIR / jf
         if src_j.exists():
             shutil.copy2(src_j, cloud_data / jf)

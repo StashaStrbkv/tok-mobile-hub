@@ -628,7 +628,48 @@
 
     .diag-main { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
     .diag-lbl { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); white-space: nowrap; }
+    .diag-right { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .diag-hint { font-family: var(--f-mono); font-size: 10px; color: var(--dim); white-space: nowrap; }
+    .diag-audit-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 9px; border-radius: var(--r-pill);
+      border: 1px solid var(--border); background: var(--card);
+      font-family: var(--f-mono); font-size: 10.5px; color: var(--text-soft);
+      cursor: pointer; transition: border-color 0.16s ease; white-space: nowrap;
+    }
+    .diag-audit-pill:hover { border-color: var(--brass); color: var(--brass); }
+
+    /* Pre-Flight Audit Box inside Rhythm Slot Accordion */
+    .pf-box {
+      background: var(--bg-deep); border: 1px solid var(--border); border-radius: var(--r-inner);
+      padding: 12px 14px; margin-bottom: 10px;
+    }
+    .pf-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .pf-score-grp { display: inline-flex; align-items: center; gap: 8px; }
+    .pf-score { font-family: var(--f-mono); font-size: 15px; font-weight: 600; color: var(--brass); font-variant-numeric: tabular-nums; }
+    .pf-tel { font-family: var(--f-mono); font-size: 10.5px; color: var(--muted); margin-bottom: 9px; font-variant-numeric: tabular-nums; }
+    .pf-plat-note { font-size: 11.5px; color: var(--text-soft); padding: 6px 9px; background: var(--surface-subtle); border-left: 2px solid var(--brass); margin-bottom: 9px; }
+    .pf-fix-list { display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; }
+    .pf-fix-row { display: flex; align-items: flex-start; gap: 8px; font-size: 11.5px; color: var(--text-soft); cursor: pointer; }
+    .pf-fix-row.done { opacity: 0.45; text-decoration: line-through; }
+    .pf-tc { font-family: var(--f-mono); font-size: 10px; color: var(--brass); flex-shrink: 0; margin-top: 1px; }
+    .pf-editorial { font-size: 11.5px; color: var(--muted); border-top: 1px solid var(--line-soft); padding-top: 7px; margin-top: 6px; }
+    .q-score-pill { font-family: var(--f-mono); font-size: 11px; color: var(--brass); display: inline-flex; align-items: center; gap: 5px; margin-right: 6px; }
+
+    /* Living Lessons Ledger (Top of Stats View) */
+    .lessons-ledger {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      background: var(--bg-deep); border: 1px solid var(--border); border-radius: var(--r-inner);
+      margin-bottom: 16px; overflow: hidden;
+    }
+    .ll-col { padding: 12px 15px; border-right: 1px solid var(--line-soft); }
+    .ll-col:last-child { border-right: none; }
+    .ll-head { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .ll-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--line-soft); font-size: 12px; }
+    .ll-row:last-child { border-bottom: none; }
+    .ll-rule { color: var(--text-soft); }
+    .ll-imp { font-family: var(--f-mono); font-size: 10.5px; color: var(--brass); white-space: nowrap; }
+    .pm-box { margin-top: 8px; padding: 8px 11px; background: var(--surface-subtle); border-left: 2px solid var(--brass); font-size: 11.5px; color: var(--text-soft); grid-column: 1 / -1; }
 
     .mini-bar {
       width: 100%;
@@ -1291,6 +1332,9 @@
       .ritual-title { white-space: normal; }
       .ritual-actions { grid-column: 2; padding-top: 4px; }
       .diag-hint { display: none; }
+      .lessons-ledger { grid-template-columns: 1fr; }
+      .ll-col { border-right: none; border-bottom: 1px solid var(--line-soft); }
+      .ll-col:last-child { border-bottom: none; }
       .q-details { padding-left: 12px; }
     }
 
@@ -1485,6 +1529,7 @@
           </div>
         </div>
         <div class="kpi-grid" id="kpiGrid"></div>
+        <div id="lessonsLedger"></div>
         <div id="reelsStatsList"></div>
       </div>
     </section>
@@ -1690,7 +1735,7 @@
         ? (tf.is_today ? tf.title : `${tf.date_short}: ${tf.title}`)
         : 'Выход Reels в @tok.vnutri';
       const reelMetaTags = tf
-        ? `${tf.hz ? `<span class="ritual-tag">${tf.hz}</span>` : ''}${tf.role_label ? `<span class="ritual-tag">${tf.role_label}</span>` : ''}`
+        ? `${tf.hz ? `<span class="ritual-tag">${tf.hz}</span>` : ''}${tf.role_label ? `<span class="ritual-tag">${tf.role_label}</span>` : ''}${tf.audit && tf.audit.score ? `<span class="ritual-tag">${tf.audit.score} ${tf.audit.verdict}</span>` : ''}`
         : '';
       const reelSub = tf && tf.pinned_comment
         ? `${reelMetaTags}<span>Закрепить сид в первые 5 мин</span>`
@@ -2104,6 +2149,7 @@
       document.getElementById('anTitleSpan').textContent = titleMap[key] || 'Все 5 площадок';
 
       if (key === 'all') {
+        renderLessonsLedger(true);
         kpi.innerHTML = `
           <div class="kpi-card accent"><div class="kpi-lbl">Просмотры IG + TG</div><div class="kpi-val">${an.all_views || 0}</div><div class="kpi-sub">Публикаций: ${an.all_posts || 0}</div></div>
           <div class="kpi-card"><div class="kpi-lbl">База Telegram</div><div class="kpi-val">${an.tg_members || 0}</div><div class="kpi-sub">Охват IG: ${an.total_reach || 0} акк.</div></div>
@@ -2118,21 +2164,25 @@
 
       if (key === 'ig') {
         const reels = an.reels || [];
+        renderLessonsLedger(true);
         kpi.innerHTML = `
           <div class="kpi-card accent"><div class="kpi-lbl">Просмотры IG</div><div class="kpi-val">${an.total_views || 0}</div><div class="kpi-sub">Охват: ${an.total_reach || 0} акк.</div></div>
           <div class="kpi-card"><div class="kpi-lbl">Ср. удержание</div><div class="kpi-val">${an.avg_watch_sec ? an.avg_watch_sec + 'с' : '—'}</div><div class="kpi-sub">Всего: ${an.total_watch_min || 0} мин</div></div>
-          <div class="kpi-card"><div class="kpi-lbl">Save + Share Rate</div><div class="kpi-val">${an.save_share_rate || 0}%</div><div class="kpi-sub">🔖 ${an.saves || 0} · ↗ ${an.shares || 0}</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Save + Share Rate</div><div class="kpi-val">${an.save_share_rate || 0}%</div><div class="kpi-sub">сохр. ${an.saves || 0} · реп. ${an.shares || 0}</div></div>
           <div class="kpi-card"><div class="kpi-lbl">Профиль · Ссылка</div><div class="kpi-val">${an.profile_views || 0} · ${an.link_taps || 0}</div><div class="kpi-sub">♡ ${an.likes || 0} · 💬 ${an.comments || 0}</div></div>`;
         list.innerHTML = reels.length
           ? reels.map((r) => {
               const outBadge = r.outlier_x
                 ? `<span class="badge ${r.outlier_x >= 1.5 ? 'b-live' : (r.outlier_x <= 0.6 ? 'b-amber' : 'b-dim')}">×${r.outlier_x}</span>`
                 : '';
-              return `<div class="r-row"><div class="r-date">${r.date}</div><div style="min-width:0;"><a class="r-title" href="${r.url}" target="_blank" rel="noopener">${r.title}</a><div class="r-sub">Охват ${r.reach} · удержание ${r.avg_watch_sec}с · SSR ${r.ssr || 0}%</div></div><div class="r-bar-wrap"><div class="r-bar"><div class="r-bar-fill" style="width:${r.bar_pct}%"></div></div><div class="r-views">${r.views}</div></div><div class="r-metrics">${outBadge}<span>♡ ${r.likes}</span><span>💬 ${r.comments}</span><span>сохр. ${r.saves}</span><span>↗ ${r.shares}</span></div></div>`;
+              const pm = r.postmortem;
+              const pmHtml = pm ? `<div class="pm-box"><strong>Post-Mortem · ${pm.diag_label}:</strong> ${pm.lesson}</div>` : '';
+              return `<div class="r-row"><div class="r-date">${r.date}</div><div style="min-width:0;"><a class="r-title" href="${r.url}" target="_blank" rel="noopener">${r.title}</a><div class="r-sub">Охват ${r.reach} · удержание ${r.avg_watch_sec}с · SSR ${r.ssr || 0}%</div></div><div class="r-bar-wrap"><div class="r-bar"><div class="r-bar-fill" style="width:${r.bar_pct}%"></div></div><div class="r-views">${r.views}</div></div><div class="r-metrics">${outBadge}<span>♡ ${r.likes}</span><span>💬 ${r.comments}</span><span>сохр. ${r.saves}</span><span>↗ ${r.shares}</span></div>${pmHtml}</div>`;
             }).join('')
           : '<div class="r-empty">ChatPlace собирает статистику по @tok.vnutri: ролики появятся здесь автоматически.</div>';
         return;
       }
+      renderLessonsLedger(key === 'all');
 
       if (key === 'tg') {
         const tg = an.tg || {}, items = tg.items || [];
@@ -2226,12 +2276,17 @@
           <div class="lever-sub">До ${an.buffer_until || '—'} · 8:2 в норме</div>
         </div>`;
 
-      // 1.5 Auto-Diagnosis 1-line Strip
+      // 1.5 Auto-Diagnosis 1-line Strip + Pre-Flight Release Readiness Pill
       const diag = an.diagnosis || { kind: 'dim', label: 'Фокус', text: 'Ритм 19:00 МСК и 4 комментария в 18:00' };
       const diagDot = diag.kind === 'green' ? 'sig-green' : (diag.kind === 'amber' ? 'sig-amber' : 'sig-dim');
+      const tfAud = (d.today_focus && d.today_focus.audit) ? d.today_focus.audit : null;
+      const audDot = tfAud ? (tfAud.verdict === 'GO' ? 'sig-green' : 'sig-amber') : 'sig-dim';
+      const audPill = tfAud
+        ? `<button type="button" class="diag-audit-pill" onclick="jumpToSlotAudit(${d.today_focus.slot_idx || 0})"><span class="sig-dot ${audDot}"></span>Релиз ${d.today_focus.time_msk} · ${tfAud.score} ${tfAud.verdict}</button>`
+        : '';
       document.getElementById('diagStrip').innerHTML = `
         <div class="diag-main"><span class="sig-dot ${diagDot}"></span><span class="diag-lbl">${diag.label}</span><span>${diag.text}</span></div>
-        <div class="diag-hint">1-4 разделы · Space звук · H стиль</div>`;
+        <div class="diag-right">${audPill}<span class="diag-hint">1-4 разделы · Space звук · H стиль</span></div>`;
 
       // 2. Daily Rituals
       renderRituals();
@@ -2295,7 +2350,77 @@
       drawAllWaves(0);
     }
 
+    function renderLessonsLedger(show) {
+      const box = document.getElementById('lessonsLedger');
+      if (!box) return;
+      const les = (HUB_DATA.analytics && HUB_DATA.analytics.lessons) || {};
+      const wins = les.wins || [], traps = les.traps || [];
+      if (!show || (!wins.length && !traps.length)) { box.innerHTML = ''; return; }
+      box.innerHTML = `
+        <div class="lessons-ledger">
+          <div class="ll-col">
+            <div class="ll-head"><span class="sig-dot sig-green"></span>Живой журнал · Работает</div>
+            ${wins.map((w) => `<div class="ll-row"><span class="ll-rule">${w.rule}</span><span class="ll-imp">${w.impact}</span></div>`).join('')}
+          </div>
+          <div class="ll-col">
+            <div class="ll-head"><span class="sig-dot sig-amber"></span>Живой журнал · Тормозит</div>
+            ${traps.map((t) => `<div class="ll-row"><span class="ll-rule">${t.rule}</span><span class="ll-imp">${t.impact}</span></div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function jumpToSlotAudit(slotIdx) {
+      openView('rhythm');
+      renderQueueW1('all');
+      setTimeout(() => {
+        const el = document.getElementById('qWrap-' + slotIdx);
+        if (el) { el.classList.add('open'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      }, 60);
+    }
+
+    function getPreFlightChecks(slotId) {
+      try { return JSON.parse(localStorage.getItem('tok_pf_' + slotId) || '{}'); } catch (e) { return {}; }
+    }
+
+    function togglePreFlightFix(slotId, fixId, roleFilter) {
+      const st = getPreFlightChecks(slotId);
+      st[fixId] = !st[fixId];
+      try { localStorage.setItem('tok_pf_' + slotId, JSON.stringify(st)); } catch (e) {}
+      const openIdx = Array.from(document.querySelectorAll('#queueW1 .q-wrap')).findIndex((el) => el.classList.contains('open'));
+      renderQueueW1(roleFilter || 'all');
+      if (openIdx >= 0) {
+        const el = document.getElementById('qWrap-' + openIdx);
+        if (el) el.classList.add('open');
+      }
+    }
+
+    window._pfPlatMap = {};
+    function switchPfPlat(slotIdx, platKey) {
+      window._pfPlatMap[slotIdx] = platKey;
+      const it = (window._currentQueueList || [])[slotIdx];
+      if (!it || !it.audit || !it.audit.platforms) return;
+      const pInfo = it.audit.platforms[platKey] || { note: '' };
+      const noteEl = document.getElementById(`pfNote-${slotIdx}`);
+      if (noteEl) noteEl.textContent = pInfo.note || '';
+      document.querySelectorAll(`[data-pf-slot="${slotIdx}"]`).forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-pf-plat') === platKey);
+      });
+    }
+
+    function copySlotBrief(idx, btn) {
+      const it = (window._currentQueueList || [])[idx];
+      if (!it || !it.audit) return;
+      const a = it.audit;
+      const lines = [
+        `ТЗ на правку ролика: ${it.title} (${it.date})`,
+        `Оценка Pre-Flight: ${a.score}/10 (${a.verdict}) | ${(a.telemetry || []).join(' · ')}`,
+        ...(a.fixes || []).map((f) => `- [${f.tc}] ${f.text}`),
+      ];
+      copyTextValue(lines.join('\n'), btn);
+    }
+
     function renderQueueW1(roleFilter) {
+      window._curRoleFilter = roleFilter;
       const all = HUB_DATA.week1 || [];
       const cReach = all.filter((x) => x.role_key === 'reach').length;
       const cTg = all.filter((x) => x.role_key === 'tg').length;
@@ -2316,6 +2441,44 @@
         const covFlag = item.cover_missing ? '<span class="badge b-amber">Нет обложки</span>' : '';
         const escCap = (item.caption || '').replace(/</g, '&lt;');
         const escSeed = (item.pinned_comment || '').replace(/</g, '&lt;');
+
+        const a = item.audit;
+        const pfSt = a ? getPreFlightChecks(item.id || String(idx)) : {};
+        const openFixes = a ? (a.fixes || []).filter((f) => !pfSt[f.id]) : [];
+        const effVerdict = a ? (openFixes.length === 0 ? 'GO' : a.verdict) : null;
+        const scoreHtml = a
+          ? `<span class="q-score-pill"><span class="sig-dot ${effVerdict === 'GO' ? 'sig-green' : 'sig-amber'}"></span>${a.score}</span>`
+          : '';
+
+        let pfHtml = '';
+        if (a) {
+          const curPlat = window._pfPlatMap[idx] || 'ig';
+          const plats = a.platforms || {};
+          const platBtns = ['ig', 'tt', 'vk', 'yt'].map((pk) => {
+            const pOk = plats[pk] ? plats[pk].ok : true;
+            return `<button type="button" class="tab-btn ${curPlat === pk ? 'active' : ''}" data-pf-slot="${idx}" data-pf-plat="${pk}" onclick="event.stopPropagation();switchPfPlat(${idx},'${pk}')"><span class="sig-dot ${pOk ? 'sig-green' : 'sig-amber'}" style="display:inline-block;margin-right:4px;"></span>${pk.toUpperCase()}</button>`;
+          }).join('');
+          const fixesHtml = (a.fixes || []).length
+            ? `<div class="pf-fix-list">${a.fixes.map((f) => {
+                const done = !!pfSt[f.id];
+                return `<div class="pf-fix-row ${done ? 'done' : ''}" onclick="event.stopPropagation();togglePreFlightFix('${item.id || idx}','${f.id}','${roleFilter}')"><span class="ritual-chk" style="width:15px;height:15px;font-size:10px;">${done ? '✓' : ''}</span><span class="pf-tc">${f.tc}</span><span>${f.text}</span></div>`;
+              }).join('')}</div>`
+            : '<div class="pf-tel" style="color:var(--sage);">0 критичных ошибок до выхода</div>';
+          const ed = a.editorial || {};
+          const edNote = ed.hook_note ? `<div class="pf-editorial"><strong>Хук 0-3с:</strong> ${ed.hook_note}${ed.arc_note ? ' · ' + ed.arc_note : ''}</div>` : '';
+          pfHtml = `
+            <div class="pf-box" onclick="event.stopPropagation()">
+              <div class="pf-head">
+                <div class="pf-score-grp"><span class="pf-score">${a.score} / 10</span><span class="badge ${effVerdict === 'GO' ? 'b-live' : 'b-amber'}">${effVerdict}</span></div>
+                <div class="tabs">${platBtns}</div>
+              </div>
+              <div class="pf-tel">${(a.telemetry || []).join(' · ')}</div>
+              <div class="pf-plat-note" id="pfNote-${idx}">${(plats[curPlat] && plats[curPlat].note) || ''}</div>
+              ${fixesHtml}
+              ${edNote}
+            </div>`;
+        }
+
         return `
           <div class="q-wrap" id="qWrap-${idx}">
             <div class="q-item ${item.status_kind === 'published' ? 'published' : ''}" onclick="toggleQueueAcc(${idx})">
@@ -2328,14 +2491,16 @@
                   ${covFlag}
                 </div>
               </div>
-              <div><span class="badge ${stCls}">${item.status_label}</span></div>
+              <div style="display:flex;align-items:center;">${scoreHtml}<span class="badge ${stCls}">${item.status_label}</span></div>
             </div>
             <div class="q-details">
+              ${pfHtml}
               ${escCap ? `<div class="q-det-cap">${escCap}</div>` : '<div class="q-det-cap">Текст подписи не заполнен</div>'}
               ${escSeed ? `<div class="q-det-seed"><strong>Сид:</strong> ${escSeed}</div>` : ''}
               <div class="q-det-actions">
                 ${item.caption ? `<button type="button" class="micro-btn" onclick="event.stopPropagation();copyQueueField(${idx},'caption',this)">Копировать текст</button>` : ''}
                 ${item.pinned_comment ? `<button type="button" class="micro-btn" onclick="event.stopPropagation();copyQueueField(${idx},'pinned_comment',this)">Копировать сид</button>` : ''}
+                ${a && (a.fixes || []).length ? `<button type="button" class="micro-btn" onclick="event.stopPropagation();copySlotBrief(${idx},this)">ТЗ на правку</button>` : ''}
               </div>
             </div>
           </div>`;
