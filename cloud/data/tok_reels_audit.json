@@ -1,1 +1,561 @@
-{"schema_version": 1, "updated_msk": "31.12.2026 · 10:38 МСК", "summary": {"total_slots": 12, "go": 9, "fix": 3, "hold": 0, "avg_score": 10.0}, "lessons": {"wins": [{"rule": "Старт голоса <0.3с + звук -16.6 LUFS", "impact": "стандарт ТОК", "sample": "Pre-Flight"}, {"rule": "Ролики 18-24с с чётким поворотом", "impact": "цель >14с", "sample": "База ТОК"}, {"rule": "1 сильное действие CTA (сид или репост)", "impact": "цель >3.5% SSR", "sample": "IG 2026"}], "traps": [{"rule": "Тишина >0.8с на старте (0.0-1.5с)", "impact": "риск Skip >45%", "sample": "Pre-Flight"}, {"rule": "Отсутствие обложки 9:16 в сетке IG", "impact": "слабый вход в профиль", "sample": "Очередь"}, {"rule": "Слово «Директ» в TT или t.me/ в VK", "impact": "тормоз охватов", "sample": "Комплаенс"}]}, "postmortem_by_code": {"DhkWS6kBkwm": {"status": "WAITING_DATA", "diag_code": "WAIT", "diag_label": "Сбор данных (<50 показов)", "lesson": "Ролик набирает первичную выборку: диагноз откроется после 50 просмотров."}}, "items": {"tok_w01_mon_manifest": {"slot_id": "tok_w01_mon_manifest", "title": "Закреп 1 · Когда внутри тихо, слышно главное (Манифест)", "content_sha256": "34915d69654646f0c66cf43e", "audited_at_msk": "31.12.2026 · 10:37 МСК", "score": 10.0, "verdict": "FIX", "tech_score": 10.0, "telemetry": ["37.9с", "-16.7 LUFS", "TP -2.9", "старт +0.52с", "обложка OK"], "fixes": [], "platforms": {"ig": {"ok": true, "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"}, "tt": {"ok": true, "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"}, "vk": {"ok": false, "note": "VK: убрать t.me/ и упоминание TG"}, "yt": {"ok": true, "note": "Готово: <=59с · поисковый заголовок · чистый финал"}}, "editorial": {"status": "SKIPPED", "hook_note": "", "first_line_spoken": "", "arc_note": "", "forecast": {}}}, "tok_w01_tue_second_layer": {"slot_id": "tok_w01_tue_second_layer", "title": "Пилот Б · Второй слой №01: Согласие из вежливости", "content_sha256": "857faf357ec8b2ce8ed35d17", "audited_at_msk": "31.12.2026 · 10:37 МСК", "score": 10.0, "verdict": "GO", "tech_score": 10.0, "telemetry": ["18.9с", "-16.4 LUFS", "TP -1.9", "старт +0.49с", "обложка OK"], "fixes": [], "platforms": {"ig": {"ok": true, "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"}, "tt": {"ok": true, "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"}, "vk": {"ok": true, "note": "Готово: нативно для VK · 0 ссылок наружу"}, "yt": {"ok": true, "note": "Готово: <=59с · поисковый заголовок · чистый финал"}}, "editorial": {"status": "SKIPPED", "hook_note": "", "first_line_spoken": "", "arc_note": "", "forecast": {}}}, "tok_loco_01_1jan": {"slot_id": "tok_loco_01_1jan", "title": "Локомотив №01 · Карта желаний и списки 1 января не сбудутся", "content_sha256": "80811374557068c8ea661282", "audited_at_msk": "31.12.2026 · 10:37 МСК", "score": 10.0, "verdict": "FIX", "tech_score": 10.0, "telemetry": ["30.5с", "-17.3 LUFS", "TP -2.0", "старт 0.0с", "обложка OK"], "fixes": [], "platforms": {"ig": {"ok": true, "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"}, "tt": {"ok": true, "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"}, "vk": {"ok": false, "note": "VK: убрать t.me/ и упоминание TG"}, "yt": {"ok": true, "note": "Готово: <=59с · поисковый заголовок · чистый финал"}}, "editorial": {"status": "SKIPPED", "hook_note": "", "first_line_spoken": "", "arc_note": "", "forecast": {}}}, "tok_w01_wed_body": {"slot_id": "tok_w01_wed_body", "title": "Ты не ленивый. Тело нажало на тормоз", "content_sha256": "ff18ebf3c3f6a2c327f0be35", "audited_at_msk": "31.12.2026 · 10:38 МСК", "score": 10.0, "verdict": "GO", "tech_score": 10.0, "telemetry": ["43.4с", "-16.7 LUFS", "TP -2.7", "старт +0.52с", "обложка OK"], "fixes": [], "platforms": {"ig": {"ok": true, "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"}, "tt": {"ok": true, "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"}, "vk": {"ok": true, "note": "Готово: нативно для VK · 0 ссылок наружу"}, "yt": {"ok": true, "note": "Готово: <=59с · поисковый заголовок · чистый финал"}}, "editorial": {"status": "SKIPPED", "hook_note": "", "first_line_spoken": "", "arc_note": "", "forecast": {}}}, "tok_w01_thu_dispatch": {"slot_id": "tok_w01_thu_dispatch", "title": "Диспетчерская совпадений · Дело №01: Сорванная сделка", "content_sha256": "fd35acd82e1733292346f362", "audited_at_msk": "31.12.2026 · 10:38 МСК", "score": 10.0, "verdict": "GO", "tech_score": 10.0, "telemetry": ["26.2с", "-16.7 LUFS", "TP -2.5", "старт 0.0с", "обложка OK"], "fixes": [], "platforms": {"ig": {"ok": true, "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"}, "tt": {"ok": true, "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"}, "vk": {"ok": true, "note": "Готово: нативно для VK · 0 ссылок наружу"}, "yt": {"ok": true, "note": "Готово: <=59с · поисковый заголовок · чистый финал"}}, "editorial": {"status": "SKIPPED", "hook_note": "", "first_line_spoken": "", "arc_note": "", "forecast": {}}}, "tok_w01_fri_karma": {"slot_id": "tok_w01_fri_karma", "title": "Почему один и тот же сценарий возвращается снова?", "content_sha256": "382a40c95af38163e50d73f8", "audited_at_msk": "31.12.2026 · 10:38 МСК", "score": 10.0, "verdict": "GO", "tech_score": 10.0, "telemetry": ["39.8с", "-16.7 LUFS", "TP -2.8", "старт 0.0с", "обложка OK"], "fixes": [], "platforms": {"ig": {"ok": true, "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"}, "tt": {"ok": true, "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"}, "vk": {"ok": true, "note": "Готово: нативно для VK · 0 ссылок наружу"}, "yt": {"ok": true, "note": "Готово: <=59с · поисковый заголовок · чистый финал"}}, "editorial": {"status": "SKIPPED", "hook_note": "", "first_line_spoken": "", "arc_note": "", "forecast": {}}}, "tok_w01_sat_cosmology": {"slot_id": "tok_w01_sat_cosmology", "title": "Пилот А · Система Е: 4 уровня человека (v2)", "content_sha256": "7c7ae077ad6afddebf8f44d2", "audited_at_msk": "31.12.2026 · 10:38 МСК", "score": 10.0, "verdict": "GO", "tech_score": 10.0, "telemetry": ["21.0с", "-16.7 LUFS", "TP -2.6", "старт +0.38с", "обложка OK"], "fixes": [], "platforms": {"ig": {"ok": true, "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"}, "tt": {"ok": true, "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"}, "vk": {"ok": true, "note": "Готово: нативно для VK · 0 ссылок наружу"}, "yt": {"ok": true, "note": "Готово: <=59с · поисковый заголовок · чистый финал"}}, "editorial": {"status": "SKIPPED", "hook_note": "", "first_line_spoken": "", "arc_note": "", "forecast": {}}}, "tok_loco_03_durov": {"slot_id": "tok_loco_03_durov", "title": "Локомотив №03 · Дуров: почему Telegram вырос не в Лондоне, а в Дубае", "content_sha256": "7e7b5fde640e71cbe541d6e8", "audited_at_msk": "31.12.2026 · 10:38 МСК", "score": 10.0, "verdict": "GO", "tech_score": 10.0, "telemetry": ["36.6с", "-16.9 LUFS", "TP -2.9", "старт 0.0с", "обложка OK"], "fixes": [], "platforms": {"ig": {"ok": true, "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"}, "tt": {"ok": true, "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"}, "vk": {"ok": true, "note": "Готово: нативно для VK · 0 ссылок наружу"}, "yt": {"ok": true, "note": "Готово: <=59с · поисковый заголовок · чистый финал"}}, "editorial": {"status": "SKIPPED", "hook_note": "", "first_line_spoken": "", "arc_note": "", "forecast": {}}}, "tok_w01_sun_fork": {"slot_id": "tok_w01_sun_fork", "title": "Точка развилки · №01: Сообщение в 23:00", "content_sha256": "135aa849f892e87cf56855d1", "audited_at_msk": "31.12.2026 · 10:38 МСК", "score": 10.0, "verdict": "GO", "tech_score": 10.0, "telemetry": ["36.7с", "-16.7 LUFS", "TP -2.4", "старт 0.0с", "обложка OK"], "fixes": [], "platforms": {"ig": {"ok": true, "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"}, "tt": {"ok": true, "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"}, "vk": {"ok": true, "note": "Готово: нативно для VK · 0 ссылок наружу"}, "yt": {"ok": true, "note": "Готово: <=59с · поисковый заголовок · чистый финал"}}, "editorial": {"status": "SKIPPED", "hook_note": "", "first_line_spoken": "", "arc_note": "", "forecast": {}}}, "tok_w02_mon_bw_choice": {"slot_id": "tok_w02_mon_bw_choice", "title": "Старт Недели 2 · Что выбираешь именно ты? (Ч/Б Leica)", "content_sha256": "5848aec278e57652572bc14c", "audited_at_msk": "31.12.2026 · 10:38 МСК", "score": 10.0, "verdict": "GO", "tech_score": 10.0, "telemetry": ["39.5с", "-16.8 LUFS", "TP -2.5", "старт 0.0с", "обложка OK"], "fixes": [], "platforms": {"ig": {"ok": true, "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"}, "tt": {"ok": true, "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"}, "vk": {"ok": true, "note": "Готово: нативно для VK · 0 ссылок наружу"}, "yt": {"ok": true, "note": "Готово: <=59с · поисковый заголовок · чистый финал"}}, "editorial": {"status": "SKIPPED", "hook_note": "", "first_line_spoken": "", "arc_note": "", "forecast": {}}}, "tok_w02_q01_pora_uhodit": {"slot_id": "tok_w02_q01_pora_uhodit", "title": "Неделя 2 · Вопрос №01: Пора уходить, но тяну", "content_sha256": "a5970c73957fe26bdd37ad96", "audited_at_msk": "31.12.2026 · 10:38 МСК", "score": 10.0, "verdict": "FIX", "tech_score": 10.0, "telemetry": ["59.9с", "-16.6 LUFS", "TP -2.1", "старт 0.0с", "обложка OK"], "fixes": [], "platforms": {"ig": {"ok": true, "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"}, "tt": {"ok": false, "note": "TT: добавить сид-комментарий"}, "vk": {"ok": true, "note": "Готово: нативно для VK · 0 ссылок наружу"}, "yt": {"ok": true, "note": "Готово: <=59с · поисковый заголовок · чистый финал"}}, "editorial": {"status": "SKIPPED", "hook_note": "", "first_line_spoken": "", "arc_note": "", "forecast": {}}}, "tok_loco_02_moscow": {"slot_id": "tok_loco_02_moscow", "title": "Локомотив №02 · Почему Москва одних поднимает, а других ломает", "content_sha256": "a35d6503825b5b52f1361dba", "audited_at_msk": "31.12.2026 · 10:38 МСК", "score": 10.0, "verdict": "GO", "tech_score": 10.0, "telemetry": ["33.5с", "-16.7 LUFS", "TP -2.0", "старт 0.0с", "обложка OK"], "fixes": [], "platforms": {"ig": {"ok": true, "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"}, "tt": {"ok": true, "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"}, "vk": {"ok": true, "note": "Готово: нативно для VK · 0 ссылок наружу"}, "yt": {"ok": true, "note": "Готово: <=59с · поисковый заголовок · чистый финал"}}, "editorial": {"status": "SKIPPED", "hook_note": "", "first_line_spoken": "", "arc_note": "", "forecast": {}}}}}
+{
+  "schema_version": 1,
+  "updated_msk": "31.12.2026 · 10:38 МСК",
+  "summary": {
+    "total_slots": 12,
+    "go": 9,
+    "fix": 3,
+    "hold": 0,
+    "avg_score": 10.0
+  },
+  "lessons": {
+    "wins": [
+      {
+        "rule": "Старт голоса <0.3с + звук -16.6 LUFS",
+        "impact": "стандарт ТОК",
+        "sample": "Pre-Flight"
+      },
+      {
+        "rule": "Ролики 18-24с с чётким поворотом",
+        "impact": "цель >14с",
+        "sample": "База ТОК"
+      },
+      {
+        "rule": "1 сильное действие CTA (сид или репост)",
+        "impact": "цель >3.5% SSR",
+        "sample": "IG 2026"
+      }
+    ],
+    "traps": [
+      {
+        "rule": "Тишина >0.8с на старте (0.0-1.5с)",
+        "impact": "риск Skip >45%",
+        "sample": "Pre-Flight"
+      },
+      {
+        "rule": "Отсутствие обложки 9:16 в сетке IG",
+        "impact": "слабый вход в профиль",
+        "sample": "Очередь"
+      },
+      {
+        "rule": "Слово «Директ» в TT или t.me/ в VK",
+        "impact": "тормоз охватов",
+        "sample": "Комплаенс"
+      }
+    ]
+  },
+  "postmortem_by_code": {
+    "DhkWS6kBkwm": {
+      "status": "WAITING_DATA",
+      "diag_code": "WAIT",
+      "diag_label": "Сбор данных (<50 показов)",
+      "lesson": "Ролик набирает первичную выборку: диагноз откроется после 50 просмотров."
+    }
+  },
+  "items": {
+    "tok_w01_mon_manifest": {
+      "slot_id": "tok_w01_mon_manifest",
+      "title": "Закреп 1 · Когда внутри тихо, слышно главное (Манифест)",
+      "content_sha256": "34915d69654646f0c66cf43e",
+      "audited_at_msk": "31.12.2026 · 10:37 МСК",
+      "score": 10.0,
+      "verdict": "FIX",
+      "tech_score": 10.0,
+      "telemetry": [
+        "37.9с",
+        "-16.7 LUFS",
+        "TP -2.9",
+        "старт +0.52с",
+        "обложка OK"
+      ],
+      "fixes": [],
+      "platforms": {
+        "ig": {
+          "ok": true,
+          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+        },
+        "tt": {
+          "ok": true,
+          "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"
+        },
+        "vk": {
+          "ok": false,
+          "note": "VK: убрать t.me/ и упоминание TG"
+        },
+        "yt": {
+          "ok": true,
+          "note": "Готово: <=59с · поисковый заголовок · чистый финал"
+        }
+      },
+      "editorial": {
+        "status": "SKIPPED",
+        "hook_note": "",
+        "first_line_spoken": "",
+        "arc_note": "",
+        "forecast": {}
+      }
+    },
+    "tok_w01_tue_second_layer": {
+      "slot_id": "tok_w01_tue_second_layer",
+      "title": "Пилот Б · Второй слой №01: Согласие из вежливости",
+      "content_sha256": "857faf357ec8b2ce8ed35d17",
+      "audited_at_msk": "31.12.2026 · 10:37 МСК",
+      "score": 10.0,
+      "verdict": "GO",
+      "tech_score": 10.0,
+      "telemetry": [
+        "18.9с",
+        "-16.4 LUFS",
+        "TP -1.9",
+        "старт +0.49с",
+        "обложка OK"
+      ],
+      "fixes": [],
+      "platforms": {
+        "ig": {
+          "ok": true,
+          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+        },
+        "tt": {
+          "ok": true,
+          "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"
+        },
+        "vk": {
+          "ok": true,
+          "note": "Готово: нативно для VK · 0 ссылок наружу"
+        },
+        "yt": {
+          "ok": true,
+          "note": "Готово: <=59с · поисковый заголовок · чистый финал"
+        }
+      },
+      "editorial": {
+        "status": "SKIPPED",
+        "hook_note": "",
+        "first_line_spoken": "",
+        "arc_note": "",
+        "forecast": {}
+      }
+    },
+    "tok_loco_01_1jan": {
+      "slot_id": "tok_loco_01_1jan",
+      "title": "Локомотив №01 · Карта желаний и списки 1 января не сбудутся",
+      "content_sha256": "80811374557068c8ea661282",
+      "audited_at_msk": "31.12.2026 · 10:37 МСК",
+      "score": 10.0,
+      "verdict": "FIX",
+      "tech_score": 10.0,
+      "telemetry": [
+        "30.5с",
+        "-17.3 LUFS",
+        "TP -2.0",
+        "старт 0.0с",
+        "обложка OK"
+      ],
+      "fixes": [],
+      "platforms": {
+        "ig": {
+          "ok": true,
+          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+        },
+        "tt": {
+          "ok": true,
+          "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"
+        },
+        "vk": {
+          "ok": false,
+          "note": "VK: убрать t.me/ и упоминание TG"
+        },
+        "yt": {
+          "ok": true,
+          "note": "Готово: <=59с · поисковый заголовок · чистый финал"
+        }
+      },
+      "editorial": {
+        "status": "SKIPPED",
+        "hook_note": "",
+        "first_line_spoken": "",
+        "arc_note": "",
+        "forecast": {}
+      }
+    },
+    "tok_w01_wed_body": {
+      "slot_id": "tok_w01_wed_body",
+      "title": "Ты не ленивый. Тело нажало на тормоз",
+      "content_sha256": "ff18ebf3c3f6a2c327f0be35",
+      "audited_at_msk": "31.12.2026 · 10:38 МСК",
+      "score": 10.0,
+      "verdict": "GO",
+      "tech_score": 10.0,
+      "telemetry": [
+        "43.4с",
+        "-16.7 LUFS",
+        "TP -2.7",
+        "старт +0.52с",
+        "обложка OK"
+      ],
+      "fixes": [],
+      "platforms": {
+        "ig": {
+          "ok": true,
+          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+        },
+        "tt": {
+          "ok": true,
+          "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"
+        },
+        "vk": {
+          "ok": true,
+          "note": "Готово: нативно для VK · 0 ссылок наружу"
+        },
+        "yt": {
+          "ok": true,
+          "note": "Готово: <=59с · поисковый заголовок · чистый финал"
+        }
+      },
+      "editorial": {
+        "status": "SKIPPED",
+        "hook_note": "",
+        "first_line_spoken": "",
+        "arc_note": "",
+        "forecast": {}
+      }
+    },
+    "tok_w01_thu_dispatch": {
+      "slot_id": "tok_w01_thu_dispatch",
+      "title": "Диспетчерская совпадений · Дело №01: Сорванная сделка",
+      "content_sha256": "fd35acd82e1733292346f362",
+      "audited_at_msk": "31.12.2026 · 10:38 МСК",
+      "score": 10.0,
+      "verdict": "GO",
+      "tech_score": 10.0,
+      "telemetry": [
+        "26.2с",
+        "-16.7 LUFS",
+        "TP -2.5",
+        "старт 0.0с",
+        "обложка OK"
+      ],
+      "fixes": [],
+      "platforms": {
+        "ig": {
+          "ok": true,
+          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+        },
+        "tt": {
+          "ok": true,
+          "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"
+        },
+        "vk": {
+          "ok": true,
+          "note": "Готово: нативно для VK · 0 ссылок наружу"
+        },
+        "yt": {
+          "ok": true,
+          "note": "Готово: <=59с · поисковый заголовок · чистый финал"
+        }
+      },
+      "editorial": {
+        "status": "SKIPPED",
+        "hook_note": "",
+        "first_line_spoken": "",
+        "arc_note": "",
+        "forecast": {}
+      }
+    },
+    "tok_w01_fri_karma": {
+      "slot_id": "tok_w01_fri_karma",
+      "title": "Почему один и тот же сценарий возвращается снова?",
+      "content_sha256": "382a40c95af38163e50d73f8",
+      "audited_at_msk": "31.12.2026 · 10:38 МСК",
+      "score": 10.0,
+      "verdict": "GO",
+      "tech_score": 10.0,
+      "telemetry": [
+        "39.8с",
+        "-16.7 LUFS",
+        "TP -2.8",
+        "старт 0.0с",
+        "обложка OK"
+      ],
+      "fixes": [],
+      "platforms": {
+        "ig": {
+          "ok": true,
+          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+        },
+        "tt": {
+          "ok": true,
+          "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"
+        },
+        "vk": {
+          "ok": true,
+          "note": "Готово: нативно для VK · 0 ссылок наружу"
+        },
+        "yt": {
+          "ok": true,
+          "note": "Готово: <=59с · поисковый заголовок · чистый финал"
+        }
+      },
+      "editorial": {
+        "status": "SKIPPED",
+        "hook_note": "",
+        "first_line_spoken": "",
+        "arc_note": "",
+        "forecast": {}
+      }
+    },
+    "tok_w01_sat_cosmology": {
+      "slot_id": "tok_w01_sat_cosmology",
+      "title": "Пилот А · Система Е: 4 уровня человека (v2)",
+      "content_sha256": "7c7ae077ad6afddebf8f44d2",
+      "audited_at_msk": "31.12.2026 · 10:38 МСК",
+      "score": 10.0,
+      "verdict": "GO",
+      "tech_score": 10.0,
+      "telemetry": [
+        "21.0с",
+        "-16.7 LUFS",
+        "TP -2.6",
+        "старт +0.38с",
+        "обложка OK"
+      ],
+      "fixes": [],
+      "platforms": {
+        "ig": {
+          "ok": true,
+          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+        },
+        "tt": {
+          "ok": true,
+          "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"
+        },
+        "vk": {
+          "ok": true,
+          "note": "Готово: нативно для VK · 0 ссылок наружу"
+        },
+        "yt": {
+          "ok": true,
+          "note": "Готово: <=59с · поисковый заголовок · чистый финал"
+        }
+      },
+      "editorial": {
+        "status": "SKIPPED",
+        "hook_note": "",
+        "first_line_spoken": "",
+        "arc_note": "",
+        "forecast": {}
+      }
+    },
+    "tok_loco_03_durov": {
+      "slot_id": "tok_loco_03_durov",
+      "title": "Локомотив №03 · Дуров: почему Telegram вырос не в Лондоне, а в Дубае",
+      "content_sha256": "7e7b5fde640e71cbe541d6e8",
+      "audited_at_msk": "31.12.2026 · 10:38 МСК",
+      "score": 10.0,
+      "verdict": "GO",
+      "tech_score": 10.0,
+      "telemetry": [
+        "36.6с",
+        "-16.9 LUFS",
+        "TP -2.9",
+        "старт 0.0с",
+        "обложка OK"
+      ],
+      "fixes": [],
+      "platforms": {
+        "ig": {
+          "ok": true,
+          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+        },
+        "tt": {
+          "ok": true,
+          "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"
+        },
+        "vk": {
+          "ok": true,
+          "note": "Готово: нативно для VK · 0 ссылок наружу"
+        },
+        "yt": {
+          "ok": true,
+          "note": "Готово: <=59с · поисковый заголовок · чистый финал"
+        }
+      },
+      "editorial": {
+        "status": "SKIPPED",
+        "hook_note": "",
+        "first_line_spoken": "",
+        "arc_note": "",
+        "forecast": {}
+      }
+    },
+    "tok_w01_sun_fork": {
+      "slot_id": "tok_w01_sun_fork",
+      "title": "Точка развилки · №01: Сообщение в 23:00",
+      "content_sha256": "135aa849f892e87cf56855d1",
+      "audited_at_msk": "31.12.2026 · 10:38 МСК",
+      "score": 10.0,
+      "verdict": "GO",
+      "tech_score": 10.0,
+      "telemetry": [
+        "36.7с",
+        "-16.7 LUFS",
+        "TP -2.4",
+        "старт 0.0с",
+        "обложка OK"
+      ],
+      "fixes": [],
+      "platforms": {
+        "ig": {
+          "ok": true,
+          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+        },
+        "tt": {
+          "ok": true,
+          "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"
+        },
+        "vk": {
+          "ok": true,
+          "note": "Готово: нативно для VK · 0 ссылок наружу"
+        },
+        "yt": {
+          "ok": true,
+          "note": "Готово: <=59с · поисковый заголовок · чистый финал"
+        }
+      },
+      "editorial": {
+        "status": "SKIPPED",
+        "hook_note": "",
+        "first_line_spoken": "",
+        "arc_note": "",
+        "forecast": {}
+      }
+    },
+    "tok_w02_mon_bw_choice": {
+      "slot_id": "tok_w02_mon_bw_choice",
+      "title": "Старт Недели 2 · Что выбираешь именно ты? (Ч/Б Leica)",
+      "content_sha256": "5848aec278e57652572bc14c",
+      "audited_at_msk": "31.12.2026 · 10:38 МСК",
+      "score": 10.0,
+      "verdict": "GO",
+      "tech_score": 10.0,
+      "telemetry": [
+        "39.5с",
+        "-16.8 LUFS",
+        "TP -2.5",
+        "старт 0.0с",
+        "обложка OK"
+      ],
+      "fixes": [],
+      "platforms": {
+        "ig": {
+          "ok": true,
+          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+        },
+        "tt": {
+          "ok": true,
+          "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"
+        },
+        "vk": {
+          "ok": true,
+          "note": "Готово: нативно для VK · 0 ссылок наружу"
+        },
+        "yt": {
+          "ok": true,
+          "note": "Готово: <=59с · поисковый заголовок · чистый финал"
+        }
+      },
+      "editorial": {
+        "status": "SKIPPED",
+        "hook_note": "",
+        "first_line_spoken": "",
+        "arc_note": "",
+        "forecast": {}
+      }
+    },
+    "tok_w02_q01_pora_uhodit": {
+      "slot_id": "tok_w02_q01_pora_uhodit",
+      "title": "Неделя 2 · Вопрос №01: Пора уходить, но тяну",
+      "content_sha256": "a5970c73957fe26bdd37ad96",
+      "audited_at_msk": "31.12.2026 · 10:38 МСК",
+      "score": 10.0,
+      "verdict": "FIX",
+      "tech_score": 10.0,
+      "telemetry": [
+        "59.9с",
+        "-16.6 LUFS",
+        "TP -2.1",
+        "старт 0.0с",
+        "обложка OK"
+      ],
+      "fixes": [],
+      "platforms": {
+        "ig": {
+          "ok": true,
+          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+        },
+        "tt": {
+          "ok": false,
+          "note": "TT: добавить сид-комментарий"
+        },
+        "vk": {
+          "ok": true,
+          "note": "Готово: нативно для VK · 0 ссылок наружу"
+        },
+        "yt": {
+          "ok": true,
+          "note": "Готово: <=59с · поисковый заголовок · чистый финал"
+        }
+      },
+      "editorial": {
+        "status": "SKIPPED",
+        "hook_note": "",
+        "first_line_spoken": "",
+        "arc_note": "",
+        "forecast": {}
+      }
+    },
+    "tok_loco_02_moscow": {
+      "slot_id": "tok_loco_02_moscow",
+      "title": "Локомотив №02 · Почему Москва одних поднимает, а других ломает",
+      "content_sha256": "a35d6503825b5b52f1361dba",
+      "audited_at_msk": "31.12.2026 · 10:38 МСК",
+      "score": 10.0,
+      "verdict": "GO",
+      "tech_score": 10.0,
+      "telemetry": [
+        "33.5с",
+        "-16.7 LUFS",
+        "TP -2.0",
+        "старт 0.0с",
+        "обложка OK"
+      ],
+      "fixes": [],
+      "platforms": {
+        "ig": {
+          "ok": true,
+          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+        },
+        "tt": {
+          "ok": true,
+          "note": "Готово: AI-метка ON · 0 «Директ» · сид на месте"
+        },
+        "vk": {
+          "ok": true,
+          "note": "Готово: нативно для VK · 0 ссылок наружу"
+        },
+        "yt": {
+          "ok": true,
+          "note": "Готово: <=59с · поисковый заголовок · чистый финал"
+        }
+      },
+      "editorial": {
+        "status": "SKIPPED",
+        "hook_note": "",
+        "first_line_spoken": "",
+        "arc_note": "",
+        "forecast": {}
+      }
+    }
+  }
+}
