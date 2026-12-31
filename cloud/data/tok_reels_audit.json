@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_msk": "31.12.2026 · 13:39 МСК",
+  "updated_msk": "01.01.2027 · 01:56 МСК",
   "summary": {
     "total_slots": 12,
-    "go": 7,
-    "fix": 5,
+    "go": 8,
+    "fix": 4,
     "hold": 0,
-    "avg_score": 9.7
+    "avg_score": 9.8
   },
   "lessons": {
     "wins": [
@@ -56,9 +56,9 @@
     "tok_w01_mon_manifest": {
       "slot_id": "tok_w01_mon_manifest",
       "title": "Закреп 1 · Когда внутри тихо, слышно главное (Манифест)",
-      "content_sha256": "34915d69654646f0c66cf43e",
-      "audited_at_msk": "31.12.2026 · 13:37 МСК",
-      "score": 9.3,
+      "content_sha256": "b51008291ceaeda218330448",
+      "audited_at_msk": "01.01.2027 · 01:54 МСК",
+      "score": 9.5,
       "verdict": "FIX",
       "tech_score": 10.0,
       "telemetry": [
@@ -72,14 +72,14 @@
         {
           "id": "ai_0",
           "tc": "0:01.5",
-          "text": "Сдвинуть заголовок влево, чтобы не перекрывать правую безопасную зону Reels.",
+          "text": "Поднять основной блок субтитров на 60px выше во избежание перекрытия кнопками Reels.",
           "critical": true
         }
       ],
       "platforms": {
         "ig": {
           "ok": true,
-          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+          "note": "Готово: 0 ссылок · SEO + 4-5 тегов · сейф-зона IG"
         },
         "tt": {
           "ok": true,
@@ -96,20 +96,20 @@
       },
       "editorial": {
         "status": "OK",
-        "hook_note": "Мужской бархатный баритон и пауза цепляют внимание.",
+        "hook_note": "Сильный низкий баритон и личный вопрос в первые 3 секунды.",
         "first_line_spoken": "Бывает, внутри слишком шумно...",
-        "arc_note": "Плавный переход от хаоса к внутренней тишине.",
+        "arc_note": "Идеальный темп для мандата доверия и глубокого погружения.",
         "forecast": {
-          "predicted_avg_watch_sec": 19.2,
-          "predicted_ssr_pct": 5.4
+          "predicted_avg_watch_sec": 22.0,
+          "predicted_ssr_pct": 7.5
         }
       }
     },
     "tok_w01_tue_second_layer": {
       "slot_id": "tok_w01_tue_second_layer",
       "title": "Пилот Б · Второй слой №01: Согласие из вежливости",
-      "content_sha256": "47a8b852bed3183ef8deaf7d",
-      "audited_at_msk": "31.12.2026 · 13:37 МСК",
+      "content_sha256": "b54c56454dc996a86afc3db5",
+      "audited_at_msk": "01.01.2027 · 01:55 МСК",
       "score": 9.3,
       "verdict": "GO",
       "tech_score": 10.0,
@@ -124,14 +124,14 @@
         {
           "id": "ai_0",
           "tc": "0:01.5",
-          "text": "Снизить уровень True Peak до -2.5 dBFS.",
+          "text": "Текст в Safe Zone опущен слишком низко, поднять на 40 пикселей.",
           "critical": false
         }
       ],
       "platforms": {
         "ig": {
           "ok": true,
-          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+          "note": "Готово: 0 ссылок · SEO + 4-5 тегов · сейф-зона IG"
         },
         "tt": {
           "ok": true,
@@ -148,20 +148,20 @@
       },
       "editorial": {
         "status": "OK",
-        "hook_note": "Сильный триггер боли на первой секунде.",
-        "first_line_spoken": "Тебе отказали. Снаружи ты спокойно пишешь: «Да, без проблем».",
-        "arc_note": "Плавный переход от внешнего поведения к телесному отклику.",
+        "hook_note": "Сильный триггер социального избегания",
+        "first_line_spoken": "Тебе отказали. Снаружи ты спокойно пишешь: да, без проблем.",
+        "arc_note": "Четкий переход от фасада к телесной реакции и обратно к ресурсу",
         "forecast": {
           "predicted_avg_watch_sec": 14.8,
-          "predicted_ssr_pct": 4.2
+          "predicted_ssr_pct": 4.5
         }
       }
     },
     "tok_loco_01_1jan": {
       "slot_id": "tok_loco_01_1jan",
       "title": "Локомотив №01 · Карта желаний и списки 1 января не сбудутся",
-      "content_sha256": "98bf78d4d1f9fa83113235eb",
-      "audited_at_msk": "31.12.2026 · 13:37 МСК",
+      "content_sha256": "817008807d429b117c126ac6",
+      "audited_at_msk": "01.01.2027 · 01:55 МСК",
       "score": 9.3,
       "verdict": "FIX",
       "tech_score": 10.0,
@@ -175,15 +175,15 @@
       "fixes": [
         {
           "id": "ai_0",
-          "tc": "0:01.5",
-          "text": "Убрать желтый прямоугольный блок справа — он перекрывает часть фона.",
-          "critical": false
+          "tc": "0:00.2",
+          "text": "Поднять заголовок «Прямой разговор» выше на 40px из нижней Safe Zone",
+          "critical": true
         }
       ],
       "platforms": {
         "ig": {
           "ok": true,
-          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+          "note": "Готово: 0 ссылок · SEO + 4-5 тегов · сейф-зона IG"
         },
         "tt": {
           "ok": true,
@@ -200,20 +200,20 @@
       },
       "editorial": {
         "status": "OK",
-        "hook_note": "Уверенная интонация и резкая отмена привычных ритуалов сразу цепляют",
-        "first_line_spoken": "Прямой разговор первого января",
-        "arc_note": "Плавный переход от слома иллюзий к практике энергосбережения",
+        "hook_note": "Мужской баритон и сильный старт без пауз",
+        "first_line_spoken": "Прямой разговор 1 января.",
+        "arc_note": "От разрушения иллюзий года к внутренней тишине",
         "forecast": {
-          "predicted_avg_watch_sec": 16.2,
-          "predicted_ssr_pct": 5.4
+          "predicted_avg_watch_sec": 15.2,
+          "predicted_ssr_pct": 4.5
         }
       }
     },
     "tok_w01_wed_body": {
       "slot_id": "tok_w01_wed_body",
       "title": "Ты не ленивый. Тело нажало на тормоз",
-      "content_sha256": "ea02e21f984384bdc17f1ad7",
-      "audited_at_msk": "31.12.2026 · 13:38 МСК",
+      "content_sha256": "02a0b928a265119c8216b1cd",
+      "audited_at_msk": "01.01.2027 · 01:55 МСК",
       "score": 9.3,
       "verdict": "FIX",
       "tech_score": 10.0,
@@ -227,15 +227,15 @@
       "fixes": [
         {
           "id": "ai_0",
-          "tc": "0:02.0",
-          "text": "Поднять блок субтитров выше нижней красной зоны интерфейса Reels",
+          "tc": "0:01.5",
+          "text": "Поднять плашку с хуком выше красной зоны интерфейса Reels",
           "critical": true
         }
       ],
       "platforms": {
         "ig": {
           "ok": true,
-          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+          "note": "Готово: 0 ссылок · SEO + 4-5 тегов · сейф-зона IG"
         },
         "tt": {
           "ok": true,
@@ -252,22 +252,22 @@
       },
       "editorial": {
         "status": "OK",
-        "hook_note": "Сильный слом паттерна, цепляет с первой секунды.",
-        "first_line_spoken": "Ты не ленивый.",
-        "arc_note": "Плавный переход от проблемы к расслаблению и якорению.",
+        "hook_note": "Сильный паттерн-интеррапт по боли аудитории",
+        "first_line_spoken": "Ты не ленивый, просто твоё тело само нажало на тормоз.",
+        "arc_note": "Плавный переход от причины упадка сил к мягкой телесной практике",
         "forecast": {
-          "predicted_avg_watch_sec": 15.2,
-          "predicted_ssr_pct": 4.5
+          "predicted_avg_watch_sec": 24.2,
+          "predicted_ssr_pct": 5.8
         }
       }
     },
     "tok_w01_thu_dispatch": {
       "slot_id": "tok_w01_thu_dispatch",
       "title": "Диспетчерская совпадений · Дело №01: Сорванная сделка",
-      "content_sha256": "cc8c63bd10c88e408e874f4a",
-      "audited_at_msk": "31.12.2026 · 13:38 МСК",
-      "score": 9.5,
-      "verdict": "FIX",
+      "content_sha256": "d2d56f51e5f87cf031f3c944",
+      "audited_at_msk": "01.01.2027 · 01:55 МСК",
+      "score": 10.0,
+      "verdict": "GO",
       "tech_score": 10.0,
       "telemetry": [
         "26.2с",
@@ -276,18 +276,11 @@
         "старт 0.0с",
         "обложка OK"
       ],
-      "fixes": [
-        {
-          "id": "ai_0",
-          "tc": "0:01.5",
-          "text": "Сдвинуть плашку заголовка левее, чтобы не попадать в правую зону кнопок Reels",
-          "critical": true
-        }
-      ],
+      "fixes": [],
       "platforms": {
         "ig": {
           "ok": true,
-          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+          "note": "Готово: 0 ссылок · SEO + 4-5 тегов · сейф-зона IG"
         },
         "tt": {
           "ok": true,
@@ -303,21 +296,18 @@
         }
       },
       "editorial": {
-        "status": "OK",
-        "hook_note": "Сильный триггер потери контроля с первой секунды",
-        "first_line_spoken": "У тебя за 10 минут до встречи всё сорвалось.",
-        "arc_note": "Четкий переход от фрустрации к высшему смыслу через метафору",
-        "forecast": {
-          "predicted_avg_watch_sec": 17.2,
-          "predicted_ssr_pct": 5.8
-        }
+        "status": "SKIPPED",
+        "hook_note": "",
+        "first_line_spoken": "",
+        "arc_note": "",
+        "forecast": {}
       }
     },
     "tok_w01_fri_karma": {
       "slot_id": "tok_w01_fri_karma",
       "title": "Почему один и тот же сценарий возвращается снова?",
-      "content_sha256": "a3d4a4cf1a01f3fc44cd3539",
-      "audited_at_msk": "31.12.2026 · 13:38 МСК",
+      "content_sha256": "7e914033ecb858e0432c52a4",
+      "audited_at_msk": "01.01.2027 · 01:55 МСК",
       "score": 10.0,
       "verdict": "GO",
       "tech_score": 10.0,
@@ -332,7 +322,7 @@
       "platforms": {
         "ig": {
           "ok": true,
-          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+          "note": "Готово: 0 ссылок · SEO + 4-5 тегов · сейф-зона IG"
         },
         "tt": {
           "ok": true,
@@ -358,8 +348,8 @@
     "tok_w01_sat_cosmology": {
       "slot_id": "tok_w01_sat_cosmology",
       "title": "Пилот А · Система Е: 4 уровня человека (v2)",
-      "content_sha256": "4ba6938d897bbcc80daffbdf",
-      "audited_at_msk": "31.12.2026 · 13:38 МСК",
+      "content_sha256": "35eb1f07738ff187b5715e9d",
+      "audited_at_msk": "01.01.2027 · 01:56 МСК",
       "score": 10.0,
       "verdict": "GO",
       "tech_score": 10.0,
@@ -374,7 +364,7 @@
       "platforms": {
         "ig": {
           "ok": true,
-          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+          "note": "Готово: 0 ссылок · SEO + 4-5 тегов · сейф-зона IG"
         },
         "tt": {
           "ok": true,
@@ -400,8 +390,8 @@
     "tok_loco_03_durov": {
       "slot_id": "tok_loco_03_durov",
       "title": "Локомотив №03 · Дуров: почему Telegram вырос не в Лондоне, а в Дубае",
-      "content_sha256": "5f0767c5f4b0bf9fca7b1da8",
-      "audited_at_msk": "31.12.2026 · 13:38 МСК",
+      "content_sha256": "10498d8464f951983a7ab757",
+      "audited_at_msk": "01.01.2027 · 01:56 МСК",
       "score": 10.0,
       "verdict": "GO",
       "tech_score": 10.0,
@@ -416,7 +406,7 @@
       "platforms": {
         "ig": {
           "ok": true,
-          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+          "note": "Готово: 0 ссылок · SEO + 4-5 тегов · сейф-зона IG"
         },
         "tt": {
           "ok": true,
@@ -442,8 +432,8 @@
     "tok_w01_sun_fork": {
       "slot_id": "tok_w01_sun_fork",
       "title": "Точка развилки · №01: Сообщение в 23:00",
-      "content_sha256": "b5564bfe80608f9f05855f23",
-      "audited_at_msk": "31.12.2026 · 13:39 МСК",
+      "content_sha256": "5f29477bf7c4624b9ab85b3f",
+      "audited_at_msk": "01.01.2027 · 01:56 МСК",
       "score": 10.0,
       "verdict": "GO",
       "tech_score": 10.0,
@@ -458,7 +448,7 @@
       "platforms": {
         "ig": {
           "ok": true,
-          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+          "note": "Готово: 0 ссылок · SEO + 4-5 тегов · сейф-зона IG"
         },
         "tt": {
           "ok": true,
@@ -484,8 +474,8 @@
     "tok_w02_mon_bw_choice": {
       "slot_id": "tok_w02_mon_bw_choice",
       "title": "Старт Недели 2 · Что выбираешь именно ты? (Ч/Б Leica)",
-      "content_sha256": "c99d68702aae05964c2c9e08",
-      "audited_at_msk": "31.12.2026 · 13:39 МСК",
+      "content_sha256": "5a53e77e0213abb2be50c2f0",
+      "audited_at_msk": "01.01.2027 · 01:56 МСК",
       "score": 10.0,
       "verdict": "GO",
       "tech_score": 10.0,
@@ -500,7 +490,7 @@
       "platforms": {
         "ig": {
           "ok": true,
-          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+          "note": "Готово: 0 ссылок · SEO + 4-5 тегов · сейф-зона IG"
         },
         "tt": {
           "ok": true,
@@ -526,8 +516,8 @@
     "tok_w02_q01_pora_uhodit": {
       "slot_id": "tok_w02_q01_pora_uhodit",
       "title": "Неделя 2 · Вопрос №01: Пора уходить, но тяну",
-      "content_sha256": "8294908f1d393f19a77f7d12",
-      "audited_at_msk": "31.12.2026 · 13:39 МСК",
+      "content_sha256": "f498e214eb4fa3b2254eede5",
+      "audited_at_msk": "01.01.2027 · 01:56 МСК",
       "score": 10.0,
       "verdict": "FIX",
       "tech_score": 10.0,
@@ -542,7 +532,7 @@
       "platforms": {
         "ig": {
           "ok": true,
-          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+          "note": "Готово: 0 ссылок · SEO + 4-5 тегов · сейф-зона IG"
         },
         "tt": {
           "ok": false,
@@ -568,8 +558,8 @@
     "tok_loco_02_moscow": {
       "slot_id": "tok_loco_02_moscow",
       "title": "Локомотив №02 · Почему Москва одних поднимает, а других ломает",
-      "content_sha256": "11d12b4eec14321dd6e9330d",
-      "audited_at_msk": "31.12.2026 · 13:39 МСК",
+      "content_sha256": "bfe62f18f9abf3d894c1e840",
+      "audited_at_msk": "01.01.2027 · 01:56 МСК",
       "score": 10.0,
       "verdict": "GO",
       "tech_score": 10.0,
@@ -584,7 +574,7 @@
       "platforms": {
         "ig": {
           "ok": true,
-          "note": "Готово: 0 ссылок · чистый хук · сейф-зона IG"
+          "note": "Готово: 0 ссылок · SEO + 4-5 тегов · сейф-зона IG"
         },
         "tt": {
           "ok": true,
