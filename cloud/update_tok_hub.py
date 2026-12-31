@@ -874,10 +874,14 @@ def render_and_publish(push: bool = True) -> None:
     cloud_data.mkdir(parents=True, exist_ok=True)
     (cloud_dir / "tok_hub_template.html").write_text(tpl, encoding="utf-8")
     shutil.copy2(pathlib.Path(__file__).resolve(), cloud_dir / "update_tok_hub.py")
-    for jf in ["tok_publish_schedule.json", "tok_vk_schedule.json", "tok_tiktok_schedule.json", "tok_demand_pulse.json", "tok_metrics_history.json", "tok_reels_audit.json"]:
-        src_j = HUB_DIR / jf
-        if src_j.exists():
-            shutil.copy2(src_j, cloud_data / jf)
+    for jf in ["tok_publish_schedule.json", "tok_vk_schedule.json", "tok_tiktok_schedule.json", "tok_yt_schedule.json", "tok_demand_pulse.json", "tok_metrics_history.json", "tok_reels_audit.json"]:
+        for cand in (HUB_DIR / jf, CACHE_DIR / jf):
+            try:
+                if cand.exists():
+                    shutil.copy2(cand, cloud_data / jf)
+                    break
+            except Exception:
+                continue
 
     if not push or not (PAGES_REPO / ".git").exists():
         print("Rendered local TOK_Hub.html (git push skipped or repo not initialized).")
