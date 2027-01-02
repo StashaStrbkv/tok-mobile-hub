@@ -22,6 +22,7 @@
   </script>
   <title>T O K · Личный пульт</title>
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./favicon_tok.svg" />
   <link rel="apple-touch-icon" href="./avatar_tok.jpg" />
   <style>
     /* =====================================================================
@@ -328,15 +329,20 @@
       flex-shrink: 0;
     }
 
-    .brand-txt { display: flex; align-items: baseline; gap: 10px; }
+    .brand-txt { display: flex; align-items: center; gap: 12px; }
 
     .wordmark {
-      font-family: var(--f-head);
-      font-weight: 400;
-      font-size: 19px;
-      letter-spacing: 0.34em;
-      color: var(--brass);
-      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      line-height: 0;
+      --ink: var(--text);
+      --gold: var(--brass);
+    }
+
+    .wordmark svg {
+      height: 26px;
+      width: auto;
+      display: block;
     }
 
     .sync-mini {
@@ -1267,7 +1273,7 @@
     html[data-house="cashmere"] .sw-btn.on,
     html[data-house="cashmere"] .nav-tab.active,
     html[data-house="cashmere"] .tab-btn.active { background: #1E1A17; color: #FAF7F1; }
-    html[data-house="cashmere"] .wordmark { color: #1E1A17; letter-spacing: 0.30em; }
+    html[data-house="cashmere"] .wordmark { --ink: #1E1A17; --gold: #8A683B; }
     html[data-house="cashmere"] .lever-val,
     html[data-house="cashmere"] .kpi-val,
     html[data-house="cashmere"] .ch-val { font-family: var(--f-head); font-weight: 400; }
@@ -1310,7 +1316,7 @@
       body.has-minibar { padding-bottom: calc(146px + env(safe-area-inset-bottom)); }
       .topbar { min-height: 52px; padding: 8px 12px; margin-bottom: 16px; }
       .avatar { width: 30px; height: 30px; }
-      .wordmark { font-size: 16px; letter-spacing: 0.28em; }
+      .wordmark svg { height: 22px; }
       .sync-mini { display: none; }
       .main-nav, .style-sw { display: none; }
       .mob-house-btn { display: inline-flex; }
@@ -1350,7 +1356,16 @@
       <div class="brand">
         <img class="avatar" src="./avatar_tok.jpg" alt="T O K" />
         <div class="brand-txt">
-          <div class="wordmark">T O K</div>
+          <div class="wordmark" title="T O K · Солнечный меридиан">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="30 11 140 42" fill="none" role="img" aria-label="T O K">
+              <path d="M 33 14 Q 46.75 14.2 60.5 14 L 60.2 16.1 Q 53 15.95 48.85 16.0 Q 48.35 29 48.85 44 L 44.65 44 Q 45.15 29 44.65 16.0 Q 40.5 15.95 33.3 16.1 Z" fill="var(--ink, #F3EFE8)"/>
+              <path d="M 100 13 C 108.5 13 115.2 20.1 115.2 29 C 115.2 37.9 108.5 45 100 45 C 91.5 45 84.8 37.9 84.8 29 C 84.8 20.1 91.5 13 100 13 Z M 100 15.1 C 93.8 15.1 88.9 21.3 88.9 29 C 88.9 36.7 93.8 42.9 100 42.9 C 106.2 42.9 111.1 36.7 111.1 29 C 111.1 21.3 106.2 15.1 100 15.1 Z" fill="var(--ink, #F3EFE8)" fill-rule="evenodd"/>
+              <circle cx="100" cy="28.8" r="2.85" fill="var(--gold, #E4BD70)"/>
+              <path d="M 142 14 L 146.2 14 Q 145.7 29 146.2 44 L 142 44 Q 142.5 29 142 14 Z" fill="var(--ink, #F3EFE8)"/>
+              <path d="M 162.6 14 L 165.4 14 L 150.2 27.0 L 167.0 44 L 162.2 44 L 147.2 28.9 L 145.6 30.2 L 145.6 27.7 Z" fill="var(--ink, #F3EFE8)"/>
+              <line x1="33" y1="50.5" x2="167" y2="50.5" stroke="var(--gold, #E4BD70)" stroke-width="1.5" stroke-opacity="0.72" stroke-linecap="butt"/>
+            </svg>
+          </div>
           <div class="sync-mini" id="syncMini" title="Автообновление: 09:35 · 15:05 · 21:05 МСК"><span class="dot-live"></span><span id="updatedShort">...</span></div>
         </div>
       </div>
