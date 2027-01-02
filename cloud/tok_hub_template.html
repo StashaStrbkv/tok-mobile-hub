@@ -21,6 +21,8 @@
     })();
   </script>
   <title>T O K · Личный пульт</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./favicon_tok.svg" />
   <link rel="apple-touch-icon" href="./avatar_tok.jpg" />
@@ -1366,7 +1368,7 @@
               <line x1="33" y1="50.5" x2="167" y2="50.5" stroke="var(--gold, #E4BD70)" stroke-width="1.5" stroke-opacity="0.72" stroke-linecap="butt"/>
             </svg>
           </div>
-          <div class="sync-mini" id="syncMini" title="Автообновление: 09:35 · 15:05 · 21:05 МСК"><span class="dot-live"></span><span id="updatedShort">...</span></div>
+          <div class="sync-mini" id="syncMini" onclick="forceRefreshHub()" style="cursor:pointer;" title="Нажми, чтобы принудительно обновить Хаб (сброс кэша iPhone)"><span class="dot-live"></span><span id="updatedShort">...</span><span style="opacity:0.65;margin-left:4px;">↻</span></div>
         </div>
       </div>
 
@@ -2563,6 +2565,24 @@
         const order = ['titanium', 'cashmere', 'slate', 'kyoto'];
         const cur = document.documentElement.getAttribute('data-house') || 'titanium';
         applyHouse(order[(order.indexOf(cur) + 1) % order.length]);
+      }
+    });
+
+    function forceRefreshHub() {
+      try { window.location.replace(window.location.pathname + '?v=' + Date.now()); }
+      catch (e) { window.location.reload(); }
+    }
+
+    let lastVisibilityCheck = Date.now();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && !medIsPlaying && (Date.now() - lastVisibilityCheck) > 30000) {
+        lastVisibilityCheck = Date.now();
+        fetch(window.location.pathname + '?v=' + Date.now(), { cache: 'no-store' })
+          .then(r => r.text())
+          .then(html => {
+            const m = html.match(/"generated_at"\s*:\s*"([^"]+)"/);
+            if (m && DATA && DATA.generated_at && m[1] !== DATA.generated_at) forceRefreshHub();
+          }).catch(() => {});
       }
     });
 
