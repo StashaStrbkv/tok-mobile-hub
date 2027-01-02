@@ -1443,7 +1443,7 @@
     <section id="view-meditations" class="view">
       <div class="panel">
         <div class="sec-head">
-          <h2 class="sec-title">Медитации T O K · <span>28 полных записей</span></h2>
+          <h2 class="sec-title">Медитации T O K · <span>28 записей + LAB</span></h2>
           <div class="med-controls-top">
             <div class="tabs" role="group" aria-label="Длительность">
               <button type="button" class="tab-btn active" id="durBtn5" onclick="setMedDur('5m')">5 мин</button>
@@ -1798,14 +1798,15 @@
       { hz: 639,  roman: 'IV',  title: 'Чистая дистанция',   sub: 'Связь · арфа и тёплый воздух',          speed: 1.16 },
       { hz: 741,  roman: 'V',   title: 'После чужого шума',  sub: 'Фокус · кварцевые чаши',                speed: 1.30 },
       { hz: 852,  roman: 'VI',  title: 'Внутренний сигнал',  sub: 'Тишина · флажолеты',                    speed: 1.44 },
-      { hz: 1111, roman: 'VII', title: 'Большой горизонт',   sub: 'Глубина · мягкий орган',                speed: 1.60 }
+      { hz: 1111, roman: 'VII', title: 'Большой горизонт',   sub: 'Глубина · мягкий орган',                speed: 1.60 },
+      { hz: 639,  roman: 'LAB', title: 'Армения · Дудук',    sub: 'T O K · LAB · дудук, бинаурал · 12 мин', speed: 0.94, customUrl: './audio/lab_armenia_duduk_639.mp3', customDur: 712, customBadge: '12 мин · T O K · LAB', customCover: './audio/cover_armenia.jpg' }
     ];
 
     const MED_STORAGE = 'tok_med_player_v1';
     let medState = { freqIdx: 2, dur: '5m', mode: 'voice', repeat: 'all' };
     try {
       const saved = JSON.parse(localStorage.getItem(MED_STORAGE) || 'null');
-      if (saved && typeof saved.freqIdx === 'number' && saved.freqIdx >= 0 && saved.freqIdx < 7) medState.freqIdx = saved.freqIdx;
+      if (saved && typeof saved.freqIdx === 'number' && saved.freqIdx >= 0 && saved.freqIdx < MEDITATIONS.length) medState.freqIdx = saved.freqIdx;
       if (saved && (saved.dur === '5m' || saved.dur === '15m')) medState.dur = saved.dur;
       if (saved && (saved.mode === 'voice' || saved.mode === 'inst')) medState.mode = saved.mode;
       if (saved && ['all', 'one', 'off'].includes(saved.repeat)) medState.repeat = saved.repeat;
@@ -1816,7 +1817,11 @@
     let medDragging = false, medDragPct = 0, medLastTime = 0, medLoadedKey = '';
 
     function saveMedState() { try { localStorage.setItem(MED_STORAGE, JSON.stringify(medState)); } catch (e) {} }
-    function medTrackUrl(idx, dur, mode) { return `./audio/${dur}_${mode}_${MEDITATIONS[idx].hz}.mp3`; }
+    function medTrackUrl(idx, dur, mode) {
+      const t = MEDITATIONS[idx];
+      if (t && t.customUrl) return t.customUrl;
+      return `./audio/${dur}_${mode}_${t.hz}.mp3`;
+    }
     function fmtTime(sec) {
       if (!Number.isFinite(sec) || sec < 0) return '00:00';
       const s = Math.floor(sec);
@@ -1853,29 +1858,30 @@
 
     function updateMedDeckUI() {
       const t = MEDITATIONS[medState.freqIdx];
-      const durLbl = medState.dur === '5m' ? '5 мин' : '15 мин';
-      const modeLbl = medState.mode === 'voice' ? 'С голосом' : 'Инструментал';
+      const isCustom = Boolean(t.customUrl);
+      const durLbl = isCustom ? fmtTime(t.customDur || 712) : (medState.dur === '5m' ? '5 мин' : '15 мин');
+      const modeLbl = isCustom ? 'T O K · LAB' : (medState.mode === 'voice' ? 'С голосом' : 'Инструментал');
       const url = medTrackUrl(medState.freqIdx, medState.dur, medState.mode);
 
       document.getElementById('medNowHz').textContent = `${t.roman} · ${t.hz} ГЦ`;
       document.getElementById('medNowTitle').textContent = t.title;
       document.getElementById('medNowSub').textContent = t.sub;
-      document.getElementById('medNowBadge').textContent = `${durLbl} · ${modeLbl}`;
+      document.getElementById('medNowBadge').textContent = t.customBadge || `${durLbl} · ${modeLbl}`;
       document.getElementById('medMiniTitle').textContent = `${t.roman} · ${t.hz} Гц · ${t.title}`;
 
       // Sync 1-Tap Summary Widget
       document.getElementById('mwHzSpan').textContent = `${t.hz} Гц`;
       document.getElementById('mwTitle').textContent = t.title;
-      document.getElementById('mwSub').textContent = `${durLbl} · ${modeLbl} · ${t.sub.split('·')[0].trim()}`;
-      document.getElementById('mwDur5').classList.toggle('active', medState.dur === '5m');
-      document.getElementById('mwDur15').classList.toggle('active', medState.dur === '15m');
-      document.getElementById('mwModeV').classList.toggle('active', medState.mode === 'voice');
-      document.getElementById('mwModeI').classList.toggle('active', medState.mode === 'inst');
+      document.getElementById('mwSub').textContent = isCustom ? t.sub : `${durLbl} · ${modeLbl} · ${t.sub.split('·')[0].trim()}`;
+      document.getElementById('mwDur5').classList.toggle('active', !isCustom && medState.dur === '5m');
+      document.getElementById('mwDur15').classList.toggle('active', !isCustom && medState.dur === '15m');
+      document.getElementById('mwModeV').classList.toggle('active', !isCustom && medState.mode === 'voice');
+      document.getElementById('mwModeI').classList.toggle('active', !isCustom && medState.mode === 'inst');
 
-      document.getElementById('durBtn5').classList.toggle('active', medState.dur === '5m');
-      document.getElementById('durBtn15').classList.toggle('active', medState.dur === '15m');
-      document.getElementById('modeBtnVoice').classList.toggle('active', medState.mode === 'voice');
-      document.getElementById('modeBtnInst').classList.toggle('active', medState.mode === 'inst');
+      document.getElementById('durBtn5').classList.toggle('active', !isCustom && medState.dur === '5m');
+      document.getElementById('durBtn15').classList.toggle('active', !isCustom && medState.dur === '15m');
+      document.getElementById('modeBtnVoice').classList.toggle('active', !isCustom && medState.mode === 'voice');
+      document.getElementById('modeBtnInst').classList.toggle('active', !isCustom && medState.mode === 'inst');
 
       const repBtn = document.getElementById('medRepeatBtn');
       repBtn.textContent = medState.repeat === 'all' ? '∞' : (medState.repeat === 'one' ? '1' : '⏹');
@@ -1883,9 +1889,9 @@
 
       const dl = document.getElementById('medDownloadBtn');
       dl.href = url;
-      dl.setAttribute('download', `TOK_${t.hz}Hz_${medState.dur}_${medState.mode}.mp3`);
+      dl.setAttribute('download', isCustom ? `TOK_LAB_${t.hz}Hz_Armenia_Duduk.mp3` : `TOK_${t.hz}Hz_${medState.dur}_${medState.mode}.mp3`);
 
-      const defaultDur = medState.dur === '5m' ? 300 : 900;
+      const defaultDur = isCustom ? (t.customDur || 712) : (medState.dur === '5m' ? 300 : 900);
       const d = Number.isFinite(tokAudio.duration) && tokAudio.duration > 0 ? tokAudio.duration : defaultDur;
       const cur = medDragging ? (medDragPct / 100) * d : (tokAudio.currentTime || 0);
       document.getElementById('medTimeCur').textContent = fmtTime(cur);
@@ -1898,9 +1904,10 @@
       const durText = medState.dur === '5m' ? '05:00' : '15:00';
       document.getElementById('medListWrap').innerHTML = MEDITATIONS.map((t, i) => {
         const active = i === medState.freqIdx;
+        const rowDur = t.customDur ? fmtTime(t.customDur) : durText;
         const rightHtml = (active && medIsPlaying)
           ? '<span class="eq-bars" aria-label="Играет"><i></i><i></i><i></i></span>'
-          : `<span>${durText}</span>`;
+          : `<span>${rowDur}</span>`;
         return `
           <button type="button" class="med-row ${active ? 'active' : ''}" onclick="selectMedTrack(${i})">
             <span class="med-rom">${t.roman}</span>
@@ -1918,12 +1925,12 @@
       if (!('mediaSession' in navigator)) return;
       const t = MEDITATIONS[medState.freqIdx];
       let coverUrl = '';
-      try { coverUrl = new URL('./meditation_cover.jpg', window.location.href).href; } catch (e) {}
+      try { coverUrl = new URL(t.customCover || './meditation_cover.jpg', window.location.href).href; } catch (e) {}
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: `${t.roman} · ${t.hz} Гц · ${t.title}`,
           artist: 'Денис Стребков · T O K',
-          album: `7 частот · ${medState.dur === '5m' ? '5 мин' : '15 мин'} · ${medState.mode === 'voice' ? 'С голосом' : 'Инструментал'}`,
+          album: t.customUrl ? 'T O K · LAB · COLLECTION IX' : `7 частот · ${medState.dur === '5m' ? '5 мин' : '15 мин'} · ${medState.mode === 'voice' ? 'С голосом' : 'Инструментал'}`,
           artwork: coverUrl ? [{ src: coverUrl, sizes: '512x512', type: 'image/jpeg' }] : []
         });
       } catch (e) {}
@@ -1937,7 +1944,8 @@
     }
 
     function loadMedTrack(autoplay, seekSec) {
-      const key = `${medState.dur}_${medState.mode}_${medState.freqIdx}`;
+      const t = MEDITATIONS[medState.freqIdx];
+      const key = t && t.customUrl ? `custom_${medState.freqIdx}` : `${medState.dur}_${medState.mode}_${medState.freqIdx}`;
       document.getElementById('medStatusMsg').classList.remove('show');
       if (medLoadedKey !== key) {
         tokAudio.preload = 'metadata';
@@ -1976,7 +1984,7 @@
       if (idx === medState.freqIdx && medLoadedKey) { toggleMedPlay(); return; }
       medState.freqIdx = idx; saveMedState(); loadMedTrack(true, 0);
     }
-    function stepMedTrack(d) { medState.freqIdx = (medState.freqIdx + d + 7) % 7; saveMedState(); loadMedTrack(true, 0); }
+    function stepMedTrack(d) { medState.freqIdx = (medState.freqIdx + d + MEDITATIONS.length) % MEDITATIONS.length; saveMedState(); loadMedTrack(true, 0); }
     function setMedDur(dur) { if (medState.dur === dur) return; const w = !tokAudio.paused; medState.dur = dur; saveMedState(); loadMedTrack(w, 0); }
     function setMedMode(mode) { if (medState.mode === mode) return; const w = !tokAudio.paused; const pt = tokAudio.currentTime || 0; medState.mode = mode; saveMedState(); loadMedTrack(w, pt); }
     function cycleMedRepeat() { const o = ['all', 'one', 'off']; medState.repeat = o[(o.indexOf(medState.repeat) + 1) % 3]; saveMedState(); updateMedDeckUI(); }
@@ -2007,7 +2015,8 @@
     tokAudio.addEventListener('loadedmetadata', () => { updateMedDeckUI(); updatePositionState(); });
     tokAudio.addEventListener('timeupdate', () => {
       if (medDragging) return;
-      const d = tokAudio.duration || (medState.dur === '5m' ? 300 : 900);
+      const t = MEDITATIONS[medState.freqIdx];
+      const d = tokAudio.duration || (t && t.customDur ? t.customDur : (medState.dur === '5m' ? 300 : 900));
       const cur = tokAudio.currentTime || 0; medLastTime = cur;
       const pct = d > 0 ? Math.min(100, (cur / d) * 100) : 0;
       document.getElementById('medScrubFill').style.width = pct + '%';
@@ -2015,7 +2024,7 @@
       document.getElementById('medMiniProg').style.width = pct + '%';
       document.getElementById('medTimeCur').textContent = fmtTime(cur);
       document.getElementById('medTimeDur').textContent = medShowRemaining ? '-' + fmtTime(Math.max(0, d - cur)) : fmtTime(d);
-      document.getElementById('medMiniTime').textContent = `${fmtTime(cur)} / ${fmtTime(d)} · ${medState.mode === 'voice' ? 'С голосом' : 'Инструментал'}`;
+      document.getElementById('medMiniTime').textContent = `${fmtTime(cur)} / ${fmtTime(d)} · ${t && t.customUrl ? 'T O K · LAB' : (medState.mode === 'voice' ? 'С голосом' : 'Инструментал')}`;
     });
     tokAudio.addEventListener('progress', () => {
       if (!tokAudio.duration || !tokAudio.buffered.length) return;
