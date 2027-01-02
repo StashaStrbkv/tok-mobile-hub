@@ -897,13 +897,16 @@ def render_and_publish(push: bool = True) -> None:
     if avatar_file.exists():
         shutil.copy2(avatar_file, PAGES_REPO / "avatar_tok.jpg")
     for fav_cand in (
+        SYNC_DIR / "favicon_tok.svg",
         PROJECT_DIR / "04_Visual_Concepts" / "TOK_BRAND_LOGO_15_MASTER" / "favicon_tok.svg",
         HUB_DIR / "favicon_tok.svg",
-        SYNC_DIR / "favicon_tok.svg",
     ):
-        if fav_cand.exists():
-            shutil.copy2(fav_cand, PAGES_REPO / "favicon_tok.svg")
-            break
+        try:
+            if fav_cand.exists():
+                shutil.copy2(fav_cand, PAGES_REPO / "favicon_tok.svg")
+                break
+        except PermissionError:
+            continue
 
     if digest == old_digest and os.environ.get("TOK_FORCE_PUSH") != "1":
         print("No data change since last push; local HTML updated.")
