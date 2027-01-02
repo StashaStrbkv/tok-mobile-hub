@@ -1428,8 +1428,8 @@
               <div style="font-size:11.5px;color:var(--muted);margin-top:2px;" id="mwSub">Ясность · 5 мин · С голосом</div>
             </div>
             <div class="tabs" role="group" aria-label="Альбом">
-              <button type="button" class="tab-btn active" id="mwAlbFreq" onclick="setMedAlbum('freq', true)">7 частот</button>
-              <button type="button" class="tab-btn" id="mwAlbWorld" onclick="setMedAlbum('world', true)">Страны</button>
+              <button type="button" class="tab-btn active" id="mwAlbFreq" onclick="setMedAlbum('freq', true)">7 Частот</button>
+              <button type="button" class="tab-btn" id="mwAlbWorld" onclick="setMedAlbum('world', true)">Музыка Городов</button>
             </div>
           </div>
           <div class="mw-wave"><canvas id="mwWaveCanvas"></canvas></div>
@@ -1451,7 +1451,7 @@
                 <button type="button" class="tab-btn" id="mwModeI" onclick="setMedMode('inst')">Инстр</button>
               </div>
             </div>
-            <span class="badge b-brass hidden" id="mwWorldTag">One Breath · LAB</span>
+            <span class="badge b-brass hidden" id="mwWorldTag">Collection IX · One-Breath</span>
           </div>
         </div>
       </section>
@@ -1467,11 +1467,11 @@
     <section id="view-meditations" class="view">
       <div class="panel">
         <div class="sec-head">
-          <h2 class="sec-title">Альбомы T O K · <span id="medAlbumSub">7 частот · 28 записей</span></h2>
+          <h2 class="sec-title">Альбомы T O K · <span id="medAlbumSub">7 Частот · Master Edition</span></h2>
           <div class="med-controls-top">
             <div class="tabs" role="group" aria-label="Альбом">
-              <button type="button" class="tab-btn active" id="albBtnFreq" onclick="setMedAlbum('freq')">I–VII · 7 частот</button>
-              <button type="button" class="tab-btn" id="albBtnWorld" onclick="setMedAlbum('world')">Страны · LAB</button>
+              <button type="button" class="tab-btn active" id="albBtnFreq" onclick="setMedAlbum('freq')">7 Частот</button>
+              <button type="button" class="tab-btn" id="albBtnWorld" onclick="setMedAlbum('world')">Музыка Городов</button>
             </div>
             <div class="med-controls-top" id="medFreqControls">
               <div class="tabs" role="group" aria-label="Длительность">
@@ -1483,7 +1483,7 @@
                 <button type="button" class="tab-btn" id="modeBtnInst" onclick="setMedMode('inst')">Инструментал</button>
               </div>
             </div>
-            <span class="badge b-brass hidden" id="medWorldBadge">COLLECTION IX · One Breath</span>
+            <span class="badge b-brass hidden" id="medWorldBadge">Collection IX · One-Breath</span>
           </div>
         </div>
 
@@ -1825,8 +1825,9 @@
     const ALBUMS = {
       freq: {
         id: 'freq',
-        title: '7 частот',
-        sub: '7 частот · 28 записей',
+        title: '7 Частот',
+        sub: '7 Частот · Master Edition (28 записей)',
+        cover: './audio/cover_7_frequencies.jpg',
         tracks: [
           { hz: 396,  roman: 'I',   title: 'Земля под ногами',   sub: 'Опора · виолончель и тёплый бас',      speed: 0.72 },
           { hz: 417,  roman: 'II',  title: 'Точка поворота',     sub: 'Порог · фетровое пианино',              speed: 0.86 },
@@ -1839,13 +1840,14 @@
       },
       world: {
         id: 'world',
-        title: 'Страны · One Breath',
-        sub: 'Страны · COLLECTION IX (4 трека)',
+        title: 'Музыка Городов',
+        sub: 'Музыка Городов · Collection IX (One-Breath)',
+        cover: './audio/cover_armenia.jpg',
         tracks: [
-          { hz: 639, roman: '01', title: 'Армения · Дудук',   sub: 'One Breath · дудук, бинаурал',       speed: 0.94, customUrl: './audio/lab_armenia_onebreath_639.mp3', customDur: 356, customBadge: 'One Breath · Страны', customCover: './audio/cover_armenia.jpg', customFile: 'TOK_IX_01_Armenia_Duduk_639Hz_OneBreath.mp3' },
-          { hz: 852, roman: '02', title: 'Тибет · Монастырь', sub: 'One Breath · чаши, обертоны',        speed: 0.82, customUrl: './audio/lab_tibet_onebreath_852.mp3',   customDur: 239, customBadge: 'One Breath · Страны', customCover: './audio/cover_tibet.jpg',   customFile: 'TOK_IX_05_Tibet_Monastery_852Hz_OneBreath.mp3' },
-          { hz: 741, roman: '03', title: 'Киото · Храм',      sub: 'One Breath · сякухати, кото',        speed: 1.04, customUrl: './audio/lab_kyoto_onebreath_741.mp3',   customDur: 359, customBadge: 'One Breath · Страны', customCover: './audio/cover_kyoto.jpg',   customFile: 'TOK_IX_03_Kyoto_Temple_741Hz_OneBreath.mp3' },
-          { hz: 396, roman: '04', title: 'Байкал · Сибирь',   sub: 'One Breath · лёд, варган, глубина',  speed: 0.76, customUrl: './audio/lab_baikal_onebreath_396.mp3',  customDur: 285, customBadge: 'One Breath · Страны', customCover: './audio/cover_baikal.jpg',  customFile: 'TOK_IX_06_Baikal_Siberia_396Hz_OneBreath.mp3' }
+          { hz: 639, roman: '01', title: 'Армения · Дудук',   sub: 'Collection IX · дудук, бинаурал',       speed: 0.94, customUrl: './audio/lab_armenia_onebreath_639.mp3', customDur: 356, customBadge: 'Музыка Городов · Collection IX', customCover: './audio/cover_armenia.jpg', customFile: 'TOK_IX_01_Armenia_Duduk_639Hz_OneBreath.mp3' },
+          { hz: 741, roman: '03', title: 'Киото · Храм',      sub: 'Collection IX · сякухати, кото',        speed: 1.04, customUrl: './audio/lab_kyoto_onebreath_741.mp3',   customDur: 359, customBadge: 'Музыка Городов · Collection IX', customCover: './audio/cover_armenia.jpg', customFile: 'TOK_IX_03_Kyoto_Temple_741Hz_OneBreath.mp3' },
+          { hz: 852, roman: '05', title: 'Тибет · Монастырь', sub: 'Collection IX · чаши, обертоны',        speed: 0.82, customUrl: './audio/lab_tibet_onebreath_852.mp3',   customDur: 239, customBadge: 'Музыка Городов · Collection IX', customCover: './audio/cover_armenia.jpg', customFile: 'TOK_IX_05_Tibet_Monastery_852Hz_OneBreath.mp3' },
+          { hz: 396, roman: '06', title: 'Байкал · Сибирь',   sub: 'Collection IX · лёд, варган, глубина',  speed: 0.76, customUrl: './audio/lab_baikal_onebreath_396.mp3',  customDur: 285, customBadge: 'Музыка Городов · Collection IX', customCover: './audio/cover_armenia.jpg', customFile: 'TOK_IX_06_Baikal_Siberia_396Hz_OneBreath.mp3' }
         ]
       }
     };
@@ -1922,7 +1924,7 @@
       const t = albPlay.tracks[idx] || albPlay.tracks[0];
       const isCustom = Boolean(t.customUrl);
       const durLbl = isCustom ? fmtTime(t.customDur || 300) : (medState.dur === '5m' ? '5 мин' : '15 мин');
-      const modeLbl = isCustom ? 'Страны · LAB' : (medState.mode === 'voice' ? 'С голосом' : 'Инструментал');
+      const modeLbl = isCustom ? 'Музыка Городов' : (medState.mode === 'voice' ? 'С голосом' : 'Инструментал');
       const url = medTrackUrl(albPlay.id, idx, medState.dur, medState.mode);
 
       // Album header & switcher sync
@@ -1997,14 +1999,15 @@
 
     function updateMediaSession() {
       if (!('mediaSession' in navigator)) return;
+      const alb = ALBUMS[medState.playAlbum] || ALBUMS.freq;
       const t = currentPlayTrack();
       let coverUrl = '';
-      try { coverUrl = new URL(t.customCover || './meditation_cover.jpg', window.location.href).href; } catch (e) {}
+      try { coverUrl = new URL(t.customCover || alb.cover || './meditation_cover.jpg', window.location.href).href; } catch (e) {}
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: `${t.roman} · ${t.hz} Гц · ${t.title}`,
           artist: 'Денис Стребков · T O K',
-          album: t.customUrl ? 'T O K · LAB · COLLECTION IX' : `7 частот · ${medState.dur === '5m' ? '5 мин' : '15 мин'} · ${medState.mode === 'voice' ? 'С голосом' : 'Инструментал'}`,
+          album: t.customUrl ? 'Музыка Городов · Collection IX' : `7 Частот | T O K · ${medState.dur === '5m' ? '5 мин' : '15 мин'} · ${medState.mode === 'voice' ? 'С голосом' : 'Инструментал'}`,
           artwork: coverUrl ? [{ src: coverUrl, sizes: '512x512', type: 'image/jpeg' }] : []
         });
       } catch (e) {}
@@ -2142,7 +2145,7 @@
       document.getElementById('medMiniProg').style.width = pct + '%';
       document.getElementById('medTimeCur').textContent = fmtTime(cur);
       document.getElementById('medTimeDur').textContent = medShowRemaining ? '-' + fmtTime(Math.max(0, d - cur)) : fmtTime(d);
-      document.getElementById('medMiniTime').textContent = `${fmtTime(cur)} / ${fmtTime(d)} · ${t && t.customUrl ? 'Страны · LAB' : (medState.mode === 'voice' ? 'С голосом' : 'Инструментал')}`;
+      document.getElementById('medMiniTime').textContent = `${fmtTime(cur)} / ${fmtTime(d)} · ${t && t.customUrl ? 'Музыка Городов' : (medState.mode === 'voice' ? 'С голосом' : 'Инструментал')}`;
     });
     tokAudio.addEventListener('progress', () => {
       if (!tokAudio.duration || !tokAudio.buffered.length) return;
