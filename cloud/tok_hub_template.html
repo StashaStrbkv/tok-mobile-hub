@@ -1420,22 +1420,28 @@
         <div class="panel med-widget">
           <div class="sec-head" style="margin-bottom:0;">
             <h2 class="sec-title">Медитация · <span id="mwHzSpan">528 Гц</span></h2>
-            <button type="button" class="sec-link" onclick="openView('meditations')">Все 28 →</button>
+            <button type="button" class="sec-link" onclick="openView('meditations')">Альбомы →</button>
           </div>
-          <div>
-            <div style="font-size:17px;font-family:var(--f-head);color:var(--text);" id="mwTitle">Возвращение в тело</div>
-            <div style="font-size:11.5px;color:var(--muted);margin-top:2px;" id="mwSub">Ясность · 5 мин · С голосом</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div style="min-width:0;">
+              <div style="font-size:17px;font-family:var(--f-head);color:var(--text);" id="mwTitle">Возвращение в тело</div>
+              <div style="font-size:11.5px;color:var(--muted);margin-top:2px;" id="mwSub">Ясность · 5 мин · С голосом</div>
+            </div>
+            <div class="tabs" role="group" aria-label="Альбом">
+              <button type="button" class="tab-btn active" id="mwAlbFreq" onclick="setMedAlbum('freq', true)">7 частот</button>
+              <button type="button" class="tab-btn" id="mwAlbWorld" onclick="setMedAlbum('world', true)">Страны</button>
+            </div>
           </div>
           <div class="mw-wave"><canvas id="mwWaveCanvas"></canvas></div>
           <div class="mw-controls">
             <div class="mw-play-group">
-              <button type="button" class="mw-step" onclick="stepMedTrack(-1)" aria-label="Предыдущая частота">‹</button>
+              <button type="button" class="mw-step" onclick="stepMedTrack(-1)" aria-label="Предыдущий трек">‹</button>
               <button type="button" class="mw-play" id="mwPlayBtn" onclick="toggleMedPlay()" aria-label="Воспроизвести медитацию">
                 <svg id="mwPlayIco" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </button>
-              <button type="button" class="mw-step" onclick="stepMedTrack(1)" aria-label="Следующая частота">›</button>
+              <button type="button" class="mw-step" onclick="stepMedTrack(1)" aria-label="Следующий трек">›</button>
             </div>
-            <div class="mw-pills">
+            <div class="mw-pills" id="mwFreqPills">
               <div class="tabs">
                 <button type="button" class="tab-btn active" id="mwDur5" onclick="setMedDur('5m')">5м</button>
                 <button type="button" class="tab-btn" id="mwDur15" onclick="setMedDur('15m')">15м</button>
@@ -1445,6 +1451,7 @@
                 <button type="button" class="tab-btn" id="mwModeI" onclick="setMedMode('inst')">Инстр</button>
               </div>
             </div>
+            <span class="badge b-brass hidden" id="mwWorldTag">One Breath · LAB</span>
           </div>
         </div>
       </section>
@@ -1460,16 +1467,23 @@
     <section id="view-meditations" class="view">
       <div class="panel">
         <div class="sec-head">
-          <h2 class="sec-title">Медитации T O K · <span>28 записей + LAB</span></h2>
+          <h2 class="sec-title">Альбомы T O K · <span id="medAlbumSub">7 частот · 28 записей</span></h2>
           <div class="med-controls-top">
-            <div class="tabs" role="group" aria-label="Длительность">
-              <button type="button" class="tab-btn active" id="durBtn5" onclick="setMedDur('5m')">5 мин</button>
-              <button type="button" class="tab-btn" id="durBtn15" onclick="setMedDur('15m')">15 мин</button>
+            <div class="tabs" role="group" aria-label="Альбом">
+              <button type="button" class="tab-btn active" id="albBtnFreq" onclick="setMedAlbum('freq')">I–VII · 7 частот</button>
+              <button type="button" class="tab-btn" id="albBtnWorld" onclick="setMedAlbum('world')">Страны · LAB</button>
             </div>
-            <div class="tabs" role="group" aria-label="Формат">
-              <button type="button" class="tab-btn active" id="modeBtnVoice" onclick="setMedMode('voice')">С голосом</button>
-              <button type="button" class="tab-btn" id="modeBtnInst" onclick="setMedMode('inst')">Инструментал</button>
+            <div class="med-controls-top" id="medFreqControls">
+              <div class="tabs" role="group" aria-label="Длительность">
+                <button type="button" class="tab-btn active" id="durBtn5" onclick="setMedDur('5m')">5 мин</button>
+                <button type="button" class="tab-btn" id="durBtn15" onclick="setMedDur('15m')">15 мин</button>
+              </div>
+              <div class="tabs" role="group" aria-label="Формат">
+                <button type="button" class="tab-btn active" id="modeBtnVoice" onclick="setMedMode('voice')">С голосом</button>
+                <button type="button" class="tab-btn" id="modeBtnInst" onclick="setMedMode('inst')">Инструментал</button>
+              </div>
             </div>
+            <span class="badge b-brass hidden" id="medWorldBadge">COLLECTION IX · One Breath</span>
           </div>
         </div>
 
@@ -1806,27 +1820,46 @@
     }
 
     /* =====================================================================
-       4. PERSISTENT 28-TRACK MEDITATIONS ENGINE + LIVE WAVE + MEDIA SESSION
+       4. PERSISTENT ALBUMS AUDIO ENGINE (7 ЧАСТОТ + СТРАНЫ LAB) + MEDIA SESSION
        ===================================================================== */
-    const MEDITATIONS = [
-      { hz: 396,  roman: 'I',   title: 'Земля под ногами',   sub: 'Опора · виолончель и тёплый бас',      speed: 0.72 },
-      { hz: 417,  roman: 'II',  title: 'Точка поворота',     sub: 'Порог · фетровое пианино',              speed: 0.86 },
-      { hz: 528,  roman: 'III', title: 'Возвращение в тело', sub: 'Ясность · янтарный пэд, Шуман 7.83 Гц', speed: 1.02 },
-      { hz: 639,  roman: 'IV',  title: 'Чистая дистанция',   sub: 'Связь · арфа и тёплый воздух',          speed: 1.16 },
-      { hz: 741,  roman: 'V',   title: 'После чужого шума',  sub: 'Фокус · кварцевые чаши',                speed: 1.30 },
-      { hz: 852,  roman: 'VI',  title: 'Внутренний сигнал',  sub: 'Тишина · флажолеты',                    speed: 1.44 },
-      { hz: 1111, roman: 'VII', title: 'Большой горизонт',   sub: 'Глубина · мягкий орган',                speed: 1.60 },
-      { hz: 639,  roman: 'LAB', title: 'Армения · Дудук',    sub: 'One Breath · дудук, бинаурал · 05:56',  speed: 0.94, customUrl: './audio/lab_armenia_onebreath_639.mp3', customDur: 356, customBadge: 'One Breath · T O K · LAB', customCover: './audio/cover_armenia.jpg', customFile: 'TOK_IX_01_Armenia_Duduk_639Hz_OneBreath.mp3' },
-      { hz: 852,  roman: 'LAB', title: 'Тибет · Монастырь',  sub: 'One Breath · чаши, обертоны · 03:59',   speed: 0.82, customUrl: './audio/lab_tibet_onebreath_852.mp3',   customDur: 239, customBadge: 'One Breath · T O K · LAB', customCover: './audio/cover_tibet.jpg',   customFile: 'TOK_IX_05_Tibet_Monastery_852Hz_OneBreath.mp3' },
-      { hz: 741,  roman: 'LAB', title: 'Киото · Храм',       sub: 'One Breath · сякухати, кото · 05:59',   speed: 1.04, customUrl: './audio/lab_kyoto_onebreath_741.mp3',   customDur: 359, customBadge: 'One Breath · T O K · LAB', customCover: './audio/cover_kyoto.jpg',   customFile: 'TOK_IX_03_Kyoto_Temple_741Hz_OneBreath.mp3' },
-      { hz: 396,  roman: 'LAB', title: 'Байкал · Сибирь',    sub: 'One Breath · лёд, варган, глубина · 04:45', speed: 0.76, customUrl: './audio/lab_baikal_onebreath_396.mp3',  customDur: 285, customBadge: 'One Breath · T O K · LAB', customCover: './audio/cover_baikal.jpg',  customFile: 'TOK_IX_06_Baikal_Siberia_396Hz_OneBreath.mp3' }
-    ];
+    const ALBUMS = {
+      freq: {
+        id: 'freq',
+        title: '7 частот',
+        sub: '7 частот · 28 записей',
+        tracks: [
+          { hz: 396,  roman: 'I',   title: 'Земля под ногами',   sub: 'Опора · виолончель и тёплый бас',      speed: 0.72 },
+          { hz: 417,  roman: 'II',  title: 'Точка поворота',     sub: 'Порог · фетровое пианино',              speed: 0.86 },
+          { hz: 528,  roman: 'III', title: 'Возвращение в тело', sub: 'Ясность · янтарный пэд, Шуман 7.83 Гц', speed: 1.02 },
+          { hz: 639,  roman: 'IV',  title: 'Чистая дистанция',   sub: 'Связь · арфа и тёплый воздух',          speed: 1.16 },
+          { hz: 741,  roman: 'V',   title: 'После чужого шума',  sub: 'Фокус · кварцевые чаши',                speed: 1.30 },
+          { hz: 852,  roman: 'VI',  title: 'Внутренний сигнал',  sub: 'Тишина · флажолеты',                    speed: 1.44 },
+          { hz: 1111, roman: 'VII', title: 'Большой горизонт',   sub: 'Глубина · мягкий орган',                speed: 1.60 }
+        ]
+      },
+      world: {
+        id: 'world',
+        title: 'Страны · One Breath',
+        sub: 'Страны · COLLECTION IX (4 трека)',
+        tracks: [
+          { hz: 639, roman: '01', title: 'Армения · Дудук',   sub: 'One Breath · дудук, бинаурал',       speed: 0.94, customUrl: './audio/lab_armenia_onebreath_639.mp3', customDur: 356, customBadge: 'One Breath · Страны', customCover: './audio/cover_armenia.jpg', customFile: 'TOK_IX_01_Armenia_Duduk_639Hz_OneBreath.mp3' },
+          { hz: 852, roman: '02', title: 'Тибет · Монастырь', sub: 'One Breath · чаши, обертоны',        speed: 0.82, customUrl: './audio/lab_tibet_onebreath_852.mp3',   customDur: 239, customBadge: 'One Breath · Страны', customCover: './audio/cover_tibet.jpg',   customFile: 'TOK_IX_05_Tibet_Monastery_852Hz_OneBreath.mp3' },
+          { hz: 741, roman: '03', title: 'Киото · Храм',      sub: 'One Breath · сякухати, кото',        speed: 1.04, customUrl: './audio/lab_kyoto_onebreath_741.mp3',   customDur: 359, customBadge: 'One Breath · Страны', customCover: './audio/cover_kyoto.jpg',   customFile: 'TOK_IX_03_Kyoto_Temple_741Hz_OneBreath.mp3' },
+          { hz: 396, roman: '04', title: 'Байкал · Сибирь',   sub: 'One Breath · лёд, варган, глубина',  speed: 0.76, customUrl: './audio/lab_baikal_onebreath_396.mp3',  customDur: 285, customBadge: 'One Breath · Страны', customCover: './audio/cover_baikal.jpg',  customFile: 'TOK_IX_06_Baikal_Siberia_396Hz_OneBreath.mp3' }
+        ]
+      }
+    };
 
-    const MED_STORAGE = 'tok_med_player_v1';
-    let medState = { freqIdx: 2, dur: '5m', mode: 'voice', repeat: 'all' };
+    const MED_STORAGE = 'tok_med_player_v2';
+    let medState = { viewAlbum: 'freq', playAlbum: 'freq', idxByAlbum: { freq: 2, world: 0 }, dur: '5m', mode: 'voice', repeat: 'all' };
     try {
       const saved = JSON.parse(localStorage.getItem(MED_STORAGE) || 'null');
-      if (saved && typeof saved.freqIdx === 'number' && saved.freqIdx >= 0 && saved.freqIdx < MEDITATIONS.length) medState.freqIdx = saved.freqIdx;
+      if (saved && ALBUMS[saved.viewAlbum]) medState.viewAlbum = saved.viewAlbum;
+      if (saved && ALBUMS[saved.playAlbum]) medState.playAlbum = saved.playAlbum;
+      if (saved && saved.idxByAlbum) {
+        if (typeof saved.idxByAlbum.freq === 'number' && saved.idxByAlbum.freq >= 0 && saved.idxByAlbum.freq < ALBUMS.freq.tracks.length) medState.idxByAlbum.freq = saved.idxByAlbum.freq;
+        if (typeof saved.idxByAlbum.world === 'number' && saved.idxByAlbum.world >= 0 && saved.idxByAlbum.world < ALBUMS.world.tracks.length) medState.idxByAlbum.world = saved.idxByAlbum.world;
+      }
       if (saved && (saved.dur === '5m' || saved.dur === '15m')) medState.dur = saved.dur;
       if (saved && (saved.mode === 'voice' || saved.mode === 'inst')) medState.mode = saved.mode;
       if (saved && ['all', 'one', 'off'].includes(saved.repeat)) medState.repeat = saved.repeat;
@@ -1836,9 +1869,15 @@
     let medIsPlaying = false, medIsBuffering = false, medShowRemaining = false;
     let medDragging = false, medDragPct = 0, medLastTime = 0, medLoadedKey = '';
 
+    function currentPlayTrack() {
+      const alb = ALBUMS[medState.playAlbum] || ALBUMS.freq;
+      const idx = medState.idxByAlbum[alb.id] || 0;
+      return alb.tracks[idx] || alb.tracks[0];
+    }
     function saveMedState() { try { localStorage.setItem(MED_STORAGE, JSON.stringify(medState)); } catch (e) {} }
-    function medTrackUrl(idx, dur, mode) {
-      const t = MEDITATIONS[idx];
+    function medTrackUrl(albumId, idx, dur, mode) {
+      const alb = ALBUMS[albumId] || ALBUMS.freq;
+      const t = alb.tracks[idx] || alb.tracks[0];
       if (t && t.customUrl) return t.customUrl;
       return `./audio/${dur}_${mode}_${t.hz}.mp3`;
     }
@@ -1877,11 +1916,21 @@
     }
 
     function updateMedDeckUI() {
-      const t = MEDITATIONS[medState.freqIdx];
+      const albView = ALBUMS[medState.viewAlbum] || ALBUMS.freq;
+      const albPlay = ALBUMS[medState.playAlbum] || ALBUMS.freq;
+      const idx = medState.idxByAlbum[albPlay.id] || 0;
+      const t = albPlay.tracks[idx] || albPlay.tracks[0];
       const isCustom = Boolean(t.customUrl);
-      const durLbl = isCustom ? fmtTime(t.customDur || 712) : (medState.dur === '5m' ? '5 мин' : '15 мин');
-      const modeLbl = isCustom ? 'T O K · LAB' : (medState.mode === 'voice' ? 'С голосом' : 'Инструментал');
-      const url = medTrackUrl(medState.freqIdx, medState.dur, medState.mode);
+      const durLbl = isCustom ? fmtTime(t.customDur || 300) : (medState.dur === '5m' ? '5 мин' : '15 мин');
+      const modeLbl = isCustom ? 'Страны · LAB' : (medState.mode === 'voice' ? 'С голосом' : 'Инструментал');
+      const url = medTrackUrl(albPlay.id, idx, medState.dur, medState.mode);
+
+      // Album header & switcher sync
+      document.getElementById('medAlbumSub').textContent = albView.sub;
+      document.getElementById('albBtnFreq').classList.toggle('active', medState.viewAlbum === 'freq');
+      document.getElementById('albBtnWorld').classList.toggle('active', medState.viewAlbum === 'world');
+      document.getElementById('medFreqControls').classList.toggle('hidden', medState.viewAlbum !== 'freq');
+      document.getElementById('medWorldBadge').classList.toggle('hidden', medState.viewAlbum !== 'world');
 
       document.getElementById('medNowHz').textContent = `${t.roman} · ${t.hz} ГЦ`;
       document.getElementById('medNowTitle').textContent = t.title;
@@ -1892,16 +1941,20 @@
       // Sync 1-Tap Summary Widget
       document.getElementById('mwHzSpan').textContent = `${t.hz} Гц`;
       document.getElementById('mwTitle').textContent = t.title;
-      document.getElementById('mwSub').textContent = isCustom ? t.sub : `${durLbl} · ${modeLbl} · ${t.sub.split('·')[0].trim()}`;
+      document.getElementById('mwSub').textContent = isCustom ? `${durLbl} · ${t.sub}` : `${durLbl} · ${modeLbl} · ${t.sub.split('·')[0].trim()}`;
+      document.getElementById('mwAlbFreq').classList.toggle('active', medState.playAlbum === 'freq');
+      document.getElementById('mwAlbWorld').classList.toggle('active', medState.playAlbum === 'world');
+      document.getElementById('mwFreqPills').classList.toggle('hidden', isCustom);
+      document.getElementById('mwWorldTag').classList.toggle('hidden', !isCustom);
       document.getElementById('mwDur5').classList.toggle('active', !isCustom && medState.dur === '5m');
       document.getElementById('mwDur15').classList.toggle('active', !isCustom && medState.dur === '15m');
       document.getElementById('mwModeV').classList.toggle('active', !isCustom && medState.mode === 'voice');
       document.getElementById('mwModeI').classList.toggle('active', !isCustom && medState.mode === 'inst');
 
-      document.getElementById('durBtn5').classList.toggle('active', !isCustom && medState.dur === '5m');
-      document.getElementById('durBtn15').classList.toggle('active', !isCustom && medState.dur === '15m');
-      document.getElementById('modeBtnVoice').classList.toggle('active', !isCustom && medState.mode === 'voice');
-      document.getElementById('modeBtnInst').classList.toggle('active', !isCustom && medState.mode === 'inst');
+      document.getElementById('durBtn5').classList.toggle('active', medState.dur === '5m');
+      document.getElementById('durBtn15').classList.toggle('active', medState.dur === '15m');
+      document.getElementById('modeBtnVoice').classList.toggle('active', medState.mode === 'voice');
+      document.getElementById('modeBtnInst').classList.toggle('active', medState.mode === 'inst');
 
       const repBtn = document.getElementById('medRepeatBtn');
       repBtn.textContent = medState.repeat === 'all' ? '∞' : (medState.repeat === 'one' ? '1' : '⏹');
@@ -1911,7 +1964,7 @@
       dl.href = url;
       dl.setAttribute('download', isCustom ? (t.customFile || `TOK_LAB_${t.hz}Hz.mp3`) : `TOK_${t.hz}Hz_${medState.dur}_${medState.mode}.mp3`);
 
-      const defaultDur = isCustom ? (t.customDur || 712) : (medState.dur === '5m' ? 300 : 900);
+      const defaultDur = isCustom ? (t.customDur || 300) : (medState.dur === '5m' ? 300 : 900);
       const d = Number.isFinite(tokAudio.duration) && tokAudio.duration > 0 ? tokAudio.duration : defaultDur;
       const cur = medDragging ? (medDragPct / 100) * d : (tokAudio.currentTime || 0);
       document.getElementById('medTimeCur').textContent = fmtTime(cur);
@@ -1921,15 +1974,16 @@
     }
 
     function renderMedList() {
+      const albView = ALBUMS[medState.viewAlbum] || ALBUMS.freq;
       const durText = medState.dur === '5m' ? '05:00' : '15:00';
-      document.getElementById('medListWrap').innerHTML = MEDITATIONS.map((t, i) => {
-        const active = i === medState.freqIdx;
+      document.getElementById('medListWrap').innerHTML = albView.tracks.map((t, i) => {
+        const active = (medState.playAlbum === albView.id && i === (medState.idxByAlbum[albView.id] || 0));
         const rowDur = t.customDur ? fmtTime(t.customDur) : durText;
         const rightHtml = (active && medIsPlaying)
           ? '<span class="eq-bars" aria-label="Играет"><i></i><i></i><i></i></span>'
           : `<span>${rowDur}</span>`;
         return `
-          <button type="button" class="med-row ${active ? 'active' : ''}" onclick="selectMedTrack(${i})">
+          <button type="button" class="med-row ${active ? 'active' : ''}" onclick="selectMedTrack('${albView.id}', ${i})">
             <span class="med-rom">${t.roman}</span>
             <span class="hz-pill">${t.hz} Гц</span>
             <span style="min-width:0;">
@@ -1943,7 +1997,7 @@
 
     function updateMediaSession() {
       if (!('mediaSession' in navigator)) return;
-      const t = MEDITATIONS[medState.freqIdx];
+      const t = currentPlayTrack();
       let coverUrl = '';
       try { coverUrl = new URL(t.customCover || './meditation_cover.jpg', window.location.href).href; } catch (e) {}
       try {
@@ -1964,12 +2018,14 @@
     }
 
     function loadMedTrack(autoplay, seekSec) {
-      const t = MEDITATIONS[medState.freqIdx];
-      const key = t && t.customUrl ? `custom_${medState.freqIdx}` : `${medState.dur}_${medState.mode}_${medState.freqIdx}`;
+      const albId = medState.playAlbum;
+      const idx = medState.idxByAlbum[albId] || 0;
+      const t = currentPlayTrack();
+      const key = t && t.customUrl ? `custom_${albId}_${idx}` : `${albId}_${medState.dur}_${medState.mode}_${idx}`;
       document.getElementById('medStatusMsg').classList.remove('show');
       if (medLoadedKey !== key) {
         tokAudio.preload = 'metadata';
-        tokAudio.src = medTrackUrl(medState.freqIdx, medState.dur, medState.mode);
+        tokAudio.src = medTrackUrl(albId, idx, medState.dur, medState.mode);
         medLoadedKey = key;
         if (typeof seekSec === 'number' && seekSec > 0) {
           const onMeta = () => {
@@ -2000,13 +2056,54 @@
       } else { tokAudio.pause(); }
     }
 
-    function selectMedTrack(idx) {
-      if (idx === medState.freqIdx && medLoadedKey) { toggleMedPlay(); return; }
-      medState.freqIdx = idx; saveMedState(); loadMedTrack(true, 0);
+    function setMedAlbum(albumId, forceSwitchDeck) {
+      if (!ALBUMS[albumId]) return;
+      medState.viewAlbum = albumId;
+      if (forceSwitchDeck || !medIsPlaying) {
+        const wasPlaying = !tokAudio.paused;
+        medState.playAlbum = albumId;
+        saveMedState();
+        loadMedTrack(wasPlaying, 0);
+        return;
+      }
+      saveMedState();
+      updateMedDeckUI();
     }
-    function stepMedTrack(d) { medState.freqIdx = (medState.freqIdx + d + MEDITATIONS.length) % MEDITATIONS.length; saveMedState(); loadMedTrack(true, 0); }
-    function setMedDur(dur) { if (medState.dur === dur) return; const w = !tokAudio.paused; medState.dur = dur; saveMedState(); loadMedTrack(w, 0); }
-    function setMedMode(mode) { if (medState.mode === mode) return; const w = !tokAudio.paused; const pt = tokAudio.currentTime || 0; medState.mode = mode; saveMedState(); loadMedTrack(w, pt); }
+
+    function selectMedTrack(albumId, idx) {
+      if (albumId === medState.playAlbum && idx === (medState.idxByAlbum[albumId] || 0) && medLoadedKey) { toggleMedPlay(); return; }
+      medState.viewAlbum = albumId;
+      medState.playAlbum = albumId;
+      medState.idxByAlbum[albumId] = idx;
+      saveMedState();
+      loadMedTrack(true, 0);
+    }
+    function stepMedTrack(d) {
+      const alb = ALBUMS[medState.playAlbum] || ALBUMS.freq;
+      const cur = medState.idxByAlbum[alb.id] || 0;
+      medState.idxByAlbum[alb.id] = (cur + d + alb.tracks.length) % alb.tracks.length;
+      saveMedState();
+      loadMedTrack(true, 0);
+    }
+    function setMedDur(dur) {
+      if (medState.dur === dur && medState.playAlbum === 'freq') return;
+      const w = !tokAudio.paused;
+      medState.dur = dur;
+      medState.playAlbum = 'freq';
+      medState.viewAlbum = 'freq';
+      saveMedState();
+      loadMedTrack(w, 0);
+    }
+    function setMedMode(mode) {
+      if (medState.mode === mode && medState.playAlbum === 'freq') return;
+      const w = !tokAudio.paused;
+      const pt = medState.playAlbum === 'freq' ? (tokAudio.currentTime || 0) : 0;
+      medState.mode = mode;
+      medState.playAlbum = 'freq';
+      medState.viewAlbum = 'freq';
+      saveMedState();
+      loadMedTrack(w, pt);
+    }
     function cycleMedRepeat() { const o = ['all', 'one', 'off']; medState.repeat = o[(o.indexOf(medState.repeat) + 1) % 3]; saveMedState(); updateMedDeckUI(); }
     function toggleMedRemaining() { medShowRemaining = !medShowRemaining; updateMedDeckUI(); }
     function retryMedAudio() {
@@ -2021,8 +2118,9 @@
     function handleMedShare(e) {
       if (navigator.share && /iPhone|iPad|Android/i.test(navigator.userAgent)) {
         e.preventDefault();
-        const t = MEDITATIONS[medState.freqIdx];
-        navigator.share({ title: `T O K · ${t.hz} Гц · ${t.title}`, url: new URL(medTrackUrl(medState.freqIdx, medState.dur, medState.mode), window.location.href).href }).catch(() => {});
+        const t = currentPlayTrack();
+        const idx = medState.idxByAlbum[medState.playAlbum] || 0;
+        navigator.share({ title: `T O K · ${t.hz} Гц · ${t.title}`, url: new URL(medTrackUrl(medState.playAlbum, idx, medState.dur, medState.mode), window.location.href).href }).catch(() => {});
         return false;
       }
       return true;
@@ -2035,7 +2133,7 @@
     tokAudio.addEventListener('loadedmetadata', () => { updateMedDeckUI(); updatePositionState(); });
     tokAudio.addEventListener('timeupdate', () => {
       if (medDragging) return;
-      const t = MEDITATIONS[medState.freqIdx];
+      const t = currentPlayTrack();
       const d = tokAudio.duration || (t && t.customDur ? t.customDur : (medState.dur === '5m' ? 300 : 900));
       const cur = tokAudio.currentTime || 0; medLastTime = cur;
       const pct = d > 0 ? Math.min(100, (cur / d) * 100) : 0;
@@ -2044,7 +2142,7 @@
       document.getElementById('medMiniProg').style.width = pct + '%';
       document.getElementById('medTimeCur').textContent = fmtTime(cur);
       document.getElementById('medTimeDur').textContent = medShowRemaining ? '-' + fmtTime(Math.max(0, d - cur)) : fmtTime(d);
-      document.getElementById('medMiniTime').textContent = `${fmtTime(cur)} / ${fmtTime(d)} · ${t && t.customUrl ? 'T O K · LAB' : (medState.mode === 'voice' ? 'С голосом' : 'Инструментал')}`;
+      document.getElementById('medMiniTime').textContent = `${fmtTime(cur)} / ${fmtTime(d)} · ${t && t.customUrl ? 'Страны · LAB' : (medState.mode === 'voice' ? 'С голосом' : 'Инструментал')}`;
     });
     tokAudio.addEventListener('progress', () => {
       if (!tokAudio.duration || !tokAudio.buffered.length) return;
@@ -2109,7 +2207,7 @@
       const brass = cs.getPropertyValue('--brass').trim() || '#DFC8A2';
       const amber = cs.getPropertyValue('--amber').trim() || '#C98C5E';
       const line = cs.getPropertyValue('--border').trim() || 'rgba(223,200,162,0.2)';
-      const t = MEDITATIONS[medState.freqIdx];
+      const t = currentPlayTrack();
       const mid = h / 2, breath = 0.82 + 0.18 * Math.sin(wavePhase * 0.35);
 
       ctx.strokeStyle = line; ctx.lineWidth = 0.75;
@@ -2134,7 +2232,7 @@
     function drawAllWaves(dt) {
       const targetAmp = medIsPlaying ? 1 : 0.14;
       waveAmp += (targetAmp - waveAmp) * Math.min(1, dt * 4.5);
-      wavePhase += dt * MEDITATIONS[medState.freqIdx].speed * (medIsPlaying ? 2.1 : 0.35);
+      wavePhase += dt * currentPlayTrack().speed * (medIsPlaying ? 2.1 : 0.35);
       drawWaveOn(document.getElementById('medWaveCanvas'));
       drawWaveOn(document.getElementById('mwWaveCanvas'));
     }
