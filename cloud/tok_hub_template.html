@@ -1799,7 +1799,10 @@
       { hz: 741,  roman: 'V',   title: 'После чужого шума',  sub: 'Фокус · кварцевые чаши',                speed: 1.30 },
       { hz: 852,  roman: 'VI',  title: 'Внутренний сигнал',  sub: 'Тишина · флажолеты',                    speed: 1.44 },
       { hz: 1111, roman: 'VII', title: 'Большой горизонт',   sub: 'Глубина · мягкий орган',                speed: 1.60 },
-      { hz: 639,  roman: 'LAB', title: 'Армения · Дудук',    sub: 'T O K · LAB · дудук, бинаурал · 12 мин', speed: 0.94, customUrl: './audio/lab_armenia_duduk_639.mp3', customDur: 712, customBadge: '12 мин · T O K · LAB', customCover: './audio/cover_armenia.jpg' }
+      { hz: 639,  roman: 'LAB', title: 'Армения · Дудук',    sub: 'T O K · LAB · дудук, бинаурал · 12 мин', speed: 0.94, customUrl: './audio/lab_armenia_duduk_639.mp3', customDur: 712, customBadge: '12 мин · T O K · LAB', customCover: './audio/cover_armenia.jpg', customFile: 'TOK_LAB_639Hz_Armenia_Duduk.mp3' },
+      { hz: 528,  roman: 'LAB', title: 'Индия · Варанаси',   sub: 'T O K · LAB · бансури, тампура · 12 мин', speed: 0.96, customUrl: './audio/lab_india_varanasi_528.mp3', customDur: 704, customBadge: '12 мин · T O K · LAB', customCover: './audio/cover_india_varanasi.jpg', customFile: 'TOK_LAB_528Hz_India_Varanasi.mp3' },
+      { hz: 132,  roman: 'LAB', title: 'Индия · Тампура',    sub: 'T O K · LAB · голосовой резонанс · 1:30', speed: 0.78, customUrl: './audio/lab_india_tanpura_132.mp3', customDur: 90, customBadge: '1:30 · T O K · LAB', customCover: './audio/cover_india_tanpura.jpg', customFile: 'TOK_LAB_132Hz_India_Tanpura.mp3' },
+      { hz: 852,  roman: 'LAB', title: 'Индия · Рассвет',    sub: 'T O K · LAB · циркадный прахар · 1:30',  speed: 1.18, customUrl: './audio/lab_india_dawn_852.mp3', customDur: 90, customBadge: '1:30 · T O K · LAB', customCover: './audio/cover_india_dawn.jpg', customFile: 'TOK_LAB_852Hz_India_Dawn_Prahar.mp3' }
     ];
 
     const MED_STORAGE = 'tok_med_player_v1';
@@ -1889,7 +1892,7 @@
 
       const dl = document.getElementById('medDownloadBtn');
       dl.href = url;
-      dl.setAttribute('download', isCustom ? `TOK_LAB_${t.hz}Hz_Armenia_Duduk.mp3` : `TOK_${t.hz}Hz_${medState.dur}_${medState.mode}.mp3`);
+      dl.setAttribute('download', isCustom ? (t.customFile || `TOK_LAB_${t.hz}Hz.mp3`) : `TOK_${t.hz}Hz_${medState.dur}_${medState.mode}.mp3`);
 
       const defaultDur = isCustom ? (t.customDur || 712) : (medState.dur === '5m' ? 300 : 900);
       const d = Number.isFinite(tokAudio.duration) && tokAudio.duration > 0 ? tokAudio.duration : defaultDur;
